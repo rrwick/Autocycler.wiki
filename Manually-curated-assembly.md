@@ -58,9 +58,15 @@ autocycler cluster -a autocycler
 ```bash
 for c in autocycler/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
+    if [[ $(wc -c <"$c"/1_untrimmed.gfa) -lt 1000000 ]]; then
+        autocycler dotplot -i "$c"/1_untrimmed.gfa -o "$c"/1_untrimmed.png
+        autocycler dotplot -i "$c"/2_trimmed.gfa -o "$c"/2_trimmed.png
+    fi
     autocycler resolve -c "$c"
 done
 ```
+
+The above loop runs [[Autocycler dotplot]] on each cluster which is less than ~1 Mbp in size, for both the untrimmed and trimmed sequences. This size limit is because Autocycler dotplot is fast to run on small sequences (e.g. plasmids) but can take a while to finish for longer sequences (e.g. chromosomes).
 
 
 
