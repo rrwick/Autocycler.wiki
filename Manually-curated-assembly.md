@@ -1,4 +1,8 @@
-In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye,, miniasm, Minipolish, Raven and any2fasta.
+In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye, miniasm, Minipolish, Raven and any2fasta.
+
+
+
+## Automated step: subsample reads and generate input assemblies
 
 ```bash
 # Set these variables as appropriate for your system and genome:
@@ -30,34 +34,47 @@ for i in 04 08 12 16 20 24; do
 done
 ```
 
-MANUAL STEP: CURATE INPUT ASSEMBLIES
+
+
+## Manual step: curate input assemblies
+
+
+
+## Automated step: compress and cluster input assemblies
 
 ```bash
-# Compress the input assemblies into a unitig graph:
 autocycler compress -i assemblies -a autocycler
-
-# Cluster the input contigs into putative replicons:
 autocycler cluster -a autocycler
 ```
 
-MANUAL STEP: CURATE CLUSTERS
+
+
+## Manual step: curate clusters
+
+
+
+## Automated step: trim and resolve each QC-pass cluster
 
 ```bash
-# Trim and resolve each QC-pass cluster:
 for c in autocycler/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
     autocycler resolve -c "$c"
 done
 ```
 
-MANUAL STEP: EXAMINE DOTPLOTS
 
-MANUAL STEP: EXAMINE `4_merged.gfa` FILES
+
+## Manual step: examine dot plots
+
+
+
+## Manual step: examine `4_merged.gfa` files
+
+
+
+
+## Automated step: combine resolved clusters into a final assembly
 
 ```bash
-# Combine resolved clusters into a final assembly:
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
-
-
-The final consensus assembly will be named: `autocycler/consensus_assembly.fasta`
