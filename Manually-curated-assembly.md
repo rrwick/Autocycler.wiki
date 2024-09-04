@@ -72,7 +72,7 @@ The above loop also runs [[Autocycler dotplot]] on each cluster which is less th
 
 
 
-## Manual step: examine `4_merged.gfa` files
+## Manual step: examine Autocycler bridging
 
 
 
