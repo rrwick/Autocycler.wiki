@@ -68,7 +68,7 @@ The above loop also runs [[Autocycler dotplot]] on each cluster which is less th
 
 
 
-## Manual step: examine dot plots
+## Manual step: examine dotplots
 
 
 
