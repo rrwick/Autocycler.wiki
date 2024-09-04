@@ -1,4 +1,4 @@
-In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye, miniasm, Minipolish, Raven and any2fasta.
+This page follows the same basic process as the [[[Fully automated assembly]], but it adds additional manual steps that give the user the opportunity to curate and examine the results.
 
 
 
