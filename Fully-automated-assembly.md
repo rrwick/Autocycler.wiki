@@ -1,6 +1,6 @@
 The following commands can be run without any human intervention.
 
-In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye,, miniasm, Minipolish, Raven and any2fasta.
+In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye, miniasm, Minipolish, Raven and any2fasta.
 
 ```bash
 # Set these variables as appropriate for your system and genome:
