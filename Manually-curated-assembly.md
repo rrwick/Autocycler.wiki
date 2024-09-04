@@ -1,18 +1,16 @@
-This page follows the same basic process as the [[[Fully automated assembly]], but it adds additional manual steps that give the user the opportunity to curate and examine the results.
+This page follows the same steps as the [[Fully automated assembly]], but it adds additional manual steps that allow the user to curate and examine the results.
 
 
 
-## Automated step: subsample reads and generate input assemblies
+## Steps 1 and 2: subsample reads and generate input assemblies
 
 ```bash
 # Set these variables as appropriate for your system and genome:
 threads=16
 genome_size="5500000"
 
-# Subsample the long-read set into multiple files:
 autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size "$genome_size"
 
-# Assemble each subsampled file:
 mkdir assemblies
 for i in 01 05 09 13 17 21; do
     canu -p canu -d canu_temp_"$i" -fast genomeSize="$genome_size" useGrid=false maxThreads="$threads" -nanopore subsampled_reads/sample_"$i".fastq
@@ -40,7 +38,7 @@ done
 
 
 
-## Automated step: compress and cluster input assemblies
+## Steps 3 and 4: compress and cluster input assemblies
 
 ```bash
 autocycler compress -i assemblies -a autocycler
@@ -53,7 +51,7 @@ autocycler cluster -a autocycler
 
 
 
-## Automated step: trim and resolve each QC-pass cluster
+## Steps 5 and 6: trim and resolve each QC-pass cluster
 
 ```bash
 for c in autocycler/clustering/qc_pass/cluster_*; do
@@ -66,7 +64,7 @@ for c in autocycler/clustering/qc_pass/cluster_*; do
 done
 ```
 
-The above loop runs [[Autocycler dotplot]] on each cluster which is less than ~1 Mbp in size, for both the untrimmed and trimmed sequences. This size limit is because Autocycler dotplot is fast to run on small sequences (e.g. plasmids) but can take a while to finish for longer sequences (e.g. chromosomes).
+The above loop also runs [[Autocycler dotplot]] on each cluster which is less than ~1 Mbp in size, for both the untrimmed and trimmed sequences. This size limit is because Autocycler dotplot is fast to run on small sequences (e.g. plasmids) but can take a while to finish for longer sequences (e.g. chromosomes).
 
 
 
@@ -79,7 +77,7 @@ The above loop runs [[Autocycler dotplot]] on each cluster which is less than ~1
 
 
 
-## Automated step: combine resolved clusters into a final assembly
+## Step 7: combine resolved clusters into a final assembly
 
 ```bash
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
