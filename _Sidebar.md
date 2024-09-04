@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Installation]]
+* [[Software requirements and installation]]
 * [[Quick start]]
 * [[Illustrated pipeline overview]]
 * Main Autocycler steps
