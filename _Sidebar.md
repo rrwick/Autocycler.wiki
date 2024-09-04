@@ -15,6 +15,5 @@
 * Additional commands
   * [[Autocycler decompress]]
   * [[Autocycler dotplot]]
-  * [[Autocycler table]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
