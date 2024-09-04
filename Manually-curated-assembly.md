@@ -18,6 +18,7 @@ done
 for i in 02 06 10 14 18 22; do
     flye --nano-hq subsampled_reads/sample_"$i".fastq --threads "$threads" --out-dir flye_temp_"$i"
     cp flye_temp_"$i"/assembly.fasta assemblies/flye_"$i".fasta
+    cp flye_temp_"$i"/assembly_graph.gfa assemblies/flye_"$i".gfa
     rm -r flye_temp_"$i"
 done
 for i in 03 07 11 15 19 23; do
@@ -25,7 +26,7 @@ for i in 03 07 11 15 19 23; do
     any2fasta assemblies/miniasm_"$i".gfa > assemblies/miniasm_"$i".fasta
 done
 for i in 04 08 12 16 20 24; do
-    raven --threads "$threads" --disable-checkpoints subsampled_reads/sample_"$i".fastq > assemblies/raven_"$i".fasta
+    raven --threads "$threads" --disable-checkpoints --graphical-fragment-assembly assemblies/raven_"$i".gfa subsampled_reads/sample_"$i".fastq > assemblies/raven_"$i".fasta
 done
 ```
 
