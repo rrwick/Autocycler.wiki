@@ -5,8 +5,10 @@ Usage: autocycler decompress [OPTIONS] --in_gfa <IN_GFA>
 
 Options:
   -i, --in_gfa <IN_GFA>      Autocycler GFA file (required)
-  -o, --out_dir <OUT_DIR>    Directory where decompressed sequences will be saved (either -o or -f is required)
-  -f, --out_file <OUT_FILE>  FASTA file where decompressed sequences will be saved (either -o or -f is required)
+  -o, --out_dir <OUT_DIR>    Directory where decompressed sequences will be saved (either -o or -f
+                             is required)
+  -f, --out_file <OUT_FILE>  FASTA file where decompressed sequences will be saved (either -o or -f
+                             is required)
   -h, --help                 Print help
   -V, --version              Print version
 ```
