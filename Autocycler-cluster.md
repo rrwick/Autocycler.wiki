@@ -17,3 +17,18 @@ Options:
   -V, --version
           Print version
 ```
+
+
+## Notes
+
+* Distance matrix is asymmetric
+  * Allows for telling if one sequence is contained in another
+* Clusters are first defined using a threshold on the UPGMA tree.
+* Then are iteratively refined: try splitting each cluster, see if the score improves.
+  * Balance score
+  * Tightness score
+    * https://www.desmos.com/calculator/jfplrrjeyu
+* Two basic types of refinement:
+  * A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
+  * An outlier can be removed from a cluster to improve its tightness.
+
