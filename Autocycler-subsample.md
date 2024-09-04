@@ -13,3 +13,16 @@ Options:
   -h, --help                             Print help
   -V, --version                          Print version
 ```
+
+
+
+## Notes
+
+* Trying to balance two things:
+  1. More independence between read sets
+  2. Enough reads in each read set to get a good assembly
+* Anything over ~100x is probably overkill, i.e. #2 doesn't improve much over 100x.
+* Anything under ~25x will probably struggle to assemble well.
+* Uses same formula as Trycycler subsample
+* Note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
+
