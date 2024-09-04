@@ -15,3 +15,4 @@
   * [[Autocycler dotplot]]
   * [[Autocycler table]]
 * [[FAQ and miscellaneous tips]]
+* [[Glossary]]
