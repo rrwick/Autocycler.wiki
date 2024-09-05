@@ -50,5 +50,5 @@ If you plan on using these often, you can install them by copying them to a dire
 The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains a conda environment file for installing some commonly-used long-read assemblers. To create an environment with the helper scripts included, run this from the `scripts` directory:
 ```bash
 conda env create --file environment.yml --name long-read-assemblers
-cp canu_trim.py *.sh $(conda info --base)/envs/long-read-assemblers/bin
+cp *.py *.sh $(conda info --base)/envs/long-read-assemblers/bin
 ```
