@@ -32,3 +32,12 @@ cargo build --release
 ```
 
 You'll find the freshly built executable in `target/release/autocycler`, which you can then move to an appropriate location that's in your `PATH` variable.
+
+
+
+
+## Installing helper scripts
+
+The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with some Python and Bash scripts to help with genome assembly. See the [[Generating assemblies]] page for more information.
+
+If you plan on using these often, you can install them by copying them to a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
