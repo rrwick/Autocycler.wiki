@@ -1,11 +1,11 @@
-**contig**: a sequence from one of the input assemblies
+_**contig**_: a sequence from one of the input assemblies. Even though different assemblers might use different terms for their assembled sequences, in the context of Autocycler, I refer to them all as 'contigs'.
 
-**unitig**: a sequence created by Autocycler's compacted De Bruijn graph
+_**unitig**_: a sequence created by Autocycler's compacted De Bruijn graph
 
-**anchor unitig**: a unitig which appears exactly once in each input assembly
+_**anchor unitig**_: a unitig which appears exactly once in each input assembly
 
-**bridge**: a connection between two anchor unitigs
+_**bridge**_: a connection between two anchor unitigs
 
-**unique bridge**: a bridge which doesn't conflict with any other bridges
+_**unique bridge**_: a bridge which doesn't conflict with any other bridges
 
-**conflicting bridge**: a bridge which conflicts with other bridges, i.e. both cannot be applied.
+_**conflicting bridge**_: a bridge which conflicts with other bridges, i.e. both cannot be applied.
