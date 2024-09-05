@@ -41,3 +41,14 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with some Python and Bash scripts to help with genome assembly. See the [[Generating assemblies]] page for more information.
 
 If you plan on using these often, you can install them by copying them to a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
+
+
+
+
+## Conda environment for long-read assemblers
+
+The `scripts` directory also contains a conda environment file for installing some commonly-used long-read assemblers.
+```bash
+conda env create --file environment.yml --name long-read-assemblers
+cp canu_trim.py $(conda info --base)/envs/long-read-assemblers/bin
+```
