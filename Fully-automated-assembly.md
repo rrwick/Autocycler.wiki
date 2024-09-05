@@ -1,6 +1,6 @@
 The following commands can be run without any human intervention.
 
-In addition to Autocycler, these commands require the following assemblers and supporting tools: Canu, canu_trim.py, Flye, miniasm, Minipolish, Raven and any2fasta.
+In addition to Autocycler, these commands use the helper scripts for long-read assemblers. See [[Generating input assemblies]] for more details.
 
 For more details on each step in the process, see the corresponding wiki page.
 
