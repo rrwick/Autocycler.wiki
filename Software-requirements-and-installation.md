@@ -10,7 +10,7 @@ Autocycler itself is a standalone tool which does not rely on other software to 
 
 Autocycler compiles to a single executable binary (called `autocycler`), which makes installation easy!
 
-Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains a pre-built binary for common operating systems (e.g. macOS, Ubuntu and CentOS). If you use one of these OSs, you can download the appropriate binary for your system and put the `autocycler` file in a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
+Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains a pre-built binary for common operating systems (e.g. macOS, Ubuntu and CentOS). If you use one of these OSs, you can download the appropriate binary for your system and put the `autocycler` file in a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`. If you can successfully run `autocycler --help`, then you should be good to go.
 
 Alternatively, you can skip installation and just run Autocycler from wherever the executable file is, like this: `/some/path/to/autocycler --help`.
 
