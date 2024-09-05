@@ -2,7 +2,7 @@
 
 Autocycler runs on macOS and Linux. It is coded in [Rust](https://www.rust-lang.org/), so you'll need to install Rust if you want to build Autocycler from source. However, many users can simply download pre-built binaries for their OS and will therefore not need Rust installed (see [[Installation]] for more detail).
 
-Autocycler itself is a standalone tool which does not rely on other software to run. However, you will need to use long-read assemblers to generate Autocycler's input assemblies. Which you use is up to you, but see the [[Generating assemblies]] page for more information.
+Autocycler itself is a standalone tool which does not rely on other software to run. However, you will need to use long-read assemblers to generate Autocycler's input assemblies. Which you use is up to you, but see the [[Generating input assemblies]] page for more information.
 
 
 
