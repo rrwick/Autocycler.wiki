@@ -14,22 +14,23 @@ autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 
 
 # Step 2: assemble each subsampled file
 mkdir assemblies
-for i in 01 05 09 13 17 21; do
-    canu -p canu -d canu_temp_"$i" -fast genomeSize="$genome_size" useGrid=false maxThreads="$threads" -nanopore subsampled_reads/sample_"$i".fastq
-    canu_trim.py canu_temp_"$i"/canu.contigs.fasta > assemblies/canu_"$i".fasta
-    rm -rf canu_temp_"$i"
+for i in 01 07 13 19; do
+    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" 32 "$genome_size"
 done
-for i in 02 06 10 14 18 22; do
-    flye --nano-hq subsampled_reads/sample_"$i".fastq --threads "$threads" --out-dir flye_temp_"$i"
-    cp flye_temp_"$i"/assembly.fasta assemblies/flye_"$i".fasta
-    rm -r flye_temp_"$i"
+for i in 02 08 14 20; do
+    flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" 32
 done
-for i in 03 07 11 15 19 23; do
-    miniasm_and_minipolish.sh subsampled_reads/sample_"$i".fastq "$threads" > assemblies/miniasm_"$i".gfa
-    any2fasta assemblies/miniasm_"$i".gfa > assemblies/miniasm_"$i".fasta
+for i in 03 09 15 21; do
+    miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" 32
 done
-for i in 04 08 12 16 20 24; do
-    raven --threads "$threads" --disable-checkpoints subsampled_reads/sample_"$i".fastq > assemblies/raven_"$i".fasta
+for i in 04 10 16 22; do
+    necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" 32 "$genome_size"
+done
+for i in 05 11 17 23; do
+    nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" 32 "$genome_size"
+done
+for i in 06 12 18 24; do
+    raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" 32
 done
 
 # Step 3: compress the input assemblies into a unitig graph
