@@ -12,7 +12,7 @@ Autocycler compiles to a single executable binary (called `autocycler`), which m
 
 Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains a pre-built binary for common operating systems (e.g. macOS, Ubuntu and CentOS). If you use one of these OSs, you can download the appropriate binary for your system and put the `autocycler` file in a directory that's in your `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
 
-Alternatively, you don't need to install Autocycler at all. Instead, you can just run it from wherever the `autocycler` executable happens to be, like this: `/some/path/to/autocycler --help`.
+Alternatively, you can skip installation and just run Autocycler from wherever the executable file is, like this: `/some/path/to/autocycler --help`.
 
 
 
