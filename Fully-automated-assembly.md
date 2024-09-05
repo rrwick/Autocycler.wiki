@@ -15,22 +15,22 @@ autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 
 # Step 2: assemble each subsampled file
 mkdir assemblies
 for i in 01 07 13 19; do
-    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" 32 "$genome_size"
+    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
 done
 for i in 02 08 14 20; do
-    flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" 32
+    flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" "$threads"
 done
 for i in 03 09 15 21; do
-    miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" 32
+    miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" "$threads"
 done
 for i in 04 10 16 22; do
-    necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" 32 "$genome_size"
+    necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" "$threads" "$genome_size"
 done
 for i in 05 11 17 23; do
-    nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" 32 "$genome_size"
+    nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" "$threads" "$genome_size"
 done
 for i in 06 12 18 24; do
-    raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" 32
+    raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
 done
 
 # Step 3: compress the input assemblies into a unitig graph
