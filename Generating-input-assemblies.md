@@ -9,3 +9,4 @@ Each takes the same arguments in the same order:
 Some notes:
 * Not all assembly tools need the genome size parameter, but it can always be included (will be ignored for tools that don't use it).
 * All tools will produce a FASTA file as their final result. Some tools will also produce a GFA file.
+* All other files (intermediate files, logs, etc) will be deleted.
