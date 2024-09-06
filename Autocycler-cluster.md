@@ -31,5 +31,7 @@ Options:
 * Two basic types of refinement:
   * A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
   * An outlier can be removed from a cluster to improve its tightness.
-* `--min_assemblies` is automatically set with the following logic: one-quarter of the assembly count (rounded) but no less than 2.
+* `--min_assemblies` is automatically set with the following logic:
+  * If there is just 1 input assembly (weird) then it's set to one.
+  * Otherwise, it is one-quarter of the assembly count (rounded) but no less than 2.
 
