@@ -30,29 +30,29 @@ Options:
 
 To create a toy example for these documentation pages, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
 
+None of the four input assemblies are exactly correct. They contain the following errors:
+* `a.fasta` errors:
+  * 6-bp deletion in contig `a1`
+  * 18-bp inversion in contig `a1`
+  * 1-bp insertion in contig `a2`
+* `b.fasta` errors:
+  * contigs `b1` and `b2` failed to circularise cleanly (contain excess sequence creating start-end overlaps)
+  * 1-bp substitution in contig `b2`
+* `c.fasta` errors:
+  * two close 1-bp substitutions in contig `c1`
+  * does not contain a contig for the smaller sequence in the genome
+* `d.fasta` errors:
+  * contigs `d1` and `d2` failed to circularise cleanly (missing sequence creating start-end gaps)
+  * 1-bp substitution in contig `d1`
+  * contains an additional erroneous contig
+
 Running `autocycler compress` on all four input assemblies produces a unitig graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/compress-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/compress.png" alt="autocycler compress" width="100%"></picture></p>
 
-Note that since these toy sequences are unrealistically small, I had to reduce the _k_-mer size to 13-bp: `--kmer 13`.
+Note that since these toy sequences are unrealistically small, I used `--kmer 13` to reduce the _k_-mer size.
 
-The unitig graph contains structures for two main reasons. First, repeats collapse together, similar to what occurs in a short-read genome assembly. This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences creates bubbles.
+The unitig graph contains structures for two main reasons. First, repeats collapse together, similar to what occurs in a short-read genome assembly. This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences create bubbles.
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features.png" alt="unitig graph features" width="57%"></picture></p>
 
 Each of the eight input sequences follows a path (saved as a path line in the [GFA file](https://gfa-spec.github.io/GFA-spec/GFA1.html)) through this graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="75%"></picture></p>
-
-None of the four input assemblies are exactly correct, each containing some errors:
-* __`a.fasta`__
-  * contains a 6-bp deletion in `a1`
-  * contains an 18-bp inversion in `a1`
-  * contains a 1-bp insertion in `a2`
-* __`b.fasta`__
-  * both `b1` and `b2` failed to circularise cleanly (contain excess sequence creating start-end overlaps)
-  * contains a 1-bp substitution in `b2`
-* __`c.fasta`__
-  * contains two close 1-bp substitutions in `c1`
-  * is missing the smaller sequence in the genome
-* __`d.fasta`__
-  * both `d1` and `d2` failed to circularise cleanly (missing sequence creating start-end gaps)
-  * contains a 1-bp substitution in `d1`
-  * contains an additional erroneous contig
