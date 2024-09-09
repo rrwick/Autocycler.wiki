@@ -26,9 +26,9 @@ Options:
 
 
 
-## Example
+## Toy example
 
-To create a toy example for these documentation pages, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
+To create a simple example for these documentation pages, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
 
 None of the four input assemblies are exactly correct. They contain the following errors:
 * `a.fasta` errors:
