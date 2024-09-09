@@ -1,6 +1,6 @@
 ## Basics
 
-The `autocycler compress` command uses your input assemblies to build a compacted De Bruijn graph. This serves a few purposes. First, since the input assemblies are all quite similar (they are alternative assemblies of the same genome), the graph structure compresses them down into a much smaller file. Second, the graph remembers the path of each input sequence, which means that the input assemblies can be fully recovered from this graph (see [[Autocycler decompress]]. And more importantly for Autocycler, the graph structure provides a convenient way to manipulate the sequences in later steps, e.g. trimming overlap with [[Autocycler trim]] or building a consensus with [[Autocycler resolve]].
+The `autocycler compress` command uses your input assemblies to build a compacted De Bruijn graph (a.k.a. a unitig graph). This serves a few purposes. First, since the input assemblies are all quite similar (they are alternative assemblies of the same genome), the graph structure compresses them down into a much smaller file. Second, the graph remembers the path of each input sequence, which means that the input assemblies can be fully recovered from this graph (see [[Autocycler decompress]]. And more importantly for Autocycler, the graph structure provides a convenient way to manipulate the sequences in later steps, e.g. trimming overlap with [[Autocycler trim]] or building a consensus with [[Autocycler resolve]].
 
 
 
@@ -22,29 +22,16 @@ Options:
 
 ## Example
 
-For a toy example, I will use the following sequences:
-<details>
-<summary><b>a.fasta</b></summary>
-<figure>
-<pre>
-<code>>a_1
-TCCCTTATCGCTTCCGGAAAATGACTTACTCAATCTGCAGAACTGTGACCTGTGTTCTGGAATCTCACGTGGGAAATAGTAAAGGAATATGATTAACCGATGTATAAGTTTTTCCTCTGTAAACATTACCTGCCAAGACCCAGATATGATTAACCGATCCCTTGCAATTGAGCGACCAAGGACTCCACTAACAACTTTGCTTGCACTAAACTAAGCCTTGGTTGTACTATAACATCAAAGTCTGACAATGATACGGCGTACCTCGCCTTATTATGAAGAGATATGATTAACCGA
->a_2
-GCAGTTCAATCCAATAAATACCAGTACACGTTGGATGAAGCTAACTCCGCTCAATACGAGGCTTTGAGCACATTCGTAACTTGCACTAAACTAAGTAGGCG</code>
-</pre>
-</figure>
-</details>
+To create a toy example for these documentation pages, I will use the following sequences: `a.fasta`, `b.fasta`, `c.fasta` and `d.fasta`. These are alternative assemblies of a toy genome, where the 'true' genome has two circular sequences: 300 bp and 100 bp.
 
-<details>
-<summary><b>b.fasta</b></summary>
-<figure>
-<pre>
-<code>>b_1
-TGCAAGCAAAGTTGTTAGTGGAGTCCTTGGTCGCTCAATTGCAAGGGATCGGTTAATCATATCTGGGTCTTGGCAGGTAATGTTTACAGAGGAAAAACTTATACATCGGTTAATCATATTCCTTTACTATTTCCCACGTGAGATTCCAGAACACAGGTCACAGTTCTGCGTCCGCAGATTGAGTAAGTCATTTTCCGGAAGCGATAAGGGATCGGTTAATCATATCTCTTCATAATAAGGCGAGGTACGCCGTATCATTGTCATACTATAACATCAAAGTCCAACCAAGGCTTAGTTTAGTGCAAGCAAAGTTGTTAGTGGAGTCCTTGGTC
->b_2
-TGCTCAAAGCCTCGTATTGAGAGGAGTTAGCTTCACCAACGTGTACTGGTATTTATTGGATTGAACTGCCGCCTACTTAGTTTAGTGCAAGTTACGAATGTGCTCAAAGCCTCGTATTGAGCGGAGTTAGCTTCACCAACGTGTACTGGTATTTATTGGATTGAACTGCCGCCTACTT</code>
-</pre>
-</figure>
-</details>
+Running `autocycler compress` on these input assemblies produces a unitig graph:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/compress.png" alt="autocycler compress" width="100%"></p>
+
+The unitig graph contains structures for two main reasons. First, repeats in the sequences collapse together (similar to what occurs in a short-read genome assembly). This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences creates bubbles in the graph.
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/features.png" alt="unitig graph features" width="57%"></p>
+
+Each of the 8 input sequences is represented as a path through this graph:
+<p align="center"><img src="https://github.com/rrwick/Polypolish/wiki/images/toy_example/paths.png" alt="input sequences paths" width="90%"></p>
+
 
 ## Notes
