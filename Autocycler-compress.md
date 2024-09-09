@@ -30,13 +30,16 @@ Options:
 
 To create a toy example for these documentation pages, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
 
-Running `autocycler compress` on these input assemblies produces a unitig graph:
+Running `autocycler compress` on all four input assemblies produces a unitig graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/compress-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/compress.png" alt="autocycler compress" width="100%"></picture></p>
 
+Note that since these toy sequences are unrealistically small, I had to reduce the _k_-mer size to 13-bp: `--kmer 13`.
 
-The unitig graph contains structures for two main reasons. First, repeats in the sequences collapse together (similar to what occurs in a short-read genome assembly). This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences creates bubbles in the graph.
+
+
+The unitig graph contains structures for two main reasons. First, repeats collapse together, similar to what occurs in a short-read genome assembly. This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences creates bubbles.
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features.png" alt="unitig graph features" width="57%"></picture></p>
 
-Each of the 8 input sequences is represented as a path through this graph:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="90%"></picture></p>
+Each of the eight input sequences is represented as a path through this graph:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="75%"></picture></p>
 
