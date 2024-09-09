@@ -56,3 +56,5 @@ The unitig graph contains structures for two main reasons. First, repeats collap
 
 Each of the eight input contigs follows a path (saved as a path line in the [GFA file](https://gfa-spec.github.io/GFA-spec/GFA1.html)) through this graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="75%"></picture></p>
+
+When looking at the graph, you might wonder why there are simple linear paths which could in principle be merged to simplify the graph's structure. These breaks provide places for each input contig to start and end. The paths shown above highlight this for this example graph.
