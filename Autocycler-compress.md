@@ -40,3 +40,19 @@ The unitig graph contains structures for two main reasons. First, repeats collap
 
 Each of the eight input sequences follows a path (saved as a path line in the [GFA file](https://gfa-spec.github.io/GFA-spec/GFA1.html)) through this graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="75%"></picture></p>
+
+None of the four input assemblies are exactly correct, each containing some errors:
+* __`a.fasta`__
+  * contains a 6-bp deletion in `a1`
+  * contains an 18-bp inversion in `a1`
+  * contains a 1-bp insertion in `a2`
+* __`b.fasta`__
+  * both `b1` and `b2` failed to circularise cleanly (contain excess sequence creating start-end overlaps)
+  * contains a 1-bp substitution in `b2`
+* __`c.fasta`__
+  * contains two close 1-bp substitutions in `c1`
+  * is missing the smaller sequence in the genome
+* __`d.fasta`__
+  * both `d1` and `d2` failed to circularise cleanly (missing sequence creating start-end gaps)
+  * contains a 1-bp substitution in `d1`
+  * contains an additional erroneous contig
