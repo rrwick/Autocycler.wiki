@@ -47,7 +47,7 @@ Options:
 
 Running `autocycler cluster` on the unitig graph for our toy example produces the following clusters:
 
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster" width="45%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster" width="40%"></picture></p>
 
 Contigs `a1`, `b1`, `c1` and `d1` are all close in the UPGMA tree, producing cluster 1. Contigs `a2`, `b2` and `d2` also form a nice group (cluster 2), despite not having a contig from all of the assemblies.
 
