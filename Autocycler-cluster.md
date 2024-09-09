@@ -47,8 +47,11 @@ Options:
 
 Running `autocycler cluster` on the unitig graph for our toy example produces the following clusters:
 
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster tree" width="40%"></picture></p>
 
 Contigs `a1`, `b1`, `c1` and `d1` are all close in the UPGMA tree, producing cluster 1. Contigs `a2`, `b2` and `d2` also form a nice group (cluster 2), despite not having a contig from all of the assemblies.
 
 Contig `d3` has no close neighbours in the tree, so it forms cluster 3 by itself. Since this cluster only contains a contig from one assembly (below the `--min_assemblies` threshold), this cluster fails QC and will not be used in subsequent steps.
+
+For each cluster, its component of the graph is saved as a separate file named `1_untrimmed.gfa`. Here are the graphs for the two QC-pass clusters in this example:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed.png" alt="untrimmed cluster graphs" width="50%"></picture></p>
