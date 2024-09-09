@@ -55,3 +55,5 @@ Contig `d3` has no close neighbours in the tree, so it forms cluster 3 by itself
 
 For each cluster, its component of the graph is saved as a separate file named `1_untrimmed.gfa`. Here are the graphs for the two QC-pass clusters in this example:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed.png" alt="untrimmed cluster graphs" width="55%"></picture></p>
+
+The next two steps in the process ([[Autocycler trim]] and [[Autocycler resolve]]) operate on a per-cluster basis using these graphs.
