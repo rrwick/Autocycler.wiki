@@ -1,3 +1,7 @@
+## Basics
+
+
+
 ## Usage
 
 ```
@@ -35,3 +39,8 @@ Options:
   * If there is just 1 input assembly (weird) then it's set to one.
   * Otherwise, it is one-quarter of the assembly count (rounded) but no less than 2.
 
+
+
+## Toy example
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster" width="50%"></picture></p>
