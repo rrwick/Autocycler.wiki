@@ -23,6 +23,7 @@ Options:
 ## Notes
 
 * While different _k_-mer sizes will produce different unitig graphs, the final result of Autocycler is not sensitive to this parameter, so there is usually no need to change it from the default value.
+* Computational performance
 
 
 
