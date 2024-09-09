@@ -15,5 +15,8 @@
 * Additional commands
   * [[Autocycler decompress]]
   * [[Autocycler dotplot]]
-* [[FAQ and miscellaneous tips]]
-* [[Glossary]]
+* Other pages
+  * [[Metrics]]
+  * [[Linear sequences]]
+  * [[FAQ and miscellaneous tips]]
+  * [[Glossary]]
