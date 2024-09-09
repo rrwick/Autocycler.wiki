@@ -20,6 +20,12 @@ Options:
 
 
 
+## Notes
+
+* Autocycler builds its De Bruijn graph using _k_-mers with a default size of 51 bp. While different _k_ sizes will produce different unitig graphs, the final result of Autocycler is not sensitive to this parameter, so there is usually no need to change it from the default value.
+
+
+
 ## Example
 
 To create a toy example for these documentation pages, I will use the following sequences: `a.fasta`, `b.fasta`, `c.fasta` and `d.fasta`. These are alternative assemblies of a toy genome, where the 'true' genome has two circular sequences: 300 bp and 100 bp.
@@ -34,5 +40,3 @@ The unitig graph contains structures for two main reasons. First, repeats in the
 Each of the 8 input sequences is represented as a path through this graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/paths.png" alt="input sequences paths" width="90%"></picture></p>
 
-
-## Notes
