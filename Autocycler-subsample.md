@@ -1,4 +1,16 @@
-## Usage
+## Basics
+
+
+
+## Example command
+
+```bash
+autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 5.5m
+```
+
+
+
+## Full usage
 
 ```
 Usage: autocycler subsample [OPTIONS] --reads <READS> --out_dir <OUT_DIR> --genome_size <GENOME_SIZE>
