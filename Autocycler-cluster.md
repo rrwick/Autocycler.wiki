@@ -1,8 +1,22 @@
 ## Basics
 
+The `autocycler cluster` command groups input contigs into clusters. A cluster is a group of contigs which represent the same genomic sequence. It also decides which of these clusters should be included in the final assembly (QC-pass) and which should not (QC-fail).
+
+For example, in a bacterial genome with a chromosome and a plasmid, each input assembly should ideally contain a contig for the complete chromosome and a contig for the complete plasmid. This step should produce a cluster of chromosome contigs and a cluster of plasmid contigs, both of which should pass QC. Any additional contigs which do not cluster well (e.g. fragmented pieces of the genome from an input assembly that failed to complete) will end up in clusters that fail QC.
 
 
-## Usage
+
+## Example command
+
+```bash
+autocycler cluster -a autocycler
+```
+
+This command takes a directory created by [[Autocycler compress]] named `autocycler` contains the `input_assemblies.gfa` file.
+
+
+
+## Full usage
 
 ```
 Usage: autocycler cluster [OPTIONS] --autocycler_dir <AUTOCYCLER_DIR>
