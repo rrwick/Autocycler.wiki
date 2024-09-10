@@ -49,15 +49,15 @@ Running `autocycler cluster` on the unitig graph for our toy example produces th
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix.png" alt="autocycler cluster matrix" width="50%"></picture></p>
 
-These distances are made by comparing each contig's path through the unitig graph, not by comparing sequences directly, making it very fast to compute. Each distance is calculated as 1 - (A ∩ B) / A, where A ∩ B is the total length of all unitigs shared by both sequences and A is the total length of all unitigs in the first sequence. Note that this formula creates an asymmetric distance matrix which is useful because it allows us to distinguish when one sequence is contained within another sequence. For example, all of d2's unitigs are contained in b2's path but b2 also contains unitigs that are not in d2's path. These means that the d2-vs-b2 distance is 0 while the b2-vs-d2 distance is 0.06.
+These distances are made by comparing each contig's set of unitigs in the graph, not by comparing sequences directly, making it very fast to compute. Each distance is calculated as 1 - (A ∩ B) / A, where A ∩ B is the total length of all unitigs shared by both sequences and A is the total length of all unitigs in the first sequence. Note that this formula creates an asymmetric distance matrix which is useful because it allows us to distinguish when one sequence is contained within another sequence. For example, all of d2's unitigs are contained in b2's path but b2 also contains unitigs that are not in d2's path. These means that the d2-vs-b2 distance is 0 while the b2-vs-d2 distance is 0.06.
 
 These distances are then used to perform [UPGMA clustering](https://en.wikipedia.org/wiki/UPGMA):
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster tree" width="45%"></picture></p>
 
-Contigs `a1`, `b1`, `c1` and `d1` are all close in the UPGMA tree, producing cluster 1. Contigs `a2`, `b2` and `d2` also form a nice group (cluster 2), despite not having a contig from all of the assemblies.
+Contigs `a1`, `b1`, `c1` and `d1` are all close in the UPGMA tree, producing cluster 1. Contigs `a2`, `b2` and `d2` also form a close group (cluster 2), despite not having a contig from all of the assemblies.
 
-Contig `d3` has no close neighbours in the tree, so it forms cluster 3 by itself. Since this cluster only contains a contig from one assembly (below the `--min_assemblies` threshold), this cluster fails QC and will not be used in subsequent steps.
+Contig `d3` has no close neighbours in the tree, so it forms cluster 3 by itself. Since this cluster only contains a contig from one assembly (below the `--min_assemblies` threshold), it fails QC and will not be used in subsequent steps.
 
 For each cluster, its component of the graph is saved as a separate file named `1_untrimmed.gfa`. Here are the graphs for the two QC-pass clusters in this example:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/untrimmed.png" alt="untrimmed cluster graphs" width="55%"></picture></p>
