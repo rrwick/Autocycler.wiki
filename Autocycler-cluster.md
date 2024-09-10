@@ -45,7 +45,13 @@ Options:
 
 ## Toy example
 
-Running `autocycler cluster` on the unitig graph for our toy example produces the following clusters:
+Running `autocycler cluster` on the unitig graph for our toy example produces the following distance matrix for all input contigs:
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix.png" alt="autocycler cluster matrix" width="40%"></picture></p>
+
+These distances are made by comparing each contig's path through the unitig graph, not by comparing sequences directly, making it very fast to compute. Each distance is calculated as 1 - (A ∩ B) / A, where A ∩ B is the total length of all unitigs shared by both sequences and A is the total length of all unitigs in the first sequence. Note that this formula creates an asymmetric distance matrix (e.g. a1-vs-a2 ≠ a2-vs-a1). This is useful because it allows us to distinguish when one sequence is contained within another sequence.
+
+These distances are then used to perform [UPGMA clustering](https://en.wikipedia.org/wiki/UPGMA):
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/cluster.png" alt="autocycler cluster tree" width="40%"></picture></p>
 
