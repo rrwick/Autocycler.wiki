@@ -47,7 +47,7 @@ Options:
 
 Running `autocycler cluster` on the unitig graph for our toy example produces the following distance matrix for all input contigs:
 
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix.png" alt="autocycler cluster matrix" width="40%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/matrix.png" alt="autocycler cluster matrix" width="50%"></picture></p>
 
 These distances are made by comparing each contig's path through the unitig graph, not by comparing sequences directly, making it very fast to compute. Each distance is calculated as 1 - (A ∩ B) / A, where A ∩ B is the total length of all unitigs shared by both sequences and A is the total length of all unitigs in the first sequence. Note that this formula creates an asymmetric distance matrix which is useful because it allows us to distinguish when one sequence is contained within another sequence. For example, all of d2's unitigs are contained in b2's path but b2 also contains unitigs that are not in d2's path. These means that the d2-vs-b2 distance is 0 while the b2-vs-d2 distance is 0.06.
 
