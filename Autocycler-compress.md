@@ -1,6 +1,6 @@
 ## Basics
 
-The `autocycler compress` command uses your input assemblies to build a compacted De Bruijn graph (a.k.a. a unitig graph). This serves a few purposes. First, since the input assemblies are all quite similar (they are alternative assemblies of the same genome), the graph structure compresses them down into a much smaller file. Second, the graph remembers the path of each input sequence, which means that the input assemblies can be fully recovered from this graph (see [[Autocycler decompress]]. And more importantly for Autocycler, the graph structure provides a convenient way to manipulate the sequences in later steps, e.g. trimming overlap with [[Autocycler trim]] or building a consensus with [[Autocycler resolve]].
+The `autocycler compress` command uses your input assemblies to build a compacted De Bruijn graph (a.k.a. a unitig graph). This serves a few purposes. First, since the input assemblies are all quite similar (they are alternative assemblies of the same genome), the graph structure compresses them down into a much smaller file. Second, the graph remembers the path of each input sequence, which means that the input assemblies can be fully recovered from this graph (see [[Autocycler decompress]]. Third, the graph structure provides a convenient way to manipulate the sequences in later steps, e.g. trimming overlap with [[Autocycler trim]] or building a consensus with [[Autocycler resolve]].
 
 
 
