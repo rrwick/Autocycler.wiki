@@ -2,6 +2,8 @@
 
 Each of the read subsets made by [[Autocycler subsample]] can now be assembled, producing multiple alternative assemblies of the same genome. It is beneficial to use different assemblers, as different tools can make different errors. While these assemblies are not produced by Autocycler, I have produced some helper scripts for common long-read assemblers to make them easier to run.
 
+Importantly, the input assemblies should be complete, i.e. each replicon in the genome should be assembled into a single contig. Autocycler can tolerate one or two fragmented input assemblies, but if most or all input assemblies are fragmented, it will not work well. In order to achieve this, you will likely need long reads which are at least as long as the longest repeat in the genome. For most bacterial genomes, 10kbp reads will be sufficient, but some genomes with long repeats will require longer reads.
+
 
 
 ## Example commands
@@ -50,4 +52,4 @@ The software requirements for each script are described at the top of the file. 
 
 ## Optional manual intervention
 
-* Discard any input assemblies which look bad. Can use GFA to help (often makes fragmentation clear).
+* Discard any input assemblies which look incomplete. Can use GFA to help (often makes fragmentation clear).
