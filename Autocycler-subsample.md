@@ -32,6 +32,13 @@ Options:
 
 
 
+## Notes
+
+* Genome size is required. If you don't know, try a quick Raven assembly.
+
+
+
+
 ## Implementation details
 
 Autocycler subsample is based on [Trycycler subsample](https://github.com/rrwick/Trycycler/wiki/Generating-assemblies#subsampling-reads), sharing much of its logic but with a faster implementation.
