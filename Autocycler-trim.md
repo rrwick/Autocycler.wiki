@@ -33,7 +33,7 @@ Options:
 
 ## Toy example
 
-Only contigs `b1` and `b2` contain overlap. These are their paths through the unitig graph, with the overlap highlighted and the overlap-free trimmed paths below:
+Of all the input contigs in the toy example, only `b1` and `b2` contain overlap. These are their paths through the unitig graph, with the overlap highlighted and the overlap-free trimmed paths below:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths.png" alt="Autocycler trimming paths" width="90%"></picture></p>
 
 <br>
