@@ -1,12 +1,45 @@
+## Basics
+
+Each of the read subsets made by [[Autocycler subsample]] can now be assembled, producing multiple alternative assemblies of the same genome. It is beneficial to use different assemblers, as different tools can make different errors. While these assemblies are not produced by Autocycler, I have produced some helper scripts for common long-read assemblers to make them easier to run.
+
+
+
+## Example commands
+
+```bash
+mkdir assemblies
+for i in 01 07 13 19; do
+    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
+done
+for i in 02 08 14 20; do
+    flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" "$threads"
+done
+for i in 03 09 15 21; do
+    miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" "$threads"
+done
+for i in 04 10 16 22; do
+    necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" "$threads" "$genome_size"
+done
+for i in 05 11 17 23; do
+    nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" "$threads" "$genome_size"
+done
+for i in 06 12 18 24; do
+    raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
+done
+```
+
+These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that the assemblies produced by any one tool are from maximally independent reads.
+
+
+
 ## Assembly helper scripts
+
+The helper scripts are written in Bash and can be found in the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory of the Autocycler repository.
 
 Each takes the same arguments in the same order:
 1. Input reads (FASTQ format)
 2. Location/prefix of output file(s) (excluding file extension)
 3. Thread count
-4. Genome size
+4. Genome size (only required by some scripts but can be safely included for all)
 
-Some notes:
-* Not all assembly tools need the genome size parameter, but it can always be included (will be ignored for tools that don't use it).
-* All tools will produce a FASTA file as their final result. Some tools will also produce a GFA file.
-* All other files (intermediate files, logs, etc) will be deleted.
+All scripts will produce a FASTA file as their final result with the name `prefix.fasta`. For tools that also produce a GFA file, this will be saved as `prefix.gfa`. The GFA file is not used by Autocycler, but it can be helpful for manual curation of assembly quality. The assemblies are performed in temporary directories, so all other files (intermediate files, logs, etc) will be deleted.
