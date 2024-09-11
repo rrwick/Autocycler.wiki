@@ -56,7 +56,7 @@ Options:
   * Otherwise, it is one-quarter of the assembly count (rounded) but no less than 2.
 * Manual curation:
   * Move clusters between `qc_pass` and `qc_fail` directories
-  * Re-run with different parameters
+  * Manually specify which nodes on the UPGMA tree should define clusters
 
 
 
