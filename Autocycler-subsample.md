@@ -1,6 +1,6 @@
 ## Basics
 
-The Autocycler subsample command exists to turn a single long-read set into multiple subsets that can be used to [[generate input assemblies for Autocycler|Generating input assemblies]]. The overlap between read subsets is minimised which helps to maximise the independence of the assemblies.
+The Autocycler subsample command exists to turn a single long-read set into multiple subsets that can be used to [[generate input assemblies for Autocycler|Generating input assemblies]]. The overlap between read subsets is minimised in order to maximise the independence of the assemblies.
 
 
 
