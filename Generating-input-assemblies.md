@@ -45,3 +45,9 @@ Each takes the same arguments in the same order:
 All scripts will produce a FASTA file as their final result with the name `prefix.fasta`. For tools that also produce a GFA file, this will be saved as `prefix.gfa`. The GFA file is not used by Autocycler, but it can be helpful for manual curation of assembly quality. The assemblies are performed in temporary directories, so all other files (intermediate files, logs, etc) will be deleted.
 
 The software requirements for each script are described at the top of the file. Some scripts (e.g. `flye.sh`) only require the assembler itself. Others (e.g. `miniasm.sh`) require other tools as well. If you use conda to manage your software dependencies, I have created a conda environment file which includes all tools needed for all helper scripts (see [[Software requirements and installation]]).
+
+
+
+## Optional manual intervention
+
+* Discard any input assemblies which look bad. Can use GFA to help (often makes fragmentation clear).
