@@ -10,7 +10,7 @@ The Autocycler subsample command exists to turn a single long-read set into mult
 autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 5.5m
 ```
 
-Note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
+Also note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
 
 
 
