@@ -37,6 +37,9 @@ Of all the input contigs in the toy example, only `b1` and `b2` contain overlap.
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths.png" alt="Autocycler trimming paths" width="90%"></picture></p>
 
 <br>
+
 After trimming is complete, the cluster graph is simplified and saved as `2_trimmed.gfa`. The result is similar to the untrimmed graph but slightly simpler due to the removed pieces:
-<br><br>
+
+<br>
+
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimmed-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimmed.png" alt="trimmed cluster graphs" width="55%"></picture></p>
