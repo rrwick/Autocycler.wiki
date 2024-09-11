@@ -46,13 +46,13 @@ Options:
 
 A 150× depth read set represents a typical case for Autocycler: not spectacular but not bad either. Each resulting subsampled set is completely independent from a few others but has some shared reads with most other sets. For example, read set 1 has no overlap with sets 6, 7, and 8, but it does overlap somewhat with the other sets.
 
-<br>
+<br><br>
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets2.png" alt="read subset example 2" width="60%"></picture></p>
 
 Since we have lower input depth in this example, Autocycler has made the subset depth lower as well. Unfortunately, the subsets overlap more, and no two subsets are completely independent.
 
-<br>
+<br><br>
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3.png" alt="read subset example 3" width="60%"></picture></p>
 
