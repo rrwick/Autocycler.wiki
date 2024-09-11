@@ -12,7 +12,6 @@ genome_size="5500000"
 autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
-mkdir assemblies
 for i in 01 07 13 19; do
     canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
 done
