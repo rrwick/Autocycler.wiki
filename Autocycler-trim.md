@@ -1,5 +1,9 @@
 ## Basics
 
+Long-read contigs sometimes contain excess sequence which needs to be trimmed off. This often occurs with circular sequence (most bacterial replicons) where overlap between the start and end of a contig. For small plasmids, this can sometimes involve the entire sequence being duplicated (or more) in a single contig. Linear sequences with hairpin ends can also create excess sequence which needs to be trimmed.
+
+This step is performed on a per-cluster basis. For each contig, Autocycler looks for two types of excess sequence: start-end circular overlap and hairpin overlap. Contigs are trimmed as necessary. After trimming, Autocycler discards any contigs with outlier lengths, so the remaining contigs in the cluster will all be in close agreement with each other.
+
 
 
 ## Usage
