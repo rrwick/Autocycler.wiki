@@ -10,6 +10,8 @@ The Autocycler subsample command exists to turn a single long-read set into mult
 autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 5.5m
 ```
 
+Note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
+
 
 
 ## Full usage
@@ -32,10 +34,12 @@ Options:
 
 ## Implementation details
 
+Autocycler subsample is based on [Trycycler subsample](https://github.com/rrwick/Trycycler/wiki/Generating-assemblies#subsampling-reads), sharing much of its logic but with a faster implementation.
+
+
 ### Step 1: shuffling
 
 The first thing Autocycler subsample does is randomly shuffle the reads. This is to account for any trends in the read set. For example, some Oxford Nanopore sequencing runs suffer from a drop in quality as the run progresses, so if your reads are in temporal order, the first _n_ reads could be better than the last _n_ reads. Randomly shuffling protects against this.
-
 
 
 ### Step 2: determining the subset depth
@@ -56,22 +60,11 @@ In plain language, this function says that an input read set of 25× depth will 
 I chose these values because 25× is a good lower bound (a read set of this depth might assemble well), 50× is a good target (all assemblers seem to work well in this range) and anything over 100× is unlikely to significantly improve assemblies.
 
 
-
 ### Step 3: assigning reads to subsets
 
 Autocycler subsample uses the mean read length to calculate how many reads should go in each subset to achieve the target subset read depth. This means the different subsets won't have the exact same number of bases, but they will be close.
 
 To maximise the independence of the subsets, the starting read index is offset by <em>r</em>/<em>c</em>, where _r_ is the read count and _c_ is the subset count. The value of _c_ is controlled by the `--count` option.
-
-
-
-* Trying to balance two things:
-  1. More independence between read sets
-  2. Enough reads in each read set to get a good assembly
-* Anything over ~100x is probably overkill, i.e. #2 doesn't improve much over 100x.
-* Anything under ~25x will probably struggle to assemble well.
-* Uses same formula as Trycycler subsample
-* Note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
 
 
 
