@@ -3,6 +3,15 @@
 
 ## Example command
 
+```bash
+for c in autocycler/clustering/qc_pass/cluster_*; do
+    autocycler resolve -c "$c"
+done
+```
+
+Autocycler resolve is typically run on each of the QC-pass clusters, so the command above is in a Bash loop.
+
+
 
 ## Full usage
 
