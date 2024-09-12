@@ -22,5 +22,10 @@ Options:
 ```
 
 
+## Notes
+
+* While Autocycler combine is typically run using each cluster's final graph (`5_final.gfa`), it can also be run on earlier graphs (e.g. `4_merged.gfa`) if desired.
+
+
 
 ## Toy example
