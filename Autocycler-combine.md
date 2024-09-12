@@ -1,4 +1,10 @@
-### Usage
+## Basics
+
+
+## Example command
+
+
+## Full usage
 
 ```
 Usage: autocycler combine --autocycler_dir <AUTOCYCLER_DIR> --in_gfas <IN_GFAS>...
@@ -9,3 +15,7 @@ Options:
   -h, --help                             Print help
   -V, --version                          Print version
 ```
+
+
+
+## Toy example
