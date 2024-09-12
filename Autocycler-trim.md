@@ -5,8 +5,18 @@ Long-read contigs sometimes contain excess sequence which needs to be trimmed of
 This step is performed on a per-cluster basis. For each contig, Autocycler looks for two types of excess sequence: start-end circular overlap and hairpin overlap. Contigs are trimmed as necessary. After trimming, Autocycler discards any contigs with outlier lengths, so the remaining contigs in the cluster will all be in close agreement with each other.
 
 
+## Example command
 
-## Usage
+```bash
+for c in autocycler/clustering/qc_pass/cluster_*; do
+    autocycler trim -c "$c"
+done
+```
+
+Autocycler trim is typically run on each of the QC-pass clusters, so the command above is in a Bash loop.
+
+
+## Full usage
 
 ```
 Usage: autocycler trim [OPTIONS] --cluster_dir <CLUSTER_DIR>
