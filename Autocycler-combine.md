@@ -3,6 +3,11 @@
 
 ## Example command
 
+```bash
+autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+```
+
+
 
 ## Full usage
 
