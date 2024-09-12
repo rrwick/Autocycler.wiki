@@ -29,3 +29,5 @@ Options:
 
 
 ## Toy example
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/combine-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/combine.png" alt="autocycler combine" width="50%"></picture></p>
