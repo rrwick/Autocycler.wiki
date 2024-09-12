@@ -31,6 +31,7 @@ Options:
 * Uses a dynamic-programming alignment algorithm, but based on unitigs, not bases. This saves a lot of time.
 * `--max_unitigs 0` will turn off trimming, e.g. if you've manually trimmed the sequences yourself.
 * Cannot distinguish between artefactual and genuine duplications. E.g. if a plasmid really is doubled, Autocycler trim will still cut it down to a single copy.
+* The `2_trimmed.gfa` graph made by Autocycler trim contains GFA path lines for the trimmed input contigs, so it can be used with [[Autocycler decompress]].
 
 
 
