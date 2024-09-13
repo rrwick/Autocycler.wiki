@@ -9,7 +9,7 @@ This page follows the same steps as the [[Fully automated assembly]], but it add
 threads=16
 genome_size="5500000"
 
-autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size "$genome_size"
+autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
 for i in 01 07 13 19; do
