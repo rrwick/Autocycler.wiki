@@ -10,7 +10,7 @@ threads=16
 genome_size="5500000"
 
 # Step 1: subsample the long-read set into multiple files
-autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size "$genome_size"
+autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
 
 # Step 2: assemble each subsampled file
 mkdir assemblies
