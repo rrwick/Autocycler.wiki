@@ -1,13 +1,13 @@
-## Introduction
+## Overview
 
 * [[Home]]
 * [[Software requirements and installation]]
+* [[Illustrated pipeline overview]]
 
 ## Quick start
 
 * [[Fully automated assembly]]
 * [[Manually curated assembly]]
-* [[Illustrated pipeline overview]]
 
 ##  Main Autocycler steps
 
