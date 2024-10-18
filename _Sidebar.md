@@ -3,7 +3,7 @@
 * Quick start
   * [[Fully automated assembly]]
   * [[Manually curated assembly]]
-* [[Illustrated pipeline overview]]
+  * [[Illustrated pipeline overview]]
 * Main Autocycler steps
   * Step 1: [[Autocycler subsample]]
   * Step 2: [[Generating input assemblies]]
