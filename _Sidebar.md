@@ -7,7 +7,7 @@
 * [[Manually curated assembly]]
 * [[Illustrated pipeline overview]]
 
-##  Main Autocycler steps
+###  Main Autocycler steps
 
 * Step 1: [[Autocycler subsample]]
 * Step 2: [[Generating input assemblies]]
