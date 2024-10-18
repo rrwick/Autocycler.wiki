@@ -1,12 +1,15 @@
 * [[Home]]
 * [[Software requirements and installation]]
 # Quick start
-  * [[Fully automated assembly]]
-  * [[Manually curated assembly]]
-  * [[Illustrated pipeline overview]]
-* Main Autocycler steps
-  * Step 1: [[Autocycler subsample]]
-  * Step 2: [[Generating input assemblies]]
+
+* [[Fully automated assembly]]
+* [[Manually curated assembly]]
+* [[Illustrated pipeline overview]]
+
+##  Main Autocycler steps
+
+Step 1: [[Autocycler subsample]]
+Step 2: [[Generating input assemblies]]
   * Step 3: [[Autocycler compress]]
   * Step 4: [[Autocycler cluster]]
   * Step 5: [[Autocycler trim]]
