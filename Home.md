@@ -40,4 +40,4 @@ Are you new to Autocycler and interested in trying it out? If so, you'll first n
 
 After that, I'd recommend that you look at the [[Illustrated pipeline overview]] and read the quick start pages. Autocycler can be run in a fully automated manner or with manual intervention.
 
-Finally, I'd suggest that you practise using Autocycler on the provided [[Demo datasets]]. Happy assembling!
+Finally, I'd suggest that you practise using Autocycler on the provided [[demo dataset|Demo dataset]]. Happy assembling!
