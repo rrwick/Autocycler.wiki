@@ -1,0 +1,2 @@
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/autocycler_overview-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/autocycler_overview.png" alt="Illustrated overview of Autocycler pipeline" width="100%"></picture></p>
