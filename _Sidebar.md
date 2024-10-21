@@ -8,6 +8,7 @@
 
 * [[Fully automated assembly]]
 * [[Manually curated assembly]]
+* [[Demo datasets]]
 
 ##  Main Autocycler steps
 
