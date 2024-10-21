@@ -1,1 +1,1 @@
-# Autocycler
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/logo.png" alt="Autocycler logo" width="90%"></picture></p>
