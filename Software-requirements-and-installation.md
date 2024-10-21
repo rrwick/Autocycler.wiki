@@ -47,7 +47,9 @@ If you plan on using these often, you can install them by copying them to a dire
 
 ## Conda environment for long-read assemblers
 
-The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains a conda environment file for installing some commonly-used long-read assemblers. To create an environment with the helper scripts included, run this from the `scripts` directory:
+The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish) and [Raven](https://github.com/lbcb-sci/raven).
+
+To create an environment with the helper scripts included, run this from the `scripts` directory:
 ```bash
 conda env create --file environment.yml --name long-read-assemblers
 cp *.py *.sh $(conda info --base)/envs/long-read-assemblers/bin
