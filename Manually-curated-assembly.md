@@ -52,6 +52,7 @@ autocycler cluster -a autocycler
 
 ## Manual step: curate clusters
 
+At this stage, you can inspect the clustering and, if desired, modify it before continuing with Autocycler. See [[this page|Autocycler-cluster#optional-manual-intervention]] for more details.
 
 
 ## Steps 5 and 6: trim and resolve each QC-pass cluster
