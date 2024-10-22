@@ -54,9 +54,13 @@ Options:
 * `--min_assemblies` is automatically set with the following logic:
   * If there is just 1 input assembly (weird) then it's set to one.
   * Otherwise, it is one-quarter of the assembly count (rounded) but no less than 2.
-* Manual curation:
-  * Move clusters between `qc_pass` and `qc_fail` directories
-  * Manually specify which nodes on the UPGMA tree should define clusters
+
+
+
+## Optional manual intervention
+
+* Move clusters between `qc_pass` and `qc_fail` directories
+* Manually specify which nodes on the UPGMA tree should define clusters
 
 
 
