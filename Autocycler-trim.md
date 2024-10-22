@@ -42,6 +42,7 @@ Options:
 * `--max_unitigs 0` will turn off trimming, e.g. if you've manually trimmed the sequences yourself.
 * Cannot distinguish between artefactual and genuine duplications. E.g. if a plasmid really is doubled, Autocycler trim will still cut it down to a single copy.
 * The `2_trimmed.gfa` graph made by Autocycler trim contains GFA path lines for the trimmed input contigs, so it can be used with [[Autocycler decompress]].
+* Can run [[Autocycler dotplot]] before/after trimming to inspect how the sequences relate to each other.
 
 
 
