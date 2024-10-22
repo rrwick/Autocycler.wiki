@@ -37,6 +37,8 @@ rm -r subsampled_reads
 
 ## Manual step: curate input assemblies
 
+At this stage, you can inspect each input assembly and decide whether you want to include it, delete it or modify it. Some genome assemblers (e.g. Flye) produce a GFA file which can be useful for judging completeness.
+
 
 
 ## Steps 3 and 4: compress and cluster input assemblies
