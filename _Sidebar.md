@@ -24,6 +24,7 @@
 
 * [[Autocycler decompress]]
 * [[Autocycler dotplot]]
+* [[Autocycler table]]
 
 ## Other pages
 
