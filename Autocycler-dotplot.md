@@ -1,6 +1,8 @@
 ## Basics
 
-Autocycler dotplot generates pairwise [dot plots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics) for input sequences. This can help to illuminate the differences between the sequences and potential sequence errors.
+Autocycler dotplot generates pairwise [dot plots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for input sequences. This can help to illuminate the differences between sequences and potential structural errors.
+
+Within an Autocycler assembly, the most common way to run Autocycler dotplot is before/after trimming a cluster's sequences with [[Autocycler trim]], allowing the user to subjectively judge whether the trimming was successful. However, Autocycler dotplot can also be run outside of an Autocycler assembly – just give it a FASTA file or directory of FASTA files as input, and it will produce all pairwise dot plots.
 
 
 
@@ -40,3 +42,13 @@ Options:
 * Blue for same-strand matches, red for opposite-strand matches.
 * Performance scales with sequence length (n) and sequence number (n^2).
 * While Autocycler dotplot can be run on large replicons (e.g. a bacterial chromosome), it can be slow, especially if there are many sequences.
+
+
+
+## Example 1: circular plasmid
+
+
+
+## Example 2: linear plasmid
+
+
