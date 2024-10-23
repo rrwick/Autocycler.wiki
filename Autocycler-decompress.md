@@ -1,4 +1,22 @@
-## Usage
+## Basics
+
+The `autocycler decompress` command performs the opposite of [[Autocycler compress]]: it takes a unitig graph as input and produces a directory of FASTA files as output.
+
+It can be used in two main ways:
+* By running `autocycler decompress` on the `input_assemblies.gfa` file made by [[Autocycler compress]], you can produce the input assemblies used to build that graph. Since they can be recovered from the graph, you can delete your input assemblies to save disk space.
+* By running `autocycler decompress` on the `2_trimmed.gfa` file made by [[Autocycler trim]], you can extract high-quality alternative sequences for a given cluster.
+
+
+
+## Example command
+
+```bash
+autocycler decompress -i autocycler/input_assemblies.gfa -o assemblies
+```
+
+
+
+## Full usage
 
 ```
 Usage: autocycler decompress [OPTIONS] --in_gfa <IN_GFA>
@@ -15,7 +33,7 @@ Options:
 
 
 
-## Caveats
+## Notes
 
 * Case is _not_ preserved with `autocycler compress`, so reconstructing sequences with `autocycler decompress` will give all-uppercase sequences, even if the originals had lowercase bases.
 * Autocycler cannot make use of any sequences smaller than the k-mer size (default 51). This means that if you have very small contigs in your assemblies, they will be ignored, and you will not be able to recover them with `autocycler decompress`.
