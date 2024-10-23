@@ -1,13 +1,37 @@
-## Usage
+## Basics
+
+
+# Example commands
+
+Create pairwise dot plots for all sequences in an Autocycler cluster, before and after trimming:
+```bash
+autocycler dotplot -i qc_pass/cluster_002/1_untrimmed.gfa -o qc_pass/cluster_002/1_untrimmed.png
+autocycler dotplot -i qc_pass/cluster_002/2_trimmed.gfa -o qc_pass/cluster_002/2_trimmed.png
+```
+
+Create pairwise dot plots for all sequences in a FASTA file:
+```bash
+autocycler dotplot -i sequences.fasta -o doplots.png
+```
+
+
+## Full usage
 
 ```
-Usage: autocycler dotplot [OPTIONS] --in_gfa <IN_GFA> --out_png <OUT_PNG>
+Usage: autocycler dotplot [OPTIONS] --input <INPUT> --out_png <OUT_PNG>
 
 Options:
-  -i, --in_gfa <IN_GFA>    Autocycler GFA file (required)
+  -i, --input <INPUT>      Input Autocycler GFA file, FASTA file or directory (required)
   -o, --out_png <OUT_PNG>  File path where dot plot PNG will be saved (required)
       --res <RES>          Size (in pixels) of dot plot image [default: 2000]
       --kmer <KMER>        K-mer size to use in dot plot [default: 32]
   -h, --help               Print help
   -V, --version            Print version
 ```
+
+
+
+## Notes
+
+* Performance scales with sequence length (n) and sequence number (n^2).
+* While Autocycler dotplot can be run on large replicons (e.g. a bacterial chromosome), it can be slow, especially if there are many sequences.
