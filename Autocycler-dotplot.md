@@ -1,7 +1,10 @@
 ## Basics
 
+Autocycler dotplot generates pairwise [dot plots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics) for input sequences. This can help to illuminate the differences between the sequences and potential sequence errors.
 
-# Example commands
+
+
+## Example commands
 
 Create pairwise dot plots for all sequences in an Autocycler cluster, before and after trimming:
 ```bash
@@ -13,6 +16,7 @@ Create pairwise dot plots for all sequences in a FASTA file:
 ```bash
 autocycler dotplot -i sequences.fasta -o doplots.png
 ```
+
 
 
 ## Full usage
@@ -33,5 +37,6 @@ Options:
 
 ## Notes
 
+* Blue for same-strand matches, red for opposite-strand matches.
 * Performance scales with sequence length (n) and sequence number (n^2).
 * While Autocycler dotplot can be run on large replicons (e.g. a bacterial chromosome), it can be slow, especially if there are many sequences.
