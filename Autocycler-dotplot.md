@@ -48,11 +48,45 @@ Options:
 
 ## Example 1: circular plasmid
 
+This example shows the Autocycler dotplot image for a small plasmid cluster, before and after running Autocycler trim. The circular nature of the sequence can be seen by the fact that the sequences are all in good agreement with each other, but with different starting positions. Before trimming, two sequences (from `assembly_05.fasta` and `assembly_09.fasta`) are twice the length of the others – these contigs contain an erroneously doubled version of the plasmid sequence. After trimming, all sequences are the same length (no doubled sequences) and there are fewer sequences because Autocycler trim discards sequences with outlier lengths.
+
+<table>
+  <tr>
+    <td>Before Autocycler trim:</td>
+    <td>After Autocycler trim:</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_1_untrimmed.png" alt="Autocycler dotplot example 1 untrimmed" width="100%"></td>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_1_trimmed.png" alt="Autocycler dotplot example 1 trimmed" width="100%"></td>
+  </tr>
+</table>
+
 
 
 ## Example 2: linear plasmid
+
+<table>
+  <tr>
+    <td>Before Autocycler trim:</td>
+    <td>After Autocycler trim:</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_2_untrimmed.png" alt="Autocycler dotplot example 2 untrimmed" width="100%"></td>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_2_trimmed.png" alt="Autocycler dotplot example 2 trimmed" width="100%"></td>
+  </tr>
+</table>
 
 
 
 ## Example 3: plasmid with repeats
 
+<table>
+  <tr>
+    <td>Before Autocycler trim:</td>
+    <td>After Autocycler trim:</td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_3_untrimmed.png" alt="Autocycler dotplot example 3 untrimmed" width="100%"></td>
+    <td><img src="https://github.com/rrwick/Autocycler/wiki/images/dotplot/example_3_trimmed.png" alt="Autocycler dotplot example 3 trimmed" width="100%"></td>
+  </tr>
+</table>
