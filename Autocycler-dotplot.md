@@ -48,7 +48,7 @@ Options:
 
 ## Example 1: circular plasmid
 
-This example shows the Autocycler dotplot image for a small plasmid cluster, before and after running Autocycler trim. The circular nature of the sequence can be seen by the fact that the sequences are all in good agreement with each other, but with different starting positions. Before trimming, two sequences (from `assembly_05.fasta` and `assembly_09.fasta`) are twice the length of the others – these contigs contain an erroneously doubled version of the plasmid sequence. After trimming, all sequences are the same length (no doubled sequences) and there are fewer sequences because Autocycler trim discards sequences with outlier lengths.
+This example shows the Autocycler dotplot images for a small plasmid, before and after running Autocycler trim. The circular nature of the sequence can be seen by the fact that the sequences are all in good agreement with each other, but with different starting positions. Before trimming, two sequences (from `assembly_05.fasta` and `assembly_09.fasta`) are twice the length of the others – these contigs contain an erroneously doubled version of the plasmid sequence. After trimming, all sequences are the same length (no doubled sequences) and there are fewer sequences because Autocycler trim discards sequences with outlier lengths.
 
 <table>
   <tr>
@@ -64,6 +64,8 @@ This example shows the Autocycler dotplot image for a small plasmid cluster, bef
 
 
 ## Example 2: linear plasmid
+
+This example shows the Autocycler dotplot images for a linear plasmid, before and after running Autocycler trim. This plasmid contains one blunt end and one hairpin end, the latter causing sequences to extend past the end of the plasmid on the opposite strand. This hairpin artefact can be seen as a cross structure in the before-trimming dot plots, but after trimming all sequences are the same length and no hairpin artefact is present.
 
 <table>
   <tr>
