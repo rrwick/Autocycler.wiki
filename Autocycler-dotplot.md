@@ -82,6 +82,8 @@ This example shows the Autocycler dotplot images for a linear plasmid, before an
 
 ## Example 3: plasmid with repeats
 
+Since dot plots show all matching _k_-mers, repeats in the sequence will also be visible. This example shows a plasmid that contains six copies of the same insertion sequence.
+
 <table>
   <tr>
     <td>Before Autocycler trim:</td>
