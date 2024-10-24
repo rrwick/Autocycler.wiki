@@ -52,3 +52,6 @@ Options:
 ## Example 2: linear plasmid
 
 
+
+## Example 3: plasmid with repeats
+
