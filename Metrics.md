@@ -1,11 +1,14 @@
+
+
+
 ## Input assembly metrics
 
 These metrics are created by [[Autocycler compress]] and can be found in `input_assemblies.yaml` (one file for each assembly):
-* `input_assemblies_count`
-* `input_assemblies_total_contigs`
-* `input_assemblies_total_length`
-* `input_assemblies_compressed_unitig_count`
-* `input_assemblies_compressed_unitig_total_length`
+* `input_assemblies_count`: the number of input assemblies used to build Autocycler's compacted De Bruijn graph (positive integer).
+* `input_assemblies_total_contigs`: the total number of contigs in all input assemblies (positive integer).
+* `input_assemblies_total_length`: the sum of the length of contigs in all input assemblies (positive integer).
+* `input_assemblies_compressed_unitig_count`: the number of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
+* `input_assemblies_compressed_unitig_total_length`: the sum of the length of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 
 
 
