@@ -2,6 +2,11 @@ During an assembly, Autocycler generates a number of metric-containing [YAML](ht
 
 
 
+## Tips for assessing quality
+
+* When performing many assemblies, look for outliers.
+
+
 ## Input assembly metrics
 
 These metrics are created by [[Autocycler compress]] and can be found in `input_assemblies.yaml` (one file for each assembly):
@@ -22,11 +27,11 @@ These metrics are created by [[Autocycler cluster]] and can be found in `cluster
 * `fail_cluster_count`: the number of clusters which failed Autocycler cluster's QC (positive integer). Lower is better, but having some QC-fail clusters is normal and not a cause for concern.
 * `pass_contig_count`: the number of contigs in all of the QC-pass clusters (positive integer). This should ideally be close to the input assembly count times the pass cluster count, i.e. each input assembly produced one contig for each QC-pass cluster. However, it is often smaller, especially if the genome contains small plasmids (which are often omitted in long-read assemblies).
 * `fail_contig_count`: the number of contigs in all of the QC-fail clusters (positive integer).
-* `pass_contig_fraction`: the fraction of contigs which ended up in a QC-pass cluster (floating point from 0–1). Ideally, this value should be high (close to one), which would indicate that the input assemblies were high quality and consistent.
+* `pass_contig_fraction`: the fraction of contigs which ended up in a QC-pass cluster (floating point from 0–1). Ideally, this value should be high (close to one), which indicates that the input assemblies were high quality and consistent.
 * `fail_contig_fraction`: the fraction of contigs which ended up in a QC-fail cluster (floating point from 0–1). This value and the previous value sum to 1. Ideally, this value should be low (close to zero).
-* `cluster_balance_score`
-* `cluster_tightness_score`
-* `overall_clustering_score`
+* `cluster_balance_score`: a value indicating how balanced the clustering was (floating point from 0–1). Ideally, this value should be high (close to one). A perfect score (1) indicates that each input assembly contributed one contig to each cluster. A low score indicates that input assemblies were uneven: contributing no contigs to some clusters and/or contributing multiple contigs to the same cluster.
+* `cluster_tightness_score`: a value indicating how tight the clustering was (floating point from 0–1). Ideally, this value should be high (close to one), which indicates that the sequences in each cluster are very similar to each other. A lower score indicates that some clusters have diverging sequences.
+* `overall_clustering_score`: a mean of the previous two scores: balance and tightness (floating point from 0–1). Ideally, this value should be high (close to one), which indicates that the input assemblies were consistent and clustered well.
 
 
 
