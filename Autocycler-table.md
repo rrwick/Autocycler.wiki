@@ -12,7 +12,7 @@ For this example, I assume you have conducted many Autocycler assemblies, where 
 ```bash
 autocycler table > metrics.tsv  // create the TSV header
 for sample in SAM*; do
-    autocycler table -a "$sample"/autocycler >> metrics.tsv  // append a TSV row
+    autocycler table -a "$sample"/autocycler -n "$sample" >> metrics.tsv  // append a TSV row
 done
 ```
 
