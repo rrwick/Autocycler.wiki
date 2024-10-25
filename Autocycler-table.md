@@ -16,7 +16,8 @@ for sample in SAM*; do
 done
 ```
 
-You will likely need to change the `SAM*` [glob](https://en.wikipedia.org/wiki/Glob_(programming)) to whatever will catch your samples.
+When you run `autocycler table`, you will likely need to change the `SAM*` [glob](https://en.wikipedia.org/wiki/Glob_(programming)) to whatever will catch your samples.
+
 
 
 ## Full usage
@@ -30,3 +31,12 @@ Options:
   -h, --help                             Print help
   -V, --version                          Print version
 ```
+
+
+
+## Notes
+
+* The default value for `--fields` includes metrics that are useful for judging how well the assembly went, but you can choose other metrics, if you want.
+* You can run all your assemblies using the [[fully automated method|Fully automated assembly]], build a TSV to assess how well they went, and then manually assess any samples which seem to have assembled poorly.
+
+
