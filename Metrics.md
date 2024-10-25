@@ -1,3 +1,4 @@
+During an assembly, Autocycler generates a number of metric-containing [YAML](https://en.wikipedia.org/wiki/YAML) files. These can be saved to a TSV file using [[Autocycler table]] or viewed directly. 
 
 
 
@@ -10,17 +11,19 @@ These metrics are created by [[Autocycler compress]] and can be found in `input_
 * `input_assemblies_compressed_unitig_count`: the number of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 * `input_assemblies_compressed_unitig_total_length`: the sum of the length of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 
+It's difficult to generalise about what constitutes 'good' or 'bad' values for the input assembly metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be a red flag. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approxmiately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
+
 
 
 ## Clustering metrics
 
 These metrics are created by [[Autocycler cluster]] and can be found in `clustering/clustering.yaml` (one file for each assembly):
-* `pass_cluster_count`
-* `fail_cluster_count`
-* `pass_contig_count`
-* `fail_contig_count`
-* `pass_contig_fraction`
-* `fail_contig_fraction`
+* `pass_cluster_count`: the number of clusters which passed Autocycler cluster's QC (positive integer). This should ideally match the number of replicons in the genome. For example, if a genome has one chromosome and two plasmids, then an ideal value would be 3.
+* `fail_cluster_count`: the number of clusters which failed Autocycler cluster's QC (positive integer). Lower is better, but having some QC-fail clusters is normal and not a cause for concern.
+* `pass_contig_count`: the number of contigs in all of the QC-pass clusters (positive integer). This should ideally be close to the input assembly count times the pass cluster count, i.e. each input assembly produced one contig for each QC-pass cluster. However, it is often smaller, especially if the genome contains small plasmids (which are often omitted in long-read assemblies).
+* `fail_contig_count`: the number of contigs in all of the QC-fail clusters (positive integer).
+* `pass_contig_fraction`: the fraction of contigs which ended up in a QC-pass cluster (floating point from 0–1). Ideally, this value should be high (close to one), which would indicate that the input assemblies were high quality and consistent.
+* `fail_contig_fraction`: the fraction of contigs which ended up in a QC-fail cluster (floating point from 0–1). This value and the previous value sum to 1. Ideally, this value should be low (close to zero).
 * `cluster_balance_score`
 * `cluster_tightness_score`
 * `overall_clustering_score`
