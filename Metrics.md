@@ -1,10 +1,13 @@
 During an assembly, Autocycler generates a number of metric-containing [YAML](https://en.wikipedia.org/wiki/YAML) files. These can be saved to a TSV file using [[Autocycler table]] or viewed directly. 
 
+The full list of metrics and their descriptions can be found below, but some important ones (the default metrics for [[Autocycler table]]) are:
+* `overall_clustering_score`: a relative metric of how well the input assembly contigs clustered. Ranges from 0–1, with higher values being better.
+* `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single sequence. 'True' is good and 'false' is bad.
+
+It can be difficult to generalise about what constitutes 'good' or 'bad' values for many of these metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be red flags. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approximately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
 
 
-## Tips for assessing quality
 
-It can be difficult to generalise about what constitutes 'good' or 'bad' values for many of these metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be red flags. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approxmiately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
 
 ## Input assembly metrics
 
@@ -58,7 +61,7 @@ These metrics are created by [[Autocycler trim]] and can be found in `clustering
 These metrics are created by [[Autocycler combine]] and can be found in `consensus_assembly.yaml` (one file for each assembly):
 * `consensus_assembly_total_length`
 * `consensus_assembly_total_unitigs`
-* `consensus_assembly_fully_resolved`
+* `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single unitig (boolean). Will be 'true' if all clusters consist of only one unitig, 'false' if any of the clusters have more than one unitig.
 * `consensus_assembly_clusters`
 
 
