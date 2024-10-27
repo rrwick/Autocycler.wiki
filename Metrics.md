@@ -4,8 +4,7 @@ During an assembly, Autocycler generates a number of metric-containing [YAML](ht
 
 ## Tips for assessing quality
 
-* When performing many assemblies, look for outliers.
-
+It can be difficult to generalise about what constitutes 'good' or 'bad' values for many of these metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be red flags. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approxmiately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
 
 ## Input assembly metrics
 
@@ -16,7 +15,7 @@ These metrics are created by [[Autocycler compress]] and can be found in `input_
 * `input_assemblies_compressed_unitig_count`: the number of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 * `input_assemblies_compressed_unitig_total_length`: the sum of the length of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 
-It's difficult to generalise about what constitutes 'good' or 'bad' values for the input assembly metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be a red flag. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approxmiately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
+
 
 
 
