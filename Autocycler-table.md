@@ -46,6 +46,7 @@ Options:
 ## Notes
 
 * The default value for `--fields` includes metrics that are useful for judging how well the assembly went, but you can choose other metrics, if you want.
+* Some fields will be in multiple files and will be combined into a list. For example, the `trimmed_sequence_length_mad` metric is stored in `2_trimmed.yaml` files which are made for each cluster. Since a single assembly can have multiple clusters, there can be multiple `trimmed_sequence_length_mad` metrics for an assembly (one value per cluster).
 * You can run all your assemblies using the [[fully automated method|Fully automated assembly]], build a TSV to assess how well they went, and then manually assess any samples which seem to have assembled poorly.
 * If a YAML file is missing from the Autocycler directory, that's okay, but any metric from that file will be blank.
 
