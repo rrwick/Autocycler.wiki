@@ -50,19 +50,19 @@ These metrics are created by [[Autocycler cluster]] and can be found in `cluster
 ## Untrimmed cluster metrics
 
 These metrics are created by [[Autocycler cluster]] and can be found in `clustering/qc*/cluster_*/1_untrimmed.yaml` (one file for each cluster):
-* `untrimmed_cluster_size`
-* `untrimmed_sequence_lengths`
+* `untrimmed_cluster_size`: the number of sequences in the cluster (positive integer). Ideally, this will be close to the number of input assemblies (i.e. each input assembly contributes one sequence to the cluster).
+* `untrimmed_sequence_lengths`: the lengths of all sequences in the cluster (list of positive integers). Ideally, these will all be close to each other, but since no trimming has yet occurred, there may be outliers due to overlaps.
 * `untrimmed_sequence_length_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for the cluster before trimming (positive integer). Lower is better, as this indicates consistent sequence lengths within the cluster.
-* `untrimmed_cluster_distance`
+* `untrimmed_cluster_distance`: the maximum pairwise distance between sequences for the cluster. Lower is better, as this indicates tighter clusters.
 
 
 
 ## Trimmed cluster metrics
 
 These metrics are created by [[Autocycler trim]] and can be found in `clustering/qc*/cluster_*/2_trimmed.yaml` (one file for each cluster):
-* `trimmed_cluster_size`
-* `trimmed_sequence_lengths`
-* `trimmed_sequence_length_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for the cluster after trimming (positive integer). Lower is better, as this indicates consistent sequence lengths within the cluster.
+* `trimmed_cluster_size`: the number of sequences in the cluster (positive integer). Ideally, this will be close to the number of input assemblies (i.e. each input assembly contributes one sequence to the cluster), but since [[Autocycler trim]] discards outlier sequences, it will often be lower than the `untrimmed_cluster_size` metric.
+* `trimmed_sequence_lengths`: the lengths of all sequences in the cluster (list of positive integers). Ideally, these will all be close to each other.
+* `trimmed_sequence_length_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for the cluster after trimming (positive integer). Lower is better, as this indicates consistent sequence lengths within the cluster. Due to trimming and discarding of outliers, this will likely be lower than `untrimmed_sequence_length_mad`.
 
 
 
