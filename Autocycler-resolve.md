@@ -20,6 +20,8 @@ done
 
 Autocycler resolve is typically run on each of the QC-pass clusters, so the command above is in a Bash loop.
 
+The cluster directory must contain a `2_trimmed.gfa` file (created by the previous step, [[Autocycler trim]]).
+
 
 
 ## Full usage
