@@ -63,6 +63,8 @@ See the [[Metrics]] page for a full list of available fields.
 ## Notes
 
 * Some fields will be in multiple files and will be combined into a list. For example, the `trimmed_sequence_length_mad` metric is stored in `2_trimmed.yaml` files which are made for each cluster. Since a single assembly can have multiple clusters, there can be multiple `trimmed_sequence_length_mad` metrics for an assembly (one value per cluster).
+* Only top-level metrics can be used with Autocycler table. For example, the `filename` metric is nested under `input_assembly_details` so cannot be used with Autocycler table.
+* Some metrics contain nested metrics, e.g. `input_assembly_details`. This can be used with Autocycler table, but all of their nested data will be combined into a single string, which can be clunky in TSV format.
 * If a YAML file is missing from the Autocycler directory, that's okay, but any metric from that file will be blank.
 
 
