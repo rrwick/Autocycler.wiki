@@ -1,5 +1,14 @@
 ## Basics
 
+This step is performed on a per-cluster basis. It aims to resolve repeats and ambiguities in the cluster by following these steps:
+* Identifying anchor unitigs: unitigs which occur exactly once in each of the cluster's contigs.
+* Creating bridges: connections between anchor unitigs that follow the most common path.
+* Applying bridges: first unique bridges (those with no conflicts) and then the most supported conflicting bridges.
+* Merging linear sequences
+
+Ideally, this will result in a single consensus unitig for the cluster.
+
+
 
 ## Example command
 
