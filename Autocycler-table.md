@@ -27,7 +27,13 @@ Usage: autocycler table [OPTIONS]
 
 Options:
   -a, --autocycler_dir <AUTOCYCLER_DIR>  Autocycler directory (if absent, a header line will be output)
-  -f, --fields <FIELDS>                  Comma-delimited list of YAML fields to include [default: abc,def]
+  -n, --name <NAME>                      Sample name [default: blank]
+  -f, --fields <FIELDS>                  Comma-delimited list of YAML fields to include [default:
+                                         "pass_cluster_count, fail_cluster_count, overall_clustering_score,
+                                         untrimmed_cluster_size, untrimmed_cluster_distance, trimmed_cluster_size,
+                                         trimmed_sequence_length_mad, consensus_assembly_total_length,
+                                         consensus_assembly_total_unitigs, consensus_assembly_fully_resolved"]
+  -s, --sigfigs <SIGFIGS>                Significant figures to use for floating point numbers [default: 3]
   -h, --help                             Print help
   -V, --version                          Print version
 ```
