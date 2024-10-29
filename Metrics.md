@@ -11,8 +11,11 @@ It can be difficult to generalise about what constitutes 'good' or 'bad' values 
 ## Read subsampling metrics
 
 These metrics are created by [[Autocycler subsample]] and can be found in `subsample.yaml` (one file for each assembly):
-* `input_reads`: read count (positive integer), read bases (positive integer) and read N50 (positive integer) for the input read set.
-* `output_reads`: read count (positive integer), read bases (positive integer) and read N50 (positive integer) for each of the output read sets.
+* `input_reads`: details for the input read set:
+  * `count` the number of reads in the read set (positive integer).
+  * `bases` the number of bases in the read set(positive integer).
+  * `n50` the N50 read length for the read set (positive integer). Read of this length and above contain 50% of the bases in the read set.
+* `output_reads`: the same details (`count`, `bases` and `n50`) for each of the output read sets.
 
 
 
@@ -68,8 +71,8 @@ These metrics are created by [[Autocycler combine]] and can be found in `consens
 * `consensus_assembly_total_unitigs`: the total number of unitigs in the consensus assembly (positive integer). Ideally, this will have the same value as `pass_cluster_count`, and if so, the following metric will be 'true'.
 * `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single unitig (boolean). Will be 'true' if all clusters consist of only one unitig, 'false' if any of the clusters have more than one unitig.
 * `consensus_assembly_clusters`: details for each of the clusters:
-  * 'length': the number of bases in the cluster (positive integer).
-  * 'unitigs': the number of unitigs in the cluster (positive integer), ideally 1.
-  * 'topology': the large-scale structure of the cluster. Will have one of the following values: 'circular' (one unitig with a circularising link), 'linear_blunt_blunt' (one unitig with two blunt ends, i.e. no links), 'linear_blunt_hairpin' (one unitig with a hairpin link on one end), 'linear_hairpin_hairpin' (one unitig with hairpin links on both ends), 'fragmented' (more than one unitig), 'other' (one unitig with unusual links, e.g. both circularising and hairpin).
+  * `length`: the number of bases in the cluster (positive integer).
+  * `unitigs`: the number of unitigs in the cluster (positive integer), ideally 1.
+  * `topology`: the large-scale structure of the cluster. Will have one of the following values: 'circular' (one unitig with a circularising link), 'linear_blunt_blunt' (one unitig with two blunt ends, i.e. no links), 'linear_blunt_hairpin' (one unitig with a hairpin link on one end), 'linear_hairpin_hairpin' (one unitig with hairpin links on both ends), 'fragmented' (more than one unitig), 'other' (one unitig with unusual links, e.g. both circularising and hairpin).
 
 
