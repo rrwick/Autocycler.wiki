@@ -12,7 +12,7 @@ For example, in a bacterial genome with a chromosome and a plasmid, each input a
 autocycler cluster -a autocycler
 ```
 
-This command takes a directory created by [[Autocycler compress]] named `autocycler` contains the `input_assemblies.gfa` file.
+This command takes a directory created by [[Autocycler compress]] (named `autocycler` in the example) which must contain an `input_assemblies.gfa` file.
 
 
 
