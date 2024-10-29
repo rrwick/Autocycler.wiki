@@ -42,10 +42,26 @@ Options:
 ```
 
 
+## Default fields
+
+* `input_reads`: information on the full long-read set.
+* `pass_cluster_count`: the number of clusters which passed QC, ideally matching the number of sequences in the genome.
+* `fail_cluster_count`: the number of clusters which failed QC, lower is better.
+* `overall_clustering_score`: a relative metric of how well the input assembly contigs clustered. Ranges from 0–1, with higher values being better.
+* `untrimmed_cluster_size`: the number of sequences in each QC-pass cluster before trimming. Ideally, these will be close to the number of input assemblies.
+* `untrimmed_cluster_distance`: the distance between sequences for each QC-pass cluster before trimming. Lower is better, as this indicates tighter clusters.
+* `trimmed_cluster_size`: the number of sequences in each QC-pass cluster after trimming. Ideally, these will be close to the number of input assemblies, but will likely be lower than the untrimmed cluster sizes (because outlier sequences are discarded during trimming).
+* `trimmed_sequence_length_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for each QC-pass cluster after trimming. Lower is better, as this indicates consistent sequence lengths within the cluster.
+* `consensus_assembly_total_length`: the total number of bases in the final consensus assembly.
+* `consensus_assembly_total_unitigs`: the number of unitigs in the final consensus assembly. Ideally, this will match the `pass_cluster_count` metric.
+* `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single sequence. 'True' is good and 'false' is bad.
+
+See the [[Metrics]] page for a full list of available fields.
+
+
 
 ## Notes
 
-* The default value for `--fields` includes metrics that are useful for judging how well the assembly went, but you can choose from all of [[Autocycler's metrics|Metrics]].
 * Some fields will be in multiple files and will be combined into a list. For example, the `trimmed_sequence_length_mad` metric is stored in `2_trimmed.yaml` files which are made for each cluster. Since a single assembly can have multiple clusters, there can be multiple `trimmed_sequence_length_mad` metrics for an assembly (one value per cluster).
 * If a YAML file is missing from the Autocycler directory, that's okay, but any metric from that file will be blank.
 
