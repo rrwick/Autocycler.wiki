@@ -29,7 +29,7 @@ Options:
   -a, --autocycler_dir <AUTOCYCLER_DIR>  Autocycler directory (if absent, a header line will be output)
   -n, --name <NAME>                      Sample name [default: blank]
   -f, --fields <FIELDS>                  Comma-delimited list of YAML fields to include [default:
-                                         "pass_cluster_count, fail_cluster_count,
+                                         "input_reads, pass_cluster_count, fail_cluster_count,
                                          overall_clustering_score, untrimmed_cluster_size,
                                          untrimmed_cluster_distance, trimmed_cluster_size,
                                          trimmed_sequence_length_mad, consensus_assembly_total_length,
@@ -47,5 +47,6 @@ Options:
 
 * The default value for `--fields` includes metrics that are useful for judging how well the assembly went, but you can choose other metrics, if you want.
 * You can run all your assemblies using the [[fully automated method|Fully automated assembly]], build a TSV to assess how well they went, and then manually assess any samples which seem to have assembled poorly.
+* If a YAML file is missing from the Autocycler directory, that's okay, but any metric from that file will be blank.
 
 
