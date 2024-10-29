@@ -30,6 +30,5 @@
 
 * [[Metrics]]
 * [[Linear sequences]]
-* [[Medaka polishing]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
