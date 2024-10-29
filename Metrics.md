@@ -29,6 +29,12 @@ These metrics are created by [[Autocycler compress]] and can be found in `input_
 * `input_assemblies_total_length`: the sum of the length of contigs in all input assemblies (positive integer).
 * `input_assemblies_compressed_unitig_count`: the number of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 * `input_assemblies_compressed_unitig_total_length`: the sum of the length of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
+* `input_assembly_details`: details for each of the input assemblies:
+  * `filename`: the input assembly filename (string).
+  * `contigs`: details for each of the assembly's contigs:
+    * `name`: the contig's name, i.e. text in the header up to the first space (string).
+    * `description` the contig's description, i.e. text in the header after the first space (string).
+    * `length`: the number of bases in the contig (positive integer).
 
 
 
