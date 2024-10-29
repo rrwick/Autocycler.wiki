@@ -8,11 +8,11 @@ When conducting many [[automated|Fully automated assembly]] Autocycler assemblie
 
 ## Example command
 
-For this example, I assume you have conducted many Autocycler assemblies, where each sample is in a directory that starts with `SAM` and there is an `autocycler` directory in each of those:
+For this example, I assume you have conducted many Autocycler assemblies, where each sample's assembly is in a directory that starts with `SAM`:
 ```bash
 autocycler table > metrics.tsv  # create the TSV header
 for sample in SAM*; do
-    autocycler table -a "$sample"/autocycler -n "$sample" >> metrics.tsv  # append a TSV row
+    autocycler table -a "$sample" -n "$sample" >> metrics.tsv  # append a TSV row
 done
 ```
 
