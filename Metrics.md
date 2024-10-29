@@ -6,7 +6,7 @@ This page contains information on all of Autocycler's metrics. See the [[Autocyc
 
 ## Assessment
 
-It can be difficult to generalise about what constitutes 'good' or 'bad' values for many of these metrics, because they are very dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be red flags. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approximately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
+It can be difficult to generalise about what constitutes 'good' or 'bad' values for many of these metrics, because they are dependent on the genome being assembled. However, if you are performing many assemblies of the same species, then outlier values could be red flags. For example, imagine that you performed an Autocycler assembly on each of 100 _S. aureus_ genomes, and most of these had a `input_assemblies_compressed_unitig_count` of approximately 2000–4000 unitigs, but one genome produced 10000 unitigs – that might indicate a problem with that genome's data.
 
 
 
