@@ -10,9 +10,9 @@ When conducting many Autocycler assemblies, you can use Autocycler cluster to bu
 
 For this example, I assume you have conducted many Autocycler assemblies, where each sample is in a directory that starts with `SAM` and there is an `autocycler` directory in each of those:
 ```bash
-autocycler table > metrics.tsv  // create the TSV header
+autocycler table > metrics.tsv  # create the TSV header
 for sample in SAM*; do
-    autocycler table -a "$sample"/autocycler -n "$sample" >> metrics.tsv  // append a TSV row
+    autocycler table -a "$sample"/autocycler -n "$sample" >> metrics.tsv  # append a TSV row
 done
 ```
 
