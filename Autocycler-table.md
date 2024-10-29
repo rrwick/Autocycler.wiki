@@ -2,7 +2,7 @@
 
 The `autocycler table` command generates a TSV line from the various [[metrics|Metrics]] stored in YAML files during an Autocycler assembly.
 
-When conducting many [[automated|Fully automated assembly]] Autocycler assemblies, you can use Autocycler cluster to build a TSV file containing metrics for each assembly. This can allow you to identify any samples which have assembled poorly.
+When conducting many [[automated|Fully automated assembly]] Autocycler assemblies, you can use Autocycler cluster to build a TSV file containing metrics for each assembly. This can allow you to identify any samples which have assembled poorly and warrant further investigation.
 
 
 
