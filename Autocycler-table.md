@@ -66,5 +66,3 @@ See the [[Metrics]] page for a full list of available fields.
 * Only top-level metrics can be used with Autocycler table. For example, the `filename` metric is nested under `input_assembly_details` so cannot be used with Autocycler table.
 * Some metrics contain nested metrics, e.g. `input_assembly_details`. This can be used with Autocycler table, but all of their nested data will be combined into a single string, which can be clunky in TSV format.
 * If a YAML file is missing from the Autocycler directory, that's okay, but any metric from that file will be blank.
-
-
