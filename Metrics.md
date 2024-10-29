@@ -8,6 +8,13 @@ It can be difficult to generalise about what constitutes 'good' or 'bad' values 
 
 
 
+## Read subsampling metrics
+
+These metrics are created by [[Autocycler subsample]] and can be found in `subsample.yaml` (one file for each assembly):
+* `input_reads`
+* `output_reads`
+
+
 
 ## Input assembly metrics
 
@@ -17,8 +24,6 @@ These metrics are created by [[Autocycler compress]] and can be found in `input_
 * `input_assemblies_total_length`: the sum of the length of contigs in all input assemblies (positive integer).
 * `input_assemblies_compressed_unitig_count`: the number of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
 * `input_assemblies_compressed_unitig_total_length`: the sum of the length of unitigs in Autocycler's compacted De Bruijn graph (positive integer).
-
-
 
 
 
