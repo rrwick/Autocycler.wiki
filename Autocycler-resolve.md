@@ -28,6 +28,8 @@ Options:
 
 ## Notes
 
+* Examining the `4_merged.gfa` graph can reveal locations of structural heterogeneity in the genome – sites where input assemblies disagreed on the ordering of anchor unitigs.
+
 
 ## Toy example
 
