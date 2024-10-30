@@ -53,3 +53,5 @@ autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_fi
 ```
 
 The final consensus assembly will be named: `autocycler/consensus_assembly.fasta`
+
+If you perform many automated assemblies with Autocycler, I recommend using [[Autocycler table]] to produce a TSV to check for problematic genomes.
