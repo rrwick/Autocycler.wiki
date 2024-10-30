@@ -29,14 +29,6 @@ Autocycler is designed to be both fully automated and human-guided. This means t
 
 
 
-## An important caveat
-
-Autocycler does not ensure a _perfect_ assembly of the underlying genome, because systematic basecalling errors can create small-scale sequence errors. Incorrect homopolymer lengths are a common example of this problem, e.g. `AAAAAAAA` becoming `AAAAAAA`.
-
-But if all goes well when running Autocycler, small-scale errors will be the _only_ type of error in its consensus long-read assembly. You can then polish your Autocycler assembly to repair these small-scale errors, e.g. long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) and/or short-read polishing with [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca). An Autocycler+polishing approach to assembly can therefore yield the best possible bacterial genome: Autocycler fixes the medium-to-large-scale errors while polishing fixes the small-scale errors.
-
-
-
 ## Where to begin?
 
 Are you new to Autocycler and interested in trying it out? If so, you'll first need to get it installed, so check out the [[Software requirements and installation]] page.
