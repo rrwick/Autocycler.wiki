@@ -2,7 +2,7 @@
 
 Each of the read subsets made by [[Autocycler subsample]] can now be assembled, producing multiple alternative assemblies of the same genome. It is beneficial to use different assemblers, as different tools can make different errors. While these assemblies are not produced by Autocycler, I have produced some helper scripts for common long-read assemblers to make them easier to run.
 
-Importantly, the input assemblies should be _complete_, i.e. each replicon in the genome should be assembled into a single contig. Autocycler can tolerate one or two fragmented input assemblies, but if most or all input assemblies are fragmented, it will not work well. In order to achieve this, you will likely need long reads which are at least as long as the longest repeat in the genome. For most bacterial genomes, 10kbp reads will be sufficient, but some genomes with long repeats will require longer reads.
+Importantly, the input assemblies should be _complete_, i.e. each sequence in the genome should be assembled into a single contig. Autocycler can tolerate one or two fragmented input assemblies, but if most or all input assemblies are fragmented, it will not work well. In order to achieve this, you will likely need reads which are at least as long as the longest repeat in the genome. For most bacterial genomes, 10kbp reads will be sufficient, but some genomes with long repeats will require longer reads.
 
 
 
@@ -30,7 +30,7 @@ for i in 06 12 18 24; do
 done
 ```
 
-These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that the assemblies produced by any one tool are from maximally independent reads.
+These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that assemblies produced by any one tool are from maximally independent reads.
 
 
 
