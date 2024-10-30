@@ -2,7 +2,7 @@ The following commands can be run without any human intervention.
 
 In addition to Autocycler, these commands use the helper scripts for long-read assemblers. See [[Generating input assemblies]] for more details.
 
-For more details on each step in the process, see the corresponding wiki page.
+For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
 # Set these variables as appropriate for your system and genome:
@@ -32,6 +32,8 @@ done
 for i in 06 12 18 24; do
     raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
 done
+
+# Optional: Remove the subsampled reads to save space
 rm -r subsampled_reads
 
 # Step 3: compress the input assemblies into a unitig graph
