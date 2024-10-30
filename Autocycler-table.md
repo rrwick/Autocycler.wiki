@@ -42,6 +42,7 @@ Options:
 ```
 
 
+
 ## Default fields
 
 * `input_read_count`: the number of reads in the input read set.
@@ -59,6 +60,22 @@ Options:
 * `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single sequence. 'True' is good and 'false' is bad.
 
 See the [[Metrics]] page for a full list of available fields.
+
+
+
+## Example output
+
+Here is an example output table for some _S. aureus_ genomes which had a smooth Autocycler assembly:
+```bash
+name       input_read_count  input_read_bases  input_read_n50  pass_cluster_count  fail_cluster_count  overall_clustering_score  untrimmed_cluster_size  untrimmed_cluster_distance   trimmed_cluster_size  trimmed_cluster_median  trimmed_cluster_mad  consensus_assembly_total_length  consensus_assembly_total_unitigs  consensus_assembly_fully_resolved
+wildtype   206111            1881436150        20927           3                   0                   0.858                     [24,12,9]               [0.000173,0.000676,0.00164]  [17,11,7]             [2879034,4439,3125]     [1,0,0]              2886598                          3                                 true
+walKT389A  170651            975514879         16573           3                   3                   0.820                     [24,11,11]              [0.00155,0.00359,0.00547]    [18,9,10]             [2879034,4439,3125]     [1,0,0]              2886598                          3                                 true
+IMAL014    304441            1863791162        18223           3                   2                   0.841                     [24,11,12]              [0.00239,0.000676,0.000989]  [16,10,10]            [2879035,4439,3125]     [1,0,0]              2886599                          3                                 true
+IMAL031    212199            1814081856        19308           3                   0                   0.857                     [24,13,10]              [0.00396,0.00161,0.00]       [17,11,10]            [2879034,4439,3125]     [0,0,0]              2886598                          3                                 true
+IMAL058    105653            1057335967        24664           3                   2                   0.827                     [24,11,9]               [0.000550,0.00669,0.00260]   [16,9,7]              [2879033,4439,3125]     [1,0,0]              2886597                          3                                 true
+IMAL065    198975            2093837921        20387           3                   1                   0.843                     [24,7,8]                [0.000405,0.00184,0.00128]   [17,5,7]              [2879034,4439,3125]     [0,0,0]              2886598                          3                                 true
+IMAL070    76391             697918832         20037           3                   3                   0.832                     [24,13,8]               [0.00180,0.00207,0.00128]    [16,10,7]             [2879033,4439,3125]     [1,0,0]              2886598                          3                                 true
+```
 
 
 
