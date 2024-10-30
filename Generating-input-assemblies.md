@@ -52,4 +52,4 @@ The software requirements for each script are described at the top of the file. 
 
 ## Optional manual intervention
 
-* Discard any input assemblies which look incomplete. Can use GFA to help (often makes fragmentation clear).
+Before continuing to the [[next step|Autocycler compress]], you can optionally inspect each input assembly to identify and delete any incomplete or problematic assemblies. For assemblers which produce a GFA file, a visual inspection in [Bandage](https://github.com/rrwick/Bandage) can be useful.
