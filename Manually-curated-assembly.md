@@ -30,6 +30,8 @@ done
 for i in 06 12 18 24; do
     raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
 done
+
+# Optional step: remove the subsampled reads to save space
 rm -r subsampled_reads
 ```
 
