@@ -1,4 +1,8 @@
-This demo dataset is a small 'genome' consisting of some _E. coli_ plasmids. By excluding the chromosome, the file sizes are kept smaller, making this demo quicker to download and assemble.
+This demo dataset is a small 'genome' consisting of some _E. coli_ plasmids. By excluding the chromosome, the file sizes are kept smaller, making this demo faster to download and assemble. This dataset provides a practical way to test Autocycler's workflow and become familiar with its commands.
+
+
+
+## Download the Demo Dataset
 
 You can download the demo dataset from here: [`autocycler_demo_dataset.tar`](https://github.com/rrwick/Autocycler/releases/download/v0.1.0/autocycler_demo_dataset.tar)
 
@@ -6,7 +10,12 @@ The `autocycler_demo_dataset.tar` file contains the following:
 * `reads.fastq.gz`: 75 Mbp of ONT reads
 * `truth.fasta`: an error-free reference
 
-These commands will run an [[automated Autocycler assembly|Fully automated assembly]] using a lower-than-normal subsample count of 8 to reduce the required time:
+
+
+## Running Autocycler on the Demo Dataset
+
+The following commands will guide you through running a [[fully automated assemblyy|Fully automated assembly]] on the demo dataset. For this demo, we use a reduced subsample count of 8 to minimise processing time.
+
 ```bash
 threads="16"
 genome_size="242000"
@@ -39,3 +48,5 @@ done
 
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
+
+The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`. This assembly should closely match `truth.fasta`, but since the plasmids are circular, the sequences may differ in strand and starting position.
