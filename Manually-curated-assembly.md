@@ -70,7 +70,7 @@ for c in autocycler/clustering/qc_pass/cluster_*; do
 done
 ```
 
-The above loop also runs [[Autocycler dotplot]] on each cluster which is less than ~1 Mbp in size, for both the untrimmed and trimmed sequences. This size limit is because Autocycler dotplot is fast to run on small sequences (e.g. plasmids) but can take a while to finish for longer sequences (e.g. chromosomes).
+The above loop also runs [[Autocycler dotplot]] clusters less than ~1 Mbp in size, for both the untrimmed and trimmed sequences. This size limit is because Autocycler dotplot is fast to run on small sequences (e.g. plasmids) but can take a while to finish for longer sequences (e.g. chromosomes).
 
 
 
