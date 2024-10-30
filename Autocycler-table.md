@@ -66,7 +66,7 @@ See the [[Metrics]] page for a full list of available fields.
 ## Example output
 
 Here is an example output table for some _S. aureus_ genomes which had a smooth Autocycler assembly:
-```bash
+```
 name       input_read_count  input_read_bases  input_read_n50  pass_cluster_count  fail_cluster_count  overall_clustering_score  untrimmed_cluster_size  untrimmed_cluster_distance   trimmed_cluster_size  trimmed_cluster_median  trimmed_cluster_mad  consensus_assembly_total_length  consensus_assembly_total_unitigs  consensus_assembly_fully_resolved
 wildtype   206111            1881436150        20927           3                   0                   0.858                     [24,12,9]               [0.000173,0.000676,0.00164]  [17,11,7]             [2879034,4439,3125]     [1,0,0]              2886598                          3                                 true
 walKT389A  170651            975514879         16573           3                   3                   0.820                     [24,11,11]              [0.00155,0.00359,0.00547]    [18,9,10]             [2879034,4439,3125]     [1,0,0]              2886598                          3                                 true
