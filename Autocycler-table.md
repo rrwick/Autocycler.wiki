@@ -44,7 +44,9 @@ Options:
 
 ## Default fields
 
-* `input_reads`: information on the full long-read set.
+* `input_read_count`: the number of reads in the input read set.
+* `input_read_bases`: the total number of bases in the input read set.
+* `input_read_n50`: the N50 length for the input read set.
 * `pass_cluster_count`: the number of clusters which passed QC, ideally matching the number of sequences in the genome.
 * `fail_cluster_count`: the number of clusters which failed QC, lower is better.
 * `overall_clustering_score`: a relative metric of how well the input assembly contigs clustered. Ranges from 0–1, with higher values being better.
