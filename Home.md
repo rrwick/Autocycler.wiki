@@ -14,10 +14,9 @@ So imagine that you've done long-read sequencing of a bacterial isolate and asse
 
 ## The solution
 
-Autocycler is a successor to [Trycycler](https://github.com/rrwick/Trycycler). It takes as input _multiple_ separate long-read assemblies of the same genome (e.g. from different assemblers or different read subsets) and produces a _consensus_ long-read assembly.
+Autocycler is a successor to [Trycycler](https://github.com/rrwick/Trycycler). It takes as input multiple separate long-read assemblies of the same genome (e.g. from different assemblers or different read subsets) and produces a consensus long-read assembly.
 
 In brief, Autocycler does the following:
-
 * Compresses the input assemblies into a compacted De Bruijn graph.
 * Clusters the input contig sequences by similarity and chooses which clusters to keep.
 * Trims any excess sequence from input contig sequences.
