@@ -77,8 +77,8 @@ These metrics are created by [[Autocycler trim]] and can be found in `clustering
 ## Consensus assembly metrics
 
 These metrics are created by [[Autocycler combine]] and can be found in `consensus_assembly.yaml` (one file for each assembly):
-* `consensus_assembly_total_length`: the total number of bases in the consensus assembly (positive integer).
-* `consensus_assembly_total_unitigs`: the total number of unitigs in the consensus assembly (positive integer). Ideally, this will have the same value as `pass_cluster_count`, and if so, the following metric will be 'true'.
+* `consensus_assembly_bases`: the total number of bases in the consensus assembly (positive integer).
+* `consensus_assembly_unitigs`: the total number of unitigs in the consensus assembly (positive integer). Ideally, this will have the same value as `pass_cluster_count`, and if so, the following metric will be 'true'.
 * `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single unitig (boolean). Will be 'true' if all clusters consist of only one unitig, 'false' if any of the clusters have more than one unitig.
 * `consensus_assembly_clusters`: details for each of the clusters:
   * `length`: the number of bases in the cluster (positive integer).
