@@ -7,8 +7,10 @@ The `autocycler subsample` command creates multiple read subsets from a single l
 ## Example command
 
 ```bash
-autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 5.5m
+autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size 5.5m
 ```
+
+This command takes an input read set named `ont.fastq.gz` and will create the `subsampled_reads` directory which will the subsampled read files.
 
 
 
