@@ -1,14 +1,14 @@
 ## Basics
 
-Autocycler dotplot generates pairwise [dot plots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for input sequences. This can help to illuminate the differences between sequences and potential structural errors.
+Autocycler dotplot generates pairwise [dotplots](https://en.wikipedia.org/wiki/Dot_plot_(bioinformatics)) for input sequences. This can help to illuminate the differences between sequences and potential structural errors.
 
-Within an Autocycler assembly, the most common way to run Autocycler dotplot is before/after trimming a cluster's sequences with [[Autocycler trim]], allowing the user to subjectively judge whether the trimming was successful. However, Autocycler dotplot can also be run outside of an Autocycler assembly – just give it a FASTA file or directory of FASTA files as input, and it will produce all pairwise dot plots.
+Within an Autocycler assembly, the most common way to run Autocycler dotplot is before/after trimming a cluster's sequences with [[Autocycler trim]], allowing the user to verify that trimming has removed any duplicated or erroneous regions. However, Autocycler dotplot can also be run outside of an Autocycler assembly – just give it a FASTA file or directory of FASTA files as input, and it will produce all pairwise dotplots.
 
 
 
 ## Example commands
 
-Create pairwise dot plots for all sequences in an Autocycler cluster, before and after trimming:
+Create pairwise dotplots for all sequences in an Autocycler cluster, before and after trimming:
 ```bash
 autocycler dotplot -i qc_pass/cluster_002/1_untrimmed.gfa -o qc_pass/cluster_002/1_untrimmed.png
 autocycler dotplot -i qc_pass/cluster_002/2_trimmed.gfa -o qc_pass/cluster_002/2_trimmed.png
@@ -28,9 +28,9 @@ Usage: autocycler dotplot [OPTIONS] --input <INPUT> --out_png <OUT_PNG>
 
 Options:
   -i, --input <INPUT>      Input Autocycler GFA file, FASTA file or directory (required)
-  -o, --out_png <OUT_PNG>  File path where dot plot PNG will be saved (required)
-      --res <RES>          Size (in pixels) of dot plot image [default: 2000]
-      --kmer <KMER>        K-mer size to use in dot plot [default: 32]
+  -o, --out_png <OUT_PNG>  File path where dotplot PNG will be saved (required)
+      --res <RES>          Size (in pixels) of dotplot image [default: 2000]
+      --kmer <KMER>        K-mer size to use in dotplot [default: 32]
   -h, --help               Print help
   -V, --version            Print version
 ```
