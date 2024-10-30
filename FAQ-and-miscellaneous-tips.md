@@ -23,3 +23,11 @@ However, phased diploid assemblies might create a problem in the clustering step
 
 
 ## Is Autocycler deterministic?
+
+Yes, Autocycler itself is deterministic: for a given set of input assemblies and parameters, it will produce the same consensus assembly. However, not all assemblers are deterministic, so a full Autocycler assembly (including the generation of input assemblies) may differ from run to run.
+
+
+
+## Does Autocycler rotate circular sequences to a consistent position?
+
+No, unlike [Trycycler](https://github.com/rrwick/Trycycler), Autocycler does not rotate circular sequences to start at a particular gene (e.g. _dnaA_). I may add this feature in the future, but for now I recommend using [Dnaapler](https://github.com/gbouras13/dnaapler).
