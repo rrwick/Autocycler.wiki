@@ -1,6 +1,6 @@
 ## Basics
 
-The Autocycler subsample command exists to turn a single long-read set into multiple subsets that can be used to [[generate input assemblies for Autocycler|Generating input assemblies]]. The overlap between read subsets is minimised in order to maximise the independence of the assemblies.
+The `autocycler subsample` command creates multiple read subsets from a single long-read dataset, minimising overlap to ensure each subset is as independent as possible. Each subset is then used in the [[next step|Generating input assemblies]] to generate a separate assembly with a range of different assemblers. By creating diverse input assemblies, this approach increases the likelihood of capturing all sequences in the genome while reducing the risk of shared assembly errors. Autocycler can then combine these assemblies into a high-confidence consensus that avoids biases from particular assemblers or individual reads.
 
 
 
@@ -9,8 +9,6 @@ The Autocycler subsample command exists to turn a single long-read set into mult
 ```bash
 autocycler subsample --reads ont.fastq --out_dir subsampled_reads --genome_size 5.5m
 ```
-
-Note that the input FASTQ is read twice: first to get read stats and then again when writing the subsampled files. This means it must be a literal file, e.g. you can't use process substitution like `<(cat *.fastq.gz)`.
 
 
 
@@ -34,8 +32,8 @@ Options:
 
 ## Notes
 
-* Genome size is required. If you don't know, try a quick Raven assembly.
-
+* A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, try a quick assembly of your reads (e.g. with [Raven](https://github.com/lbcb-sci/raven)) before running Autocycler.
+* Note that Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
 
 
 
@@ -51,7 +49,7 @@ The first thing Autocycler subsample does is randomly shuffle the reads. This is
 
 ### Step 2: determining the subset depth
 
-Autocycler subsample then decides what read depth each subset will be. This involves balancing two somewhat contradictory goals:
+Autocycler subsample then decides what read depth each subset will be. This involves balancing two opposing goals:
 * Maximising the independence of the read subsets.
 * Ensuring sufficient read depth in each subset for a good assembly.
 
@@ -95,4 +93,4 @@ Since we have lower input depth in this example, Autocycler has made the subset 
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3.png" alt="read subset example 3" width="60%"></picture></p>
 
-This example shows a case with a delightfully deep input set, giving us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better. And they are quite independent, with each subset only sharing some overlap with two others.
+This example has a very deep input set, giving us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better, and they are quite independent, with each subset only sharing some overlap with two others.
