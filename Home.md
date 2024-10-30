@@ -13,7 +13,7 @@ But even the best assemblers are not perfect! Common problems include:
 * Creating medium-scale indel errors, e.g. deleting 50 bp from the genome.
 * Creating large-scale misassemblies, e.g. a significant structural rearrangement.
 
-So imagine that you've done long-read sequencing of a bacterial isolate and assembled the reads. The result _looks_ like a nice completed assembly (e.g. a big circular contig for the chromosome and a couple of smaller circular contigs for plasmids), but how can you be sure that it's free from the kinds of problems listed above?
+So imagine that you've done long-read sequencing of a bacterial isolate and assembled the reads. The result _looks_ like a nice completed assembly (e.g. a big circular contig for the chromosome and a couple of smaller circular contigs for plasmids), but how can you be sure that it's free from the problems listed above?
 
 
 
@@ -27,8 +27,9 @@ Autocycler is designed to be both fully automated and human-guided. This means t
 
 ## Where to begin?
 
-Are you new to Autocycler and interested in trying it out? If so, you'll first need to get it installed, so check out the [[Software requirements and installation]] page.
+If you’re new to Autocycler, follow these steps to get started:
+* __Install Autocycler__: see the [[Software requirements and installation]] page.
+* __Learn the basics__: check out the [[Illustrated pipeline overview]] and quick start pages.
+* __Try the demo__: practise using Autocycler on the provided [[demo dataset|Demo dataset]].
 
-After that, I'd recommend that you look at the [[Illustrated pipeline overview]] and read the quick start pages. Autocycler can be run in a fully automated manner or with manual intervention.
-
-Finally, I'd suggest that you practise using Autocycler on the provided [[demo dataset|Demo dataset]]. Happy assembling!
+Happy assembling!
