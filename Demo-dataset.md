@@ -49,4 +49,4 @@ done
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
-The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`. This assembly should closely match `truth.fasta`, but since the plasmids are circular, the sequences may differ in strand and starting position.
+The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`. This assembly should closely (ideally exactly) match `truth.fasta`, but since the plasmids are circular, the sequences may differ in strand and starting position.
