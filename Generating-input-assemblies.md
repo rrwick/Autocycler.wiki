@@ -52,4 +52,9 @@ The software requirements for each script are described at the top of the file. 
 
 ## Optional manual intervention
 
-Before continuing to the [[next step|Autocycler compress]], you can optionally inspect each input assembly to identify and delete any incomplete or problematic assemblies. For assemblers which produce a GFA file, a visual inspection in [Bandage](https://github.com/rrwick/Bandage) can be useful.
+Before continuing to the [[next step|Autocycler compress]], consider inspecting each input assembly to identify and remove incomplete or problematic assemblies. This optional step helps ensure the rest of Autocycler's pipeline proceeds smoothly.
+
+Consider the following:
+* __Check chromosome length:__ For most bacterial genomes, a single chromosome constitutes the majority of the genome. If an assembly lacks a contig of the expected chromosomal length, it is likely fragmented. For example, an _E. coli_ chromosome is ~5 Mbp in length, so a complete _E. coli_ assembly should contain a ~5 Mbp contig. If an _E. coli_ assembly instead contains a 3 Mbp and 2 Mbp contig, it is almost certainly incomplete.
+* __Visual inspection of GFA:__ For assemblers that produce a GFA graph file, a visual inspection in [Bandage](https://github.com/rrwick/Bandage) (or the currently maintained fork [BandageNG](https://github.com/asl/BandageNG)) can be useful. Most bacterial sequences are circular, and a contig with a single circularising link (connecting its start to its end) in the graph is likely complete.
+* __Input read sufficiency:__ If one or two or the input assemblies contain incomplete sequences, that's generally not a concern. But if many or most input assemblies are fragmented, that suggests that your input read set may be insufficient. For example, your genome may contain a long repeat exceeding your read length.
