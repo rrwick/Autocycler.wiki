@@ -1,4 +1,4 @@
-This page follows the same steps as the [[Fully automated assembly]], but it adds additional manual steps that allow the user to curate and examine the results.
+This page follows the same steps as the [[Fully Automated Assembly]] page but adds additional manual steps that allow the user to curate and examine the results. These optional steps let you inspect intermediate outputs and make adjustments, ensuring that the final consensus assembly is as accurate as possible.
 
 
 
@@ -76,10 +76,13 @@ The above loop also runs [[Autocycler dotplot]] on each cluster which is less th
 
 ## Manual step: examine dotplots
 
+After trimming, you can visually inspect each cluster's dotplots, which can show the effects of trimming and reveal potential structural issues. See the [[Autocycler dotplot]] page for more information.
+
 
 
 ## Manual step: examine Autocycler bridging
 
+In this step, you can review how Autocycler has bridged the sequences to form a consensus. This can be useful for identifying regions where sequence ambiguity remains. In particular, it can be helpful to examine each cluster's `4_merged.gfa` file to see if there is structural heterogeneity or conflicts between assemblies, which may suggest areas to review or adjust manually.
 
 
 
@@ -88,3 +91,5 @@ The above loop also runs [[Autocycler dotplot]] on each cluster which is less th
 ```bash
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
+
+The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`.
