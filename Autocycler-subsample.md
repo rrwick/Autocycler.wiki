@@ -33,7 +33,7 @@ Options:
 ## Notes
 
 * A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, try a quick assembly of your reads (e.g. with [Raven](https://github.com/lbcb-sci/raven)) before running Autocycler.
-* Note that Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
+* Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
 
 
 
