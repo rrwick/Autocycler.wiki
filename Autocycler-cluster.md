@@ -59,6 +59,7 @@ Options:
 
 ## Optional manual intervention
 
+* Inspect UPGMA tree, e.g. with [Taxonium](https://taxonium.org).
 * Move clusters between `qc_pass` and `qc_fail` directories
 * Manually specify which nodes on the UPGMA tree should define clusters
 
