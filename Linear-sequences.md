@@ -7,3 +7,4 @@
   * The part of the read which extends past the hairpin may be lower quality, dragging down the average read quality.
   * So if you aggressively filter with Filtlong (which prefers reads with a higher average quality), you may deplete reads which span the hairpin, i.e. reads which reach the end of the sequence.
   * Thanks to Nemanja Kuzmanovic for figuring this one out!
+* For hairpin ends, longer contigs (i.e. wrapping over the hairpin) are better, because they will allow [[Autocycler trim]] to trim the sequence at the right place.
