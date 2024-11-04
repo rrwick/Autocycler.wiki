@@ -50,3 +50,9 @@ autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_fi
 ```
 
 The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`. This assembly should closely (ideally exactly) match `truth.fasta`, but since the plasmids are circular, the sequences may differ in strand and starting position.
+
+
+
+## Other demo datasets
+
+You can also try Autocycler on the [Trycycler demo datasets](https://github.com/rrwick/Trycycler/wiki/Demo-datasets). These are a little bit dated (the long reads have a higher error rate) but should still work with Autocycler.
