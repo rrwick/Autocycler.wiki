@@ -39,7 +39,12 @@ Options:
 
 ## Notes
 
-* Reasons for failing QC
+There are two reasons that a cluster might fail QC:
+* __Present in too few assemblies__: the cluster is only found in a small number of assemblies. This threshold is controlled by the `--min_assemblies` option. If not explicitly set, `--min_assemblies` is set with the following logic: If there is just 1 input assembly (unusual) then set to 1. Otherwise, set to one-quarter of the assembly count (rounded) but no less than 2.
+* __Contained within another cluster__: the cluster is contained within another larger cluster which has passed QC. This is to exclude clusters which contain a fragmented piece of a sequence. For example, consider input assemblies where most contain a complete chromosome but some contain the chromosome fragmented into two contigs. This will likely result in three clusters: complete chromosome, chromosome piece 1 and chromosome piece 2. The two chromosome piece clusters will fail QC because their sequences are contained within the larger complete chromosome cluster.
+
+
+
 * Distance matrix is asymmetric
   * Allows for telling if one sequence is contained in another
 * Clusters are first defined using a threshold on the UPGMA tree.
@@ -50,9 +55,6 @@ Options:
 * Two basic types of refinement:
   * A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
   * An outlier can be removed from a cluster to improve its tightness.
-* `--min_assemblies` is automatically set with the following logic:
-  * If there is just 1 input assembly (weird) then it's set to one.
-  * Otherwise, it is one-quarter of the assembly count (rounded) but no less than 2.
 
 
 
