@@ -40,9 +40,10 @@ Options:
 
 ## Notes
 
+* `--max_unitigs 0` will turn off trimming. This is appropriate if you manually trimmed the sequences before running Autocycler.
+* Using `--mad 0` will turn off outlier exclusion, so all contigs will be included in the output `2_trimmed.gfa` file.
 * Uses a dynamic-programming alignment algorithm, but based on unitigs, not bases. This saves a lot of time.
-* `--max_unitigs 0` will turn off trimming, e.g. if you've manually trimmed the sequences yourself.
-* Cannot distinguish between artefactual and genuine duplications. E.g. if a plasmid really is doubled, Autocycler trim will still cut it down to a single copy.
+* Cannot distinguish between artifactual and genuine duplications. E.g. if a plasmid really is doubled, Autocycler trim will still cut it down to a single copy.
 * The `2_trimmed.gfa` graph made by Autocycler trim contains GFA path lines for the trimmed input contigs, so it can be used with [[Autocycler decompress]].
 * The median absolute deviation is a good measure of how well trimming went. Ideally, this will be low (<50 bp or so). If it's high (e.g. 1000 bp), that suggests a lot of inconsistency in the contigs, which is a red flag.
 
