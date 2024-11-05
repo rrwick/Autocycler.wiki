@@ -46,7 +46,7 @@ There are two reasons that a cluster might fail QC:
 * __Contained within another cluster__: the cluster is contained within another larger cluster which has passed QC. This is to exclude clusters which contain a fragmented piece of a sequence. For example, consider input assemblies where most contain a complete chromosome but some contain the chromosome fragmented into two contigs. This will likely result in three clusters: complete chromosome, chromosome piece 1 and chromosome piece 2. The two chromosome piece clusters will fail QC because their sequences are contained within the larger complete chromosome cluster.
 
 
-## Distance calculation
+### Distance calculation
 
 To calculate the pairwise distance between contig A and contig B, Autocycler uses this formula: `1.0 - (ab_len / a_len)`, where `a_len` is the total length of all unitigs in contig A and `ab_len` is the total length of all unitigs common to both contig A and contig B. This means that the distances are asymmetric: the A-vs-B distance is likely different from the B-vs-A distance. You can see this if you view the `clustering/pairwise_distances.phylip` file, for example:
 ```
@@ -63,14 +63,11 @@ Autocycler uses this asymmetry to see whether a contig is contained within anoth
 
 ### Cluster refinement
 
-* Clusters are first defined using a threshold on the UPGMA tree.
-* Then are iteratively refined: try splitting each cluster, see if the score improves.
-  * Balance score
-  * Tightness score
-    * https://www.desmos.com/calculator/jfplrrjeyu
-* Two basic types of refinement:
-  * A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
-  * An outlier can be removed from a cluster to improve its tightness.
+Clusters are first defined using a threshold on the UPGMA tree, set using the `--cutoff` option. They are then are iteratively refined: Autocycler tries splitting each cluster to see if the overall clustering score improves (see [[Clustering metrics|Metrics#clustering-metrics]] for an explanation of the score).
+
+Two basic types of refinement:
+* A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
+* An outlier can be removed from a cluster to improve its tightness.
 
 
 
