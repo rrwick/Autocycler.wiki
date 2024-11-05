@@ -6,11 +6,9 @@ Linear sequences can be challenging to assemble correctly, and assemblers often 
 
 Some linear sequences have hairpin ends where one strand of DNA loop back to become its complement strand. This means that long reads can continue past the hairpin onto the other strand, so the reads do not end at the sequence end. This can confuse long-read assemblers, and their contigs often extend past the hairpin. [[Autocycler trim]] looks for this type of overlap and will trim it when possible.
 
-* If your linear sequence has hairpin ends, you should be careful with quality-based read filtering.
-  * The part of the read which extends past the hairpin may be lower quality, dragging down the average read quality.
-  * So if you aggressively filter with Filtlong (which prefers reads with a higher average quality), you may deplete reads which span the hairpin, i.e. reads which reach the end of the sequence.
-  * Thanks to Nemanja Kuzmanovic for figuring this one out!
-* For hairpin ends, longer contigs (i.e. wrapping over the hairpin) are better, because they will allow [[Autocycler trim]] to trim the sequence at the right place.
+Some input contigs may be too short (terminating before the hairpin) and some may be too long (extending past the hairpin). The latter is better for Autocycler, as it will allow [[Autocycler trim]] to trim the sequence at the right place. You may therefore benefit from curating your input assemblies to include contigs which extend past the hairpin. [[Autocycler dotplot]] can be a useful too to reveal which contigs do/don't extend past the hairpin.
+
+Also, if your linear sequence has hairpin ends, you should be careful with quality-based read filtering. The part of the read which extends past the hairpin may be lower quality, dragging down the average read quality. So if you aggressively filter with Filtlong (which prefers reads with a higher average quality), you may deplete reads which span the hairpin, i.e. reads which reach the end of the sequence. Thanks to Nemanja Kuzmanovic for figuring this one out!
 
 
 
