@@ -65,9 +65,9 @@ Autocycler uses this asymmetry to see whether a contig is contained within anoth
 
 Clusters are first defined using a threshold on the UPGMA tree, set using the `--cutoff` option. They are then are iteratively refined: Autocycler tries splitting each cluster to see if the overall clustering score improves (see [[Clustering metrics|Metrics#clustering-metrics]] for an explanation of the score).
 
-Two basic types of refinement:
-* A cluster can be split into two when it really should be two separate QC-pass clusters. E.g. when there are two very similar plasmids in the genome (similar enough to be grouped together in the initial threshold-based clustering).
-* An outlier can be removed from a cluster to improve its tightness.
+This cluster-splitting refinement can potentially improve the clustering score in two main ways:
+* If the genome contains two very similar sequences (e.g. two plasmids which share a lot of sequence), they may initially be grouped into a single cluster. Cluster refinement can divide such a fused cluster into two separate clusters.
+* A cluster may contain an outlier contig, e.g. most contigs contain a full chromosomal sequence but one contig only contains 90% of the chromosome. Cluster refinement can exclude the outlier in such a case to produce a tighter cluster.
 
 
 
