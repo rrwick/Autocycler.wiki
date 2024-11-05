@@ -13,10 +13,9 @@ It can be difficult to generalise about what constitutes 'good' or 'bad' values 
 ## Read subsampling metrics
 
 These metrics are created by [[Autocycler subsample]] and can be found in `subsample.yaml` (one file for each assembly):
-* `input_reads`: details for the input read set:
-  * `count` the number of reads in the read set (positive integer).
-  * `bases` the number of bases in the read set(positive integer).
-  * `n50` the N50 read length for the read set (positive integer). Read of this length and above contain 50% of the bases in the read set.
+* `input_read_count`: the number of reads in the input read set (positive integer).
+* `input_read_bases`: the number of bases in the input read set (positive integer).
+* `input_read_n50`: the N50 read length for the input read set (positive integer). Read of this length and above contain 50% of the bases in the read set.
 * `output_reads`: the same details (`count`, `bases` and `n50`) for each of the output read sets.
 
 
