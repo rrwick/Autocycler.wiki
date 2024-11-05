@@ -20,6 +20,6 @@ Also, if your linear sequence has hairpin ends, you should be careful with quali
 
 ## Terminal inverted repeats
 
-* Some linear bacterial chromosomes have very long terminal inverted repeats (TIRs) which can make complete assembly difficult.
+Some linear bacterial sequences have terminal inverted repeats (TIRs). If these are longer than the read length, the TIR may assemble into a single collapsed contig, leading to a fragmented incomplete assembly. If this happens consistently in the input assemblies, the genome may not be suitable for Autocycler (which requires mostly complete input assemblies).
 
 
