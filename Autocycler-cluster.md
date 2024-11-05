@@ -40,7 +40,6 @@ Options:
 ## Notes
 
 * Reasons for failing QC
-* Manual clustering
 * Distance matrix is asymmetric
   * Allows for telling if one sequence is contained in another
 * Clusters are first defined using a threshold on the UPGMA tree.
@@ -59,10 +58,11 @@ Options:
 
 ## Optional manual intervention
 
-* Inspect UPGMA tree, e.g. with [Taxonium](https://taxonium.org).
-* Move clusters between `qc_pass` and `qc_fail` directories
-* Manually specify which nodes on the UPGMA tree should define clusters
-* Sometimes at this step I realise that some assemblers consistently struggle with a given genome, e.g. miniasm and Raven always produce fragmented assemblies. When this happens, I may go back to the [[Generating input assemblies]] and change which assemblers I use.
+Subsequent Autocycler steps operate only on QC-pass clusters and ignore QC-fail clusters. You can therefore move cluster directories between the `clustering/qc_pass` and `clustering/qc_fail` directories to include/exclude them from the consensus assembly.
+
+Autocycler cluster saves its UPGMA clustering tree in the `clustering/clustering.newick` file. You can view this tree (e.g. with [Taxonium](https://taxonium.org)) to better understand the clusters. If you would like to manually specify which clades of the tree should be used to define clusters, their numbers can be given using the `--manual` option, e.g. `--manual 31,38`. Hovering over a clade root in Taxonium will display its number.
+
+When examining the clustering, you might find that particular assemblers consistently struggle with a given genome (e.g. miniasm and Raven always produce fragmented assemblies). When this happens, you can go back to the [[Generating input assemblies]] and change which assemblers you use (e.g. replace miniasm and Raven with alternative assemblers).
 
 
 
