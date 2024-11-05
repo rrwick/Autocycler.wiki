@@ -14,12 +14,12 @@ Also, if your linear sequence has hairpin ends, you should be careful with quali
 
 ## Blunt ends
 
+When a linear sequence does not have a hairpin, contigs are less likely to be overly long. Insufficiently long contigs are more of problem, i.e. contigs which terminate before the sequence end.
 
+When manually curating a blunt-end linear sequence, you may want to extend the final consensus sequence as far as possible, using the longest of the input sequences. Then a post-assembly read-mapping step can inform whether any trimming of the consensus sequence is warranted.
 
 
 
 ## Terminal inverted repeats
 
 Some linear bacterial sequences have terminal inverted repeats (TIRs). If these are longer than the read length, the TIR may assemble into a single collapsed contig, leading to a fragmented incomplete assembly. If this happens consistently in the input assemblies, the genome may not be suitable for Autocycler (which requires mostly complete input assemblies).
-
-
