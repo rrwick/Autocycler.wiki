@@ -37,16 +37,32 @@ Options:
 ```
 
 
-## Notes
+## Implementation details
+
+### Cluster QC
 
 There are two reasons that a cluster might fail QC:
 * __Present in too few assemblies__: the cluster is only found in a small number of assemblies. This threshold is controlled by the `--min_assemblies` option. If not explicitly set, `--min_assemblies` is set with the following logic: If there is just 1 input assembly (unusual) then set to 1. Otherwise, set to one-quarter of the assembly count (rounded) but no less than 2.
 * __Contained within another cluster__: the cluster is contained within another larger cluster which has passed QC. This is to exclude clusters which contain a fragmented piece of a sequence. For example, consider input assemblies where most contain a complete chromosome but some contain the chromosome fragmented into two contigs. This will likely result in three clusters: complete chromosome, chromosome piece 1 and chromosome piece 2. The two chromosome piece clusters will fail QC because their sequences are contained within the larger complete chromosome cluster.
 
 
+## Distance calculation
 
-* Distance matrix is asymmetric
-  * Allows for telling if one sequence is contained in another
+To calculate the pairwise distance between contig A and contig B, Autocycler uses this formula: `1.0 - (ab_len / a_len)`, where `a_len` is the total length of all unitigs in contig A and `ab_len` is the total length of all unitigs common to both contig A and contig B. This means that the distances are asymmetric: the A-vs-B distance is likely different from the B-vs-A distance. You can see this if you view the `clustering/pairwise_distances.phylip` file, for example:
+```
+3
+assembly_01.fasta contig_a (1044289 bp)   0.00000000   0.00052292   0.31332140
+assembly_02.fasta contig_b (1044294 bp)   0.00052388   0.00000000   0.31329124
+assembly_03.fasta contig_c (713618 bp)    0.00047100   0.00042614   0.00000000
+```
+In this case, contig_a-vs-contig_c has a large distance of 0.31, but contig_c-vs-contig_a has a small distance of 0.00047. This is because contig_c is contained within contig_a.
+
+Autocycler uses this asymmetry to see whether a contig is contained within another contig, which is used for QCing clusters (see above). Before running UPGMA clustering, the matrix is made symmetrical by taking the mean distance for each pair.
+
+
+
+### Cluster refinement
+
 * Clusters are first defined using a threshold on the UPGMA tree.
 * Then are iteratively refined: try splitting each cluster, see if the score improves.
   * Balance score
