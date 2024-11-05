@@ -16,7 +16,7 @@ These metrics are created by [[Autocycler subsample]] and can be found in `subsa
 * `input_read_count`: the number of reads in the input read set (positive integer).
 * `input_read_bases`: the number of bases in the input read set (positive integer).
 * `input_read_n50`: the N50 read length for the input read set (positive integer). Read of this length and above contain 50% of the bases in the read set.
-* `output_reads`: the same details (`count`, `bases` and `n50`) for each of the output read sets.
+* `output_reads`: the same details (count, bases and N50) for each of the output read sets.
 
 
 
