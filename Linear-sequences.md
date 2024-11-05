@@ -1,7 +1,4 @@
-Linear sequences can be challenging for Autocycler to resolve automatically, so genomes containing linear sequences are more likely to require manual intervention to achieve an ideal assembly.
-
-
-* Sometimes assemblers just do very poorly with linear sequences! This is a problem for Autocycler, because Autocycler assumes that at some some (but ideally most) of the input assemblies are mostly correct. If most-to-all of the input assemblies have major problems (e.g. truncating the ends of a linear sequence), then Autocycler won't be able to home in on a correct consensus sequence.
+Linear sequences can be challenging to assemble correctly, and assemblers often produce poor contigs. Autocycler assumes that at some some (but ideally most) of its [[input assemblies|Generating input assemblies]]  are mostly correct. If most-to-all of the input assemblies have major problems (e.g. truncating the ends of a linear sequence), then Autocycler won't be able to home in on a correct consensus sequence. This means that Autocycler may not able to automatically complete linear sequences, and they will require manual intervention.
 
 
 
