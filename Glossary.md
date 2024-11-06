@@ -13,6 +13,4 @@ _**unique bridge**_: a bridge which doesn't conflict with any other bridges. All
 
 _**unitig**_: a sequence in one of Autocycler's compacted De Bruijn graphs: `input_assemblies.gfa` (made by [[Autocycler compress]]), `1_untrimmed.gfa` (made by [[Autocycler cluster]]) and `2_trimmed.gfa` (made by [[Autocycler trim]]).
 
-Generally, the term 'unitig' refers to a high-confidence sequence consistent with most/all of the data, and this matches up well with the sequences in the initial compacted De Bruijn graph created by [[Autocycler compress]]. However, I continue to use the term 'unitig' for sequences in later-stage graphs as well (such as those made by [[Autocycler trim]] and [[Autocycler resolve]]). This is to distinguish input assembly sequences (contigs) from Autocycler's sequences (unitigs).
-
 _**unitig graph**_: another name for Autocycler's compacted De Bruijn graph or the downstream graphs derived from it.
