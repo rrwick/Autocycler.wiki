@@ -30,6 +30,6 @@ Options:
 
 ## Toy example
 
-Since both of the clusters in the toy example were successfully [[resolved|Autocycler resolve]] into a single circular unitig, Autocycler combine simply creates a single assembly with both of these unitigs.
+Since both of the clusters in the toy example were successfully [[resolved|Autocycler resolve]] into a single circular consentig, Autocycler combine simply creates a single assembly with both of these consentigs.
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/combine-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/combine.png" alt="autocycler combine" width="50%"></picture></p>
