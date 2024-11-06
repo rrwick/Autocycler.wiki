@@ -45,6 +45,7 @@ Options:
 * Autocycler trim cannot distinguish between artifactual and genuine duplications. E.g. if a plasmid really is doubled, Autocycler trim will still cut it down to a single copy.
 * The `2_trimmed.gfa` graph made by Autocycler trim contains GFA path lines for the trimmed input contigs, so it can be used with [[Autocycler decompress]].
 * The median absolute deviation is a good measure of how well trimming went. Ideally, this will be low (<50 bp or so). If it's high (e.g. 1000 bp), that suggests a lot of inconsistency in the contigs, which is a red flag.
+* Since identity is calculated using unitigs not bases (see implementation below), the default value for `--min_identity` of 0.75 represents a relatively strong alignment. That parameter can be reduced to much lower levels (e.g. `--min_identity 0.25`) to find weaker alignments.
 
 
 
@@ -55,7 +56,7 @@ Autocycler trim uses a dynamic-programming alignment algorithm, similar to Needl
 * The matrix diagonal cells are always set to zero, preventing the algorithm from choosing the whole-vs-whole alignment. 
 * The final chosen alignment can only extend from the top edge of the matrix to the right edge of the matrix.
 * The alignment matrix is limited in size (using `--max_unitigs`) to improve performance on sequences with a large number of unitigs.
-* Alignment identity is defined as the total match score divided by the alignment length. Since the alignment is based on unitigs, this identity will be lower than a traditional nucleotide alignment. Therefore, the default value for `--min_identity` of 0.75 represents a relatively strong alignment, and that parameter can be reduced to much lower levels (e.g. `--min_identity 0.25`) to find weaker alignments.
+* Alignment identity is defined as the total match score divided by the alignment length. Since the alignment is based on unitigs, this identity will be lower than a traditional nucleotide alignment.
 
 
 
