@@ -31,3 +31,12 @@ Yes, Autocycler itself is deterministic: for a given set of input assemblies and
 ## Does Autocycler rotate circular sequences to a consistent position?
 
 No, unlike [Trycycler](https://github.com/rrwick/Trycycler), Autocycler does not rotate circular sequences to start at a particular gene (e.g. _dnaA_). I may add this feature in the future, but for now I recommend using [Dnaapler](https://github.com/gbouras13/dnaapler).
+
+
+
+## How does Autocycler colour sequences in its graphs?
+
+For some of the GFA files it creates, Autocycler adds colours to the segments using the `CL:z:` tag that [Bandage](https://github.com/rrwick/Bandage) can read:
+* For the `3_bridged.gfa` graph, anchors are coloured green and bridges are coloured pink (the same scheme used by [Unicycler](https://github.com/rrwick/Unicycler).
+* For the `4_merged.gfa` and `5_final.gfa` graphs, consentigs (sequences created by merging unitigs together) are coloured blue.
+* For the final consensus graph made by [[Autocycler combine]], consentigs are again coloured blue, and anything else is a bright orange-red to indicate that the assembly is not complete.
