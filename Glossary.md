@@ -5,7 +5,7 @@ _**bridge**_: a connection between two anchor unitigs. In the `3_bridged.gfa` gr
 
 _**conflicting bridge**_: a bridge which conflicts with other bridges. All conflicting bridges cannot be applied to a unitig graph, i.e. applying one will prevent the application of another.
 
-_**consentig**_: a consensus sequences produced by merging anchors and bridges. Can be found in the `4_merged.gfa` and `5_final.gfa` graphs made by [[Autocycler resolve]].
+_**consentig**_: a consensus sequences produced by merging anchors and bridges. Can be found in the `4_merged.gfa` and `5_final.gfa` graphs made by [[Autocycler resolve]]. In the `4_merged.gfa` and `5_final.gfa` graphs, these are coloured blue.
 
 _**contig**_: a sequence from one of the input assemblies. Even though different assemblers might use different terms for their assembled sequences, in the context of Autocycler, I refer to them all as 'contigs'. This is to distinguish input assembly sequences (contigs) from Autocycler's sequences (unitigs).
 
