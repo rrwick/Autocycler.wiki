@@ -22,6 +22,12 @@ However, phased diploid assemblies might create a problem in the clustering step
 
 
 
+## Can Autocycler be used on mitochondrial/chloroplast genomes?
+
+Yes! Since these genomes are circular and descended from bacterial genomes, they are well suited to an Autocycler assembly. I recommend first extracting just the mitochondrial/chloroplast reads from your long read set so you can produce input assemblies without the nuclear genome.
+
+
+
 ## Is Autocycler deterministic?
 
 Yes, Autocycler itself is deterministic: for a given set of input assemblies and parameters, it will produce the same consensus assembly. However, not all assemblers are deterministic, so a full Autocycler assembly (including the generation of input assemblies) may differ from run to run.
