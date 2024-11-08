@@ -52,6 +52,7 @@ The software requirements for each script are described at the top of the file. 
 
 ## Notes
 
+* Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly.
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
 * In my experience [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
 * There is also a helper script for [LJA](https://github.com/AntonBankevich/LJA), but I did not include this assembler in the above commands because it was designed specifically for PacBio HiFi reads. That being said, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
