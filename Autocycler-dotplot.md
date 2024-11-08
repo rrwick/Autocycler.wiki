@@ -41,7 +41,7 @@ Options:
 
 * Blue for same-strand matches, red for opposite-strand matches.
 * Performance scales with sequence length (n) and sequence number (n^2).
-* While Autocycler dotplot can be run on large replicons (e.g. a bacterial chromosome), it can be slow, especially if there are many sequences.
+* While Autocycler dotplot can be run on large sequences (e.g. a bacterial chromosome), it can be slow, especially if there are many sequences.
 * Text size is scaled to fit in the margins. This means that having too many sequences or very short sequences can be a problem, as it will cause the text size to be very small.
 
 
