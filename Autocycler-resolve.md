@@ -44,4 +44,6 @@ Options:
 
 ## Toy example
 
+(The toy example is introduced on the [[Autocycler compress page|Autocycler-compress#toy-example]].)
+
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/resolve-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/resolve.png" alt="Autocycler resolve graphs" width="70%"></picture></p>
