@@ -33,14 +33,13 @@ Options:
 ## Notes
 
 * While different _k_-mer sizes will produce different unitig graphs, the final result of Autocycler is not sensitive to this parameter, so there is usually no need to change it from the default value.
-* Computational performance
-* Since Autocycler decompress can be used to fully restore the input assemblies (with a couple caveats, see the [[Autocycler decompress]] page), you can delete the input assemblies after running Autocycler compress.
+* Since Autocycler decompress can be used to fully restore the input assemblies (with a couple caveats, see the [[Autocycler decompress page|Autocycler decompress]]), you can delete the input assemblies after running Autocycler compress.
 
 
 
 ## Toy example
 
-To create a simple example for these documentation pages, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
+To create a simple example for Autocycler's documentation, I will use the following sequences: [`a.fasta`](https://github.com/rrwick/Autocycler/wiki/files/a.fasta), [`b.fasta`](https://github.com/rrwick/Autocycler/wiki/files/b.fasta), [`c.fasta`](https://github.com/rrwick/Autocycler/wiki/files/c.fasta) and [`d.fasta`](https://github.com/rrwick/Autocycler/wiki/files/d.fasta). These are alternative assemblies of a toy genome, where the [true genome](https://github.com/rrwick/Autocycler/wiki/files/truth.fasta) has two circular sequences: 300 bp and 100 bp.
 
 None of the four input assemblies are exactly correct. They contain the following errors:
 * `a.fasta` errors:
@@ -63,7 +62,7 @@ Running `autocycler compress` on all four input assemblies produces a unitig gra
 
 Note that since these toy sequences are unrealistically small, I used `--kmer 13` to reduce the _k_-mer size.
 
-The unitig graph contains structures for two main reasons. First, repeats collapse together, similar to what occurs in a short-read genome assembly. This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and their differences create bubbles.
+The unitig graph contains structures for two main reasons. First, repeats collapse together, similar to what occurs in a short-read genome assembly. This is because most genomes will contain repeats longer than the _k_-mer sized used to build the graph, and these repeats will be resolved in a [[later step|Autocycler resolve]]. The second reason for graph structure is the fact that the input assemblies are not exactly the same, and the differences create bubbles.
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/features.png" alt="unitig graph features" width="57%"></picture></p>
 
 Each of the eight input contigs follows a path (saved as a path line in the [GFA file](https://gfa-spec.github.io/GFA-spec/GFA1.html)) through this graph:
