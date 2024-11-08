@@ -1,6 +1,6 @@
 ## Basics
 
-The `autocycler subsample` command creates multiple read subsets from a single long-read dataset, minimising overlap to ensure each subset is as independent as possible. Each subset is then used in the [[next step|Generating input assemblies]] to generate a separate assembly with a range of different assemblers. By creating diverse input assemblies, this approach increases the likelihood of capturing all sequences in the genome while reducing the risk of shared assembly errors. Autocycler can then combine these assemblies into a high-confidence consensus that avoids biases from particular assemblers or individual reads.
+The `autocycler subsample` command creates multiple read subsets from a single long-read dataset, minimising overlap to ensure each subset is as independent as possible. Each subset is then used in the [[next step|Generating input assemblies]] to generate a separate assembly. Creating diverse input assemblies increases the likelihood of capturing all sequences in the genome while reducing the risk of shared assembly errors.
 
 
 
@@ -35,6 +35,8 @@ Options:
 ## Notes
 
 * A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, try a quick assembly of your reads (e.g. with [Raven](https://github.com/lbcb-sci/raven)) before running Autocycler.
+* The genome size estimate does not need to be exact, ±10% is fine.
+* Suffixes can be used in the genome size estimate, e.g. 4m, 4000k and 4000000 are equivalent.
 * Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
 
 
@@ -46,7 +48,7 @@ Autocycler subsample is based on [Trycycler subsample](https://github.com/rrwick
 
 ### Step 1: shuffling
 
-The first thing Autocycler subsample does is randomly shuffle the reads. This is to account for any trends in the read set. For example, some Oxford Nanopore sequencing runs suffer from a drop in quality as the run progresses, so if your reads are in temporal order, the first _n_ reads could be better than the last _n_ reads. Randomly shuffling protects against this.
+The first thing Autocycler subsample does is randomly shuffle the reads. This is to account for any trends in the read set. For example, some ONT sequencing runs suffer from a drop in quality as the run progresses, so if your reads are in temporal order, the first _n_ reads could be better than the last _n_ reads. Randomly shuffling protects against this.
 
 
 ### Step 2: determining the subset depth
@@ -59,12 +61,12 @@ These goals can be contradictory because higher subset read depths can help with
 
 Autocycler subsample uses this function to find a read subset depth: <em>y</em> = <em>m</em> log<sub>2</sub>(4<em>x</em>/<em>m</em>)/2
 * _x_ is the full read set depth, _y_ is the subsampled read depth and _m_ is the minimum subset read depth
-* The deeper your input reads, the deeper your read subsets will be (but only with logarithmic growth).
-* [Explore this function interactively on Desmos!](https://www.desmos.com/calculator/ueuqtfrebs)
+* The deeper your input reads, the deeper your read subsets will be (with logarithmic growth).
+* [Explore this function interactively on Desmos](https://www.desmos.com/calculator/ueuqtfrebs)
 
 In plain language, this function says that an input read set of 25× depth will result in subsets of 25× depth (i.e. they'll be the same as the input set). It then requires a quadrupling of the input depth to add another 25× to the subsets. So 100× input depth gives 50× subset depth, 400x input depth gives 75× subset depth, 1600× input depth gives 100× subset depth, etc. The `--min_read_depth` option lets you change the value of _m_.
 
-I chose these values because 25× is a good lower bound (a read set of this depth might assemble well), 50× is a good target (all assemblers seem to work well in this range) and anything over 100× is unlikely to significantly improve assemblies.
+I chose these values because 25× is a good lower bound (read sets below this depth often assemble poorly), 50× is a good target (all assemblers seem to work well in this range) and anything over 100× is unlikely to significantly improve assemblies.
 
 
 ### Step 3: assigning reads to subsets
@@ -89,10 +91,10 @@ A 150× depth read set represents a typical case for Autocycler: not spectacular
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets2.png" alt="read subset example 2" width="60%"></picture></p>
 
-Since we have lower input depth in this example, Autocycler has made the subset depth lower as well. Unfortunately, the subsets overlap more, and no two subsets are completely independent.
+Since we have lower input depth in this example, Autocycler has made the subset depth lower as well. The subsets also overlap more, and no two subsets are completely independent.
 
 <br><br>
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3.png" alt="read subset example 3" width="60%"></picture></p>
 
-This example has a very deep input set, giving us an ideal result. The subsets are deeper than in the the previous two examples, which might help them to assemble better, and they are quite independent, with each subset only sharing some overlap with two others.
+This example has a very deep input set. The subsets are therefore deeper than in the the previous two examples, which might help them to assemble better, and they are quite independent, with each subset only sharing some overlap with two others.
