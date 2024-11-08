@@ -39,7 +39,7 @@ rm -r subsampled_reads
 
 ## Manual step: curate input assemblies
 
-At this stage, you can inspect each input assembly and decide whether you want to delete or modify it before continuing with Autocycler. See [[this page|Generating-input-assemblies#optional-manual-intervention]] for more details.
+At this stage, you can inspect each input assembly and decide whether you want to delete or modify it before continuing with Autocycler. See the [[Generating input assemblies page|Generating-input-assemblies#optional-manual-intervention]] for more details.
 
 
 
@@ -54,7 +54,7 @@ autocycler cluster -a autocycler
 
 ## Manual step: curate clusters
 
-At this stage, you can inspect the clustering and, if desired, modify it before continuing with Autocycler. See [[this page|Autocycler-cluster#optional-manual-intervention]] for more details.
+At this stage, you can inspect the clustering and, if desired, modify it before continuing with Autocycler. See the [[Autocycler cluster page|Autocycler-cluster#optional-manual-intervention]] for more details.
 
 
 ## Steps 5 and 6: trim and resolve each QC-pass cluster
