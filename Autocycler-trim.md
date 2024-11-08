@@ -62,12 +62,17 @@ Autocycler trim uses a dynamic-programming alignment algorithm, similar to Needl
 
 ## Optional manual intervention
 
-* Can run [[Autocycler dotplot]] before/after trimming to inspect how the sequences relate to each other.
+* You can run [[Autocycler dotplot]] before/after trimming to inspect:
+  * How the sequences relate to each other.
+  * Whether trimming was successful.
+  * Whether linear sequences were sufficiently long to trim (see [[Linear sequences]]).
 
 
 
 
 ## Toy example
+
+(The toy example is introduced on the [[Autocycler compress page|Autocycler-compress#toy-example]].)
 
 Of all the input contigs in the toy example, only `b1` and `b2` contain overlap. These are their paths through the unitig graph, with the overlap highlighted and the overlap-free trimmed paths below:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/toy_example/trimming-paths.png" alt="Autocycler trimming paths" width="90%"></picture></p>
