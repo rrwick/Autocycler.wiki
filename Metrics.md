@@ -40,7 +40,7 @@ These metrics are created by [[Autocycler compress]] and can be found in `input_
 ## Clustering metrics
 
 These metrics are created by [[Autocycler cluster]] and can be found in `clustering/clustering.yaml` (one file for each assembly):
-* `pass_cluster_count`: the number of clusters which passed Autocycler cluster's QC (positive integer). This should ideally match the number of replicons in the genome. For example, if a genome has one chromosome and two plasmids, then an ideal value would be 3.
+* `pass_cluster_count`: the number of clusters which passed Autocycler cluster's QC (positive integer). This should ideally match the number of sequences in the genome. For example, if a genome has one chromosome and two plasmids, then an ideal value would be 3.
 * `fail_cluster_count`: the number of clusters which failed Autocycler cluster's QC (positive integer). Lower is better, but having some QC-fail clusters is normal and not a cause for concern.
 * `pass_contig_count`: the number of contigs in all of the QC-pass clusters (positive integer). This should ideally be close to the input assembly count times the pass cluster count, i.e. each input assembly produced one contig for each QC-pass cluster. However, it is often smaller, especially if the genome contains small plasmids (which are often omitted in long-read assemblies).
 * `fail_contig_count`: the number of contigs in all of the QC-fail clusters (positive integer).
