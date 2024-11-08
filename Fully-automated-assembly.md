@@ -39,7 +39,7 @@ rm -r subsampled_reads
 # Step 3: compress the input assemblies into a unitig graph
 autocycler compress -i assemblies -a autocycler
 
-# Step 4: cluster the input contigs into putative replicons
+# Step 4: cluster the input contigs into putative genomic sequences
 autocycler cluster -a autocycler
 
 # Steps 5 and 6: trim and resolve each QC-pass cluster
