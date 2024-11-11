@@ -1,3 +1,13 @@
+## Polishing after Autocycler
+
+Since Autocycler assemblies are long-read-only, they may still contain small-scale errors produced by systematic errors in the reads. A common example would be long homopolymers: if a genome contains `A×15` at a locus but most of the long reads erroneously have `A×14` at that locus, the assembly is likely to contain the `A×14` error.
+
+If you are assembling Oxford Nanopore reads, performing long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) can help. Make sure to use the `--bacteria` option for the latest methylation-aware model. If you also have short reads, then I recommend using [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), both of which are conservative (unlikely to introduce new errors).
+
+Further information about polishing is available in these papers:
+* [Wick RR, Judd LM, Holt KE. Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing. PLOS Computational Biology. 2023. doi:10.1371/journal.pcbi.1010905.](https://doi.org/10.1371/journal.pcbi.1010905) and its [online tutorial](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki)
+* [Bouras G, Judd LM, Edwards RA, Vreugde S, Stinear TP, Wick RR. How low can you go? Short-read polishing of Oxford Nanopore bacterial genome assemblies. Microbial Genomics. 2024. doi:10.1099/mgen.0.001254.](https://doi.org/10.1099/mgen.0.001254)
+
 
 ## How does Autocycler compare to Trycycler?
 
