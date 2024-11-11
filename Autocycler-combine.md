@@ -9,6 +9,8 @@ This is the final step in an Autocycler assembly, where the resolved sequence fo
 autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
+This command will create `consensus_assembly.fasta` and `consensus_assembly.gfa` files in the Autocycler directory.
+
 
 
 ## Full usage
