@@ -1,4 +1,3 @@
-
 _**anchor**_: a unitig which appears exactly once in of the cluster's contigs. In the `3_bridged.gfa` graph, these are coloured green.
 
 _**bridge**_: a connection between two anchor unitigs. In the `3_bridged.gfa` graph, these are coloured pink.
