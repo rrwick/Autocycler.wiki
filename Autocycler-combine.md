@@ -1,6 +1,6 @@
 ## Basics
 
-This is the final step in an Autocycler assembly, where the resolved sequence for each cluster are combined into a single assembly.
+This is the final step in an Autocycler assembly, where the resolved sequences for each cluster are combined into a single assembly.
 
 
 ## Example command
