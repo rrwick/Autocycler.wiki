@@ -55,4 +55,4 @@ The final consensus assembly will be saved as `autocycler/consensus_assembly.fas
 
 ## Other demo datasets
 
-You can also try running Autocycler on the [Trycycler demo datasets](https://github.com/rrwick/Trycycler/wiki/Demo-datasets). These are a little bit dated (the assemblies have a higher error rate with lots of homopolymer-length errors) but will still work with Autocycler. The 'great', 'good' and 'mediocre' datasets should yield a structurally correct assembly.
+You can also try running Autocycler on the [Trycycler demo datasets](https://github.com/rrwick/Trycycler/wiki/Demo-datasets) which contain pre-made assemblies. These are a little bit dated (the assemblies have a higher error rate with lots of homopolymer-length errors) but will still work with Autocycler. The 'great', 'good' and 'mediocre' datasets should yield a structurally correct assembly.
