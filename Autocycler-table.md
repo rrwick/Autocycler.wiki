@@ -16,7 +16,7 @@ for sample in SAM*; do
 done
 ```
 
-When you run `autocycler table`, you will likely need to change the `SAM*` [glob](https://en.wikipedia.org/wiki/Glob_(programming)) to whatever will catch your samples.
+When you run `autocycler table`, you will need to change the `SAM*` [glob](https://en.wikipedia.org/wiki/Glob_(programming)) to whatever will catch your samples.
 
 
 
