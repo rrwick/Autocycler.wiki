@@ -47,7 +47,7 @@ For example, if all input contigs agree that anchor `11+` is followed by anchor 
 
 ## Notes
 
-* Examining the `4_merged.gfa` file (only unique bridges applied) can reveal locations of structural heterogeneity in the genome – sites where input assemblies disagreed on the ordering of anchor unitigs.
+* Examining the `4_merged.gfa` file can reveal locations of structural heterogeneity in the genome – sites where input assemblies disagreed on the ordering of anchor unitigs.
 
 
 
