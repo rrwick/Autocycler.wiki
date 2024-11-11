@@ -1,12 +1,12 @@
 ## Table of contents
 
-* [Polishing after Autocycler](polishing-after-autocycler)
-* [How does Autocycler compare to Trycycler?](how-does-autocycler-compare-to-trycycler)
-* [Can Autocycler be used on eukaryote genomes?](can-autocycler-be-used-on-eukaryote-genomes)
-* [Can Autocycler be used on mitochondrial/chloroplast genomes?](can-autocycler-be-used-on-mitochondrialchloroplast-genomes)
-* [Is Autocycler deterministic?](is-autocycler-deterministic)
-* [Does Autocycler rotate circular sequences to a consistent position?](does-autocycler-rotate-circular-sequences-to-a-consistent-position)
-* [How does Autocycler colour sequences in its graphs?](how-does-autocycler-colour-sequences-in-its-graphs)
+* [Polishing after Autocycler](#polishing-after-autocycler)
+* [How does Autocycler compare to Trycycler?](#how-does-autocycler-compare-to-trycycler)
+* [Can Autocycler be used on eukaryote genomes?](#can-autocycler-be-used-on-eukaryote-genomes)
+* [Can Autocycler be used on mitochondrial/chloroplast genomes?](#can-autocycler-be-used-on-mitochondrialchloroplast-genomes)
+* [Is Autocycler deterministic?](#is-autocycler-deterministic)
+* [Does Autocycler rotate circular sequences to a consistent position?](#does-autocycler-rotate-circular-sequences-to-a-consistent-position)
+* [How does Autocycler colour sequences in its graphs?](#how-does-autocycler-colour-sequences-in-its-graphs)
 
 
 
