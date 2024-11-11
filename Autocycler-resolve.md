@@ -20,7 +20,7 @@ done
 
 Autocycler resolve is typically run on each of the QC-pass clusters, so the command above is in a Bash loop.
 
-This command takes a cluster directory (represented by `"$c"` in the example) which must contain a `2_trimmed.gfa` file (created by the previous step, [[Autocycler trim]]).
+This command takes a cluster directory (represented by `"$c"` in the example) which must contain a `2_trimmed.gfa` file (created by the previous step, [[Autocycler trim]]). It will create `3_bridged.gfa`, `4_merged.gfa` and `5_final.gfa` files in the cluster directory.
 
 
 
