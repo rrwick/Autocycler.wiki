@@ -14,6 +14,8 @@ If you can successfully run `autocycler --help`, then you should be good to go.
 
 Alternatively, you can skip installation and just run Autocycler from wherever the executable file is, like this: `/some/path/to/autocycler --help`.
 
+**Note for macOS users**: When trying to run Autocycler, you might encounter a message saying `"autocycler" cannot be opened because it is from an unidentified developer`. If so, go to System Settings, then Privacy & Security, and under `"autocycler" was blocked from use because it is not from an identified developer`, click 'Allow Anyway'.
+
 
 
 
