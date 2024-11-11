@@ -3,7 +3,7 @@ _**anchor**_: a unitig which appears exactly once in of the cluster's contigs. I
 
 _**bridge**_: a connection between two anchor unitigs. In the `3_bridged.gfa` graph, these are coloured pink.
 
-_**conflicting bridge**_: a bridge which conflicts with other bridges. All conflicting bridges cannot be applied to a unitig graph, i.e. applying one will prevent the application of another.
+_**conflicting bridge**_: a bridge which conflicts with other bridges. All conflicting bridges cannot be applied to a unitig graph (applying one will prevent the application of another), so the least-supported conflicting bridges will be discarded.
 
 _**consentig**_: a consensus sequences produced by merging anchors and bridges. Can be found in the `4_merged.gfa` and `5_final.gfa` graphs made by [[Autocycler resolve]]. In the `4_merged.gfa` and `5_final.gfa` graphs, these are coloured blue.
 
