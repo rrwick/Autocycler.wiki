@@ -15,7 +15,7 @@ done
 
 Autocycler trim is typically run on each of the QC-pass clusters, so the command above is in a Bash loop.
 
-This command takes a cluster directory (represented by `"$c"` in the example) which must contain a `1_untrimmed.gfa` file (created by the previous step, [[Autocycler cluster]]).
+This command takes a cluster directory (represented by `"$c"` in the example) which must contain a `1_untrimmed.gfa` file (created by the previous step, [[Autocycler cluster]]). It will create a `2_trimmed.gfa` file in the cluster directory.
 
 
 ## Full usage
