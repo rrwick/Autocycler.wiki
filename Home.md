@@ -14,7 +14,7 @@ But even the best assemblers are not perfect! Common problems include:
 * Creating medium-scale indel errors, e.g. deleting 50 bp from the genome.
 * Creating large-scale misassemblies, e.g. a significant structural rearrangement.
 
-So imagine that you've done long-read sequencing of a bacterial sample and assembled the reads. How can you be sure that it's free from the problems listed above?
+So how can you be sure that your long-read bacterial assemblies are free from the problems listed above?
 
 
 
