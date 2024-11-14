@@ -28,8 +28,8 @@ Options:
           cutoff distance threshold for hierarchical clustering [default: 0.2]
       --min_assemblies <MIN_ASSEMBLIES>
           exclude clusters with fewer than this many assemblies [default: automatic]
-      --max_seqs_per_assembly <MAX_SEQS_PER_ASSEMBLY>
-          refuse to run if mean sequences per assembly exceeds this value [default: 25]
+      --max_contigs <MAX_CONTIGS>
+          refuse to run if mean contigs per assembly exceeds this value [default: 25]
       --manual <MANUAL>
           manually define clusters using tree node numbers [default: automatic]
   -h, --help
@@ -42,7 +42,7 @@ Options:
 
 ## Notes
 
-* The `--max_seqs_per_assembly` option exists to catch obviously bad input data. If the mean number of contigs in the input assemblies exceeds this value (default of 25), Autocycler cluster will refuse to run and display an error message. For example, if you give Autocycler 10 input assemblies with a total of 1000 contigs, that is an average of 100 contigs per assembly, which almost certainly means that the input assemblies are either fragmented or contaminated and thus not appropriate for Autocycler.
+* The `--max_contigs` option exists to catch obviously bad input data. If the mean number of contigs per input assemblies exceeds this value (default of 25), Autocycler cluster will refuse to run and display an error message. For example, if you give Autocycler 10 input assemblies with a total of 1000 contigs, that is an average of 100 contigs per assembly, which almost certainly means that the input assemblies are either fragmented or contaminated and thus not appropriate for Autocycler.
 
 
 
