@@ -28,6 +28,8 @@ Options:
           cutoff distance threshold for hierarchical clustering [default: 0.2]
       --min_assemblies <MIN_ASSEMBLIES>
           exclude clusters with fewer than this many assemblies [default: automatic]
+      --max_seqs_per_assembly <MAX_SEQS_PER_ASSEMBLY>
+          refuse to run if mean sequences per assembly exceeds this value [default: 25]
       --manual <MANUAL>
           manually define clusters using tree node numbers [default: automatic]
   -h, --help
