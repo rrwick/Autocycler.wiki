@@ -7,6 +7,7 @@
 * [Is Autocycler deterministic?](#is-autocycler-deterministic)
 * [Does Autocycler rotate circular sequences to a consistent position?](#does-autocycler-rotate-circular-sequences-to-a-consistent-position)
 * [How does Autocycler colour sequences in its graphs?](#how-does-autocycler-colour-sequences-in-its-graphs)
+* [Suppressing terminal colours](#suppressing-terminal-colours)
 
 
 
@@ -68,3 +69,13 @@ For some of the GFA files it creates, Autocycler adds colours to the segments us
 * For the `3_bridged.gfa` graph, anchors are coloured green and bridges are coloured pink (the same scheme used by [Unicycler](https://github.com/rrwick/Unicycler).
 * For the `4_merged.gfa` and `5_final.gfa` graphs, consentigs (sequences created by merging unitigs together) are coloured blue.
 * For the final consensus graph made by [[Autocycler combine]], consentigs are again coloured blue, and anything else is a bright orange-red to indicate that the assembly is not complete.
+
+
+
+## Suppressing terminal colours
+
+Autocycler uses some [ANSI colours](https://en.wikipedia.org/wiki/ANSI_escape_code#Colors) in its terminal output to stderr for aesthetic purposes. If you would rather no colours (e.g. when redirecting stderr to a log file), you can set the `NO_COLOR` environment variable before running Autocycler:
+```bash
+export NO_COLOR=1
+```
+
