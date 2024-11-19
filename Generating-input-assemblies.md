@@ -32,6 +32,8 @@ done
 
 These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that assemblies produced by any one tool are from maximally independent reads.
 
+While the above commands are written to run in serial (one after another), the assemblies can be generated in parallel. Since generating input assemblies is the most computationally intensive part of an Autocycler assembly, parallelising this step can save a lot of time, if you have the computational resources to do so.
+
 
 
 ## Assembly helper scripts
