@@ -32,9 +32,6 @@ done
 
 These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that assemblies produced by any one tool are from maximally independent reads.
 
-While the above commands are written to run in serial (one after another), the assemblies can be generated in parallel. Since generating input assemblies is the most computationally intensive part of an Autocycler assembly, parallelising this step can save a lot of time, if you have the computational resources to do so.
-
-
 
 ## Assembly helper scripts
 
@@ -55,6 +52,7 @@ The software requirements for each script are described at the top of the file. 
 ## Notes
 
 * Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly.
+* While the above commands are written to run in serial (one after another), the assemblies can be generated in parallel. Since generating input assemblies is the most computationally intensive part of an Autocycler assembly, parallelising this step can save a lot of time, if you have the computational resources to do so.
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
 * In my experience [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
 * There is also a helper script for [LJA](https://github.com/AntonBankevich/LJA), but I did not include this assembler in the above commands because it was designed specifically for PacBio HiFi reads. That being said, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
