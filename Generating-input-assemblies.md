@@ -9,6 +9,10 @@ Importantly, the input assemblies should be _complete_, i.e. each sequence in th
 ## Example commands
 
 ```bash
+# Set these variables as appropriate for your system and genome:
+threads=16
+genome_size="5500000"
+
 mkdir assemblies
 for i in 01 07 13 19; do
     canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
