@@ -8,7 +8,7 @@
 * [Does Autocycler rotate circular sequences to a consistent position?](#does-autocycler-rotate-circular-sequences-to-a-consistent-position)
 * [How does Autocycler colour sequences in its graphs?](#how-does-autocycler-colour-sequences-in-its-graphs)
 * [Suppressing terminal colours](#suppressing-terminal-colours)
-* [Does Autocycler include a multi-isolate assembly pipeline?](#does-autocycler-include-a-multi-isolate-assembly-pipeline)
+* [Does Autocycler include an assembly pipeline?](#does-autocycler-include-an-assembly-pipeline)
 
 
 
@@ -84,10 +84,10 @@ export NO_COLOR=1
 
 ## Does Autocycler include an assembly pipeline?
 
-No, Autocycler does not include an assembly pipeline. The documentation provides example commands to run in Bash, but I leave further optimisations up to the users. The ideal approach will depends on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
+No, Autocycler does not include an assembly pipeline. The documentation provides example commands to run in Bash, but further optimisation is left to the user. The ideal approach depends on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
 
-If you are in the position of pipelining/optimising Autocycler assemblies, here are some things to keep in mind:
-* The most time-consuming steps in an Autocycler workflow are typically the creation of input assemblies (e.g. Canu, Flye, etc.) which can be carried out in parallel.
-* The specific input assemblers used are up to you. In particular, there can be a speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are fast but tend to create more errors.
-* I recommend using a range of different input assemblers. For example, even if Flye assemblies are often the best, a Flye-only pipeline is more prone to errors than a pipeline which also uses other assemblers.
-* If your pipeline handles more than one isolate, I recommend running [[Autocycler table]] at the end to produce a table which indicates how well each assembly went.
+If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
+* The most time-consuming steps in an Autocycler workflow are typically the creation of input assemblies, which can be carried out in parallel.
+* The choice of input assemblers is up to you. Keep in mind the speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
+* I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
+* If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each assembly performed.
