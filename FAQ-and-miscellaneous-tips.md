@@ -18,9 +18,9 @@ No, Autocycler does not include an assembly pipeline. The documentation provides
 
 If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
 * The most time-consuming step in an Autocycler workflow is the creation of input assemblies, which can be carried out in parallel.
-* The choice of input assemblers is up to you. Keep in mind the speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
+* The choice of input assemblers is up to you, and there can be a speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
 * I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
-* If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each assembly performed.
+* If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each isolate assembled.
 
 
 
