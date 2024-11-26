@@ -1,5 +1,6 @@
 ## Table of contents
 
+* [Does Autocycler include an assembly pipeline?](#does-autocycler-include-an-assembly-pipeline)
 * [Polishing after Autocycler](#polishing-after-autocycler)
 * [How does Autocycler compare to Trycycler?](#how-does-autocycler-compare-to-trycycler)
 * [Can Autocycler be used on eukaryote genomes?](#can-autocycler-be-used-on-eukaryote-genomes)
@@ -8,7 +9,18 @@
 * [Does Autocycler rotate circular sequences to a consistent position?](#does-autocycler-rotate-circular-sequences-to-a-consistent-position)
 * [How does Autocycler colour sequences in its graphs?](#how-does-autocycler-colour-sequences-in-its-graphs)
 * [Suppressing terminal colours](#suppressing-terminal-colours)
-* [Does Autocycler include an assembly pipeline?](#does-autocycler-include-an-assembly-pipeline)
+
+
+
+## Does Autocycler include an assembly pipeline?
+
+No, Autocycler does not include an assembly pipeline. The documentation provides example commands to run in Bash, but further optimisation is left to the user. The ideal approach depends on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
+
+If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
+* The most time-consuming steps in an Autocycler workflow are typically the creation of input assemblies, which can be carried out in parallel.
+* The choice of input assemblers is up to you. Keep in mind the speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
+* I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
+* If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each assembly performed.
 
 
 
@@ -16,7 +28,7 @@
 
 Since Autocycler assemblies are long-read-only, they may still contain small-scale errors produced by systematic errors in the reads. A common example would be long homopolymers: if a genome contains `A×15` at a locus but most of the long reads erroneously have `A×14` at that locus, the assembly is likely to contain the `A×14` error.
 
-If you are assembling Oxford Nanopore reads, performing long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) can help. Make sure to use the `--bacteria` option for the latest methylation-aware model. If you also have short reads, then I recommend using [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), both of which are conservative (unlikely to introduce new errors).
+If you are assembling Oxford Nanopore reads, performing long-read polishing with [Medaka](https://github.com/nanoporetech/medaka) can help. I recommend using the `--bacteria` option for the latest methylation-aware model. If you also have short reads, then I recommend using [Polypolish](https://github.com/rrwick/Polypolish) and [Pypolca](https://github.com/gbouras13/pypolca), both of which are conservative (unlikely to introduce new errors).
 
 Further information about polishing is available in these papers:
 * [Wick RR, Judd LM, Holt KE. Assembling the perfect bacterial genome using Oxford Nanopore and Illumina sequencing. PLOS Computational Biology. 2023. doi:10.1371/journal.pcbi.1010905.](https://doi.org/10.1371/journal.pcbi.1010905) and its [online tutorial](https://github.com/rrwick/Perfect-bacterial-genome-tutorial/wiki)
@@ -79,15 +91,3 @@ Autocycler uses some [ANSI colours](https://en.wikipedia.org/wiki/ANSI_escape_co
 ```bash
 export NO_COLOR=1
 ```
-
-
-
-## Does Autocycler include an assembly pipeline?
-
-No, Autocycler does not include an assembly pipeline. The documentation provides example commands to run in Bash, but further optimisation is left to the user. The ideal approach depends on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
-
-If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
-* The most time-consuming steps in an Autocycler workflow are typically the creation of input assemblies, which can be carried out in parallel.
-* The choice of input assemblers is up to you. Keep in mind the speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
-* I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
-* If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each assembly performed.
