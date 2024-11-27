@@ -3,6 +3,7 @@
 * [Does Autocycler include an assembly pipeline?](#does-autocycler-include-an-assembly-pipeline)
 * [Polishing after Autocycler](#polishing-after-autocycler)
 * [How does Autocycler compare to Trycycler?](#how-does-autocycler-compare-to-trycycler)
+* [How does Autocycler compare to Hybracter?](#how-does-autocycler-compare-to-hybracter)
 * [Can Autocycler be used on eukaryote genomes?](#can-autocycler-be-used-on-eukaryote-genomes)
 * [Can Autocycler be used on mitochondrial/chloroplast genomes?](#can-autocycler-be-used-on-mitochondrialchloroplast-genomes)
 * [Is Autocycler deterministic?](#is-autocycler-deterministic)
@@ -35,18 +36,25 @@ Further information about polishing is available in these papers:
 * [Bouras G, Judd LM, Edwards RA, Vreugde S, Stinear TP, Wick RR. How low can you go? Short-read polishing of Oxford Nanopore bacterial genome assemblies. Microbial Genomics. 2024. doi:10.1099/mgen.0.001254.](https://doi.org/10.1099/mgen.0.001254)
 
 
+
 ## How does Autocycler compare to Trycycler?
 
-Autocycler was designed to be a faster and automated successor to Trycycler. Both tools perform the same task: combining multiple alternative assemblies of the same genome into a clean consensus assembly.
+Autocycler was designed as a faster and automated successor to Trycycler. Both tools perform the same task: combining multiple alternative assemblies of the same genome into a clean consensus assembly. Here are some key differences:
+* Trycycler is human-guided and almost always requires user intervention to complete. Autocycler is automated but still allows for human intervention when needed. For many genomes, Autocycler can complete without intervention.
+* Both tools produce similar results, but Autocycler is generally easier to use.
+* Trycycler is slower because it is written in Python and includes steps that align all the reads, which can be time-intensive. Autocycler is faster, being written in Rust and avoiding read alignments.
 
-* Trycycler was designed to be human-guided.
-* Autocycler was designed to be automated (but still allow for human intervention).
-* They should give very similar results, but Autocycler is probably easier to use.
-* Performance:
-  * Trycycler is slower. Written in Python, and it has a few steps which involve aligning all the reads, which is slow.
-  * Autocycler is faster. Written in Rust and doesn't align reads.
+For most users, Autocycler is likely the better choice!
 
-Most users will probably be better off with Autocycler!
+
+
+## How does Autocycler compare to Hybracter?
+
+[Hybracter](https://github.com/gbouras13/hybracter) and Autocycler occupy different niches. Some key points:
+* Hybracter is a full assembly pipeline that includes pre-assembly and post-assembly steps such as read QC, short-read polishing, and sequence reorientation. Autocycler focuses solely on long-read assembly and does not perform these additional steps.
+* Hybracter uses a single long-read assembler (Flye), whereas Autocycler combines multiple long-read assemblies. This allows Autocycler to avoid Flye-specific errors in its consensus assemblies.
+* Hybracter assemblies (`hybracter long`) can be used as input for Autocycler! This is particularly useful because Hybracter includes specialised logic to recover small plasmids, which other long-read assemblers often struggle with.
+* While Autocycler often produces complete assemblies without intervention, some genomes may fail or require manual intervention to achieve the best results. If an absolutely no-intervention assembly approach is required, Hybracter is a better choice.
 
 
 
