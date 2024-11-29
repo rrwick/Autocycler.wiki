@@ -30,5 +30,6 @@
 
 * [[Metrics]]
 * [[Linear sequences]]
+* [[Genome size estimation]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
