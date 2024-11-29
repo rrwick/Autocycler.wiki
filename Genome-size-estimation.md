@@ -1,11 +1,18 @@
 When running [[Autocycler subsample]] and [[Generating input assemblies]], you will need a genome size estimate. If you don't know the size of your genome, this page describes a couple methods for figuring it out.
 
+Both methods store the result in a Bash variable named `genome_size` so you can use `"$genome_size"` in any commands that need the estimate.
+
 
 
 ## Raven assembly
 
-A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. Raven is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this. Note that you'll need [seqtk](https://github.com/lh3/seqtk) installed to run the following commands.
+A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. Raven is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this, and the results typically have a low error (<3%).
 
+Requirements:
+* The `raven.sh` [[helper script|Software-requirements-and-installation#installing-helper-scripts]]
+* [seqtk](https://github.com/lh3/seqtk) for getting the size of the resulting FASTA
+
+Depending on the size of your read set, these commands will take a few minutes to complete:
 ```bash
 reads=your_reads_here.fastq.gz
 threads=16
@@ -19,6 +26,11 @@ rm temp_assembly.*
 
 ## LRGE
 
+[LRGE](https://github.com/mbhall88/lrge) is a tool which uses pairwise read alignments to get a quick genome size estimate. This approach may be slightly less accurate than the Raven approach above (typically <10%) error, but it's much faster and still accurate enough.
+
+Requirements:
+* Just [LRGE](https://github.com/mbhall88/lrge)
+
 ```bash
 reads=your_reads_here.fastq.gz
 threads=16
@@ -26,5 +38,3 @@ threads=16
 genome_size=$(lrge -t"$threads" "$reads")
 ```
 
-* Faster than Raven
-* A bit less accurate, but still good enough!
