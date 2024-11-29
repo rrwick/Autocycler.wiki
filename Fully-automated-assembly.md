@@ -1,6 +1,6 @@
 The following commands can be run without any human intervention.
 
-In addition to Autocycler, these commands use the helper scripts for long-read assemblers. See [[Generating input assemblies]] for more details.
+In addition to Autocycler, these commands use the helper scripts for long-read assemblers. See [[Generating input assemblies]] for more details. You will also need a genome size estimate, see the [[Genome size estimation]] page if you don't know this value.
 
 For more details on each step in the process, see the corresponding wiki pages.
 
