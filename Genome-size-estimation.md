@@ -28,8 +28,7 @@ rm temp_assembly.*
 
 [LRGE](https://github.com/mbhall88/lrge) is a tool which uses pairwise read alignments to get a quick genome size estimate. This approach may be slightly less accurate than the Raven approach above (typically <10%) error, but it's much faster and still accurate enough.
 
-Requirements:
-* Just [LRGE](https://github.com/mbhall88/lrge)
+The only requirement is [LRGE](https://github.com/mbhall88/lrge) itself.
 
 ```bash
 reads= ont.fastq.gz
