@@ -14,7 +14,7 @@ Requirements:
 
 Depending on the size of your read set, these commands will take a few minutes to complete:
 ```bash
-reads=your_reads_here.fastq.gz
+reads= ont.fastq.gz
 threads=16
 
 raven.sh "$reads" temp_assembly "$threads"
@@ -32,7 +32,7 @@ Requirements:
 * Just [LRGE](https://github.com/mbhall88/lrge)
 
 ```bash
-reads=your_reads_here.fastq.gz
+reads= ont.fastq.gz
 threads=16
 
 genome_size=$(lrge -t"$threads" "$reads")
