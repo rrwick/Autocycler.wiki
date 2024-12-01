@@ -6,7 +6,7 @@ Both methods store the result in a Bash variable named `genome_size` so you can 
 
 ## Raven assembly
 
-A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. Raven is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this, and the results typically have a low error (<3%).
+A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. [Raven](https://github.com/lbcb-sci/raven) is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this, and the results typically have a low error (<3%).
 
 Requirements:
 * The `raven.sh` [[helper script|Software-requirements-and-installation#installing-helper-scripts]]
