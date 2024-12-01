@@ -30,6 +30,7 @@ rm temp_assembly.*
 
 The only requirement is [LRGE](https://github.com/mbhall88/lrge) itself.
 
+These commands will probably take less than a minute to complete:
 ```bash
 reads= ont.fastq.gz
 threads=16
