@@ -6,13 +6,12 @@ Both methods store the result in a Bash variable named `genome_size` so you can 
 
 ## Raven assembly
 
-A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. [Raven](https://github.com/lbcb-sci/raven) is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this, and the results typically have a low error (<3%).
+A simple way to get a genome size estimate is to simply assemble your reads and see how big the assembly is. [Raven](https://github.com/lbcb-sci/raven) is the fastest assembler for which I've written a [[helper script|Generating-input-assemblies#assembly-helper-scripts]], so it's a good choice for this.
 
 Requirements:
 * The `raven.sh` [[helper script|Software-requirements-and-installation#installing-helper-scripts]]
 * [seqtk](https://github.com/lh3/seqtk) for getting the size of the resulting FASTA
 
-Depending on the size of your read set, these commands will take a few minutes to complete:
 ```bash
 reads= ont.fastq.gz
 threads=16
@@ -30,7 +29,6 @@ rm temp_assembly.*
 
 The only requirement is [LRGE](https://github.com/mbhall88/lrge) itself.
 
-These commands will probably take less than a minute to complete:
 ```bash
 reads= ont.fastq.gz
 threads=16
@@ -38,3 +36,12 @@ threads=16
 genome_size=$(lrge -t"$threads" "$reads")
 ```
 
+
+## Comparison
+
+Typically, the Raven method will deliver more accurate results, but the LRGE method will be faster. Both are accurate enough for the purposes of an Autocycler assembly.
+
+| Method | Time to run  | Error rate |
+|--------|--------------|------------|
+| Raven  | 1-10 minutes |        <3% |
+| LRGE   |    <1 minute |       <10% |
