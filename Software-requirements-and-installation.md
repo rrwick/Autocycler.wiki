@@ -40,7 +40,7 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 ## Installing helper scripts
 
-The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with some Python and Bash scripts to help with genome assembly. See the [[Generating input assemblies]] page for more information.
+The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with some Python and Bash scripts to help with [[generating input assemblies]] and [[genome size estimation]].
 
 If you plan on using these often, you can install them by copying them to a directory that's in your `PATH` variable, e.g. `/usr/local/bin/`, `~/.local/bin/` or `"$CONDA_PREFIX"/bin/`.
 
