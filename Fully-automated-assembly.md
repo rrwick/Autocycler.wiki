@@ -5,11 +5,12 @@ In addition to Autocycler, these commands use some of the helper scripts. See [[
 For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
+reads=ont.fastq.gz  # your read set goes here
 threads=16  # set as appropriate for your system
-genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")  # can set this manually if you know the value
+genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
 # Step 1: subsample the long-read set into multiple files
-autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
+autocycler subsample --reads "$reads" --out_dir subsampled_reads --genome_size "$genome_size"
 
 # Step 2: assemble each subsampled file
 mkdir assemblies
