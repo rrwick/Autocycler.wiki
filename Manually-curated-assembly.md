@@ -5,10 +5,11 @@ This page follows the same steps as the [[Fully Automated Assembly]] page but ad
 ## Steps 1 and 2: subsample reads and generate input assemblies
 
 ```bash
+reads=ont.fastq.gz  # your read set goes here
 threads=16  # set as appropriate for your system
-genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")  # can set this manually if you know the value
+genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
-autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
+autocycler subsample --reads "$reads" --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
 for i in 01 07 13 19; do
