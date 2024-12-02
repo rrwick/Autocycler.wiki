@@ -6,7 +6,7 @@ This page follows the same steps as the [[Fully Automated Assembly]] page but ad
 
 ```bash
 threads=16  # set as appropriate for your system
-genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")
+genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")  # can set this manually if you know the value
 
 autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
 
