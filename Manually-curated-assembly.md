@@ -5,9 +5,8 @@ This page follows the same steps as the [[Fully Automated Assembly]] page but ad
 ## Steps 1 and 2: subsample reads and generate input assemblies
 
 ```bash
-# Set these variables as appropriate for your system and genome:
-threads=16
-genome_size="5500000"
+threads=16  # set as appropriate for your system
+genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")
 
 autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
 
