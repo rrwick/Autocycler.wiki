@@ -5,9 +5,8 @@ In addition to Autocycler, these commands use the helper scripts for long-read a
 For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
-# Set these variables as appropriate for your system and genome:
-threads=16
-genome_size="5500000"
+threads=16  # set as appropriate for your system
+genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")
 
 # Step 1: subsample the long-read set into multiple files
 autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
