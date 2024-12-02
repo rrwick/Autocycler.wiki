@@ -1,12 +1,12 @@
 The following commands can be run without any human intervention.
 
-In addition to Autocycler, these commands use the helper scripts for long-read assemblers. See [[Generating input assemblies]] for more details. You will also need a genome size estimate, see the [[Genome size estimation]] page if you don't know this value.
+In addition to Autocycler, these commands use some of the helper scripts. See [[Generating input assemblies]] and [[Genome size estimation]] for more details.
 
 For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
 threads=16  # set as appropriate for your system
-genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")
+genome_size=$(genome_size_raven.sh ont.fastq.gz "$threads")  # can set this manually if you know the value
 
 # Step 1: subsample the long-read set into multiple files
 autocycler subsample --reads ont.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
