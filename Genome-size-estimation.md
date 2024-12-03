@@ -28,4 +28,4 @@ genome_size=$(lrge -t "$threads" "$reads")
 | Raven  | 1-10 minutes |        <3% |
 | LRGE   |    <1 minute |       <10% |
 
-Raven tends to produce more accurate results, while LRGE is faster. Both methods are accurate enough for Autocycler's requirements. For more details on genome size estimation and comparative performance, see the [LRGE paper](https://www.biorxiv.org/content/10.1101/2024.12.xx.xxxxxxv1).
+Raven tends to produce more accurate results, while LRGE is faster. Both methods are accurate enough for Autocycler's requirements. For more details on genome size estimation and comparative performance, see the [LRGE paper](https://www.biorxiv.org/content/10.1101/2024.11.27.625777v1).
