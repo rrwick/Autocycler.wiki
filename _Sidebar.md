@@ -10,7 +10,7 @@
 * [[Manually curated assembly]]
 * [[Demo dataset]]
 
-##  Main Autocycler steps
+## Main Autocycler steps
 
 * Step 1: [[Autocycler subsample]]
 * Step 2: [[Generating input assemblies]]
@@ -20,6 +20,12 @@
 * Step 6: [[Autocycler resolve]]
 * Step 7: [[Autocycler combine]]
 
+## Assessing Autocycler assemblies
+
+* [[How to assess an Autocycler assembly]]
+* [[Why didn't my Autocycler assembly go well?]]
+* [[Metrics]]
+
 ## Additional commands
 
 * [[Autocycler decompress]]
@@ -28,7 +34,6 @@
 
 ## Other pages
 
-* [[Metrics]]
 * [[Linear sequences]]
 * [[Genome size estimation]]
 * [[FAQ and miscellaneous tips]]
