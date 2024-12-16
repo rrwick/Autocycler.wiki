@@ -23,7 +23,7 @@
 ## Assessing Autocycler assemblies
 
 * [[How to assess an Autocycler assembly]]
-* [[Why didn't my Autocycler assembly go well?]]
+* [[Why didn't my assembly go well?]]
 * [[Metrics]]
 
 ## Additional commands
