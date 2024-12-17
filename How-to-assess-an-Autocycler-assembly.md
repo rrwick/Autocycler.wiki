@@ -19,11 +19,32 @@ One or more clusters failed to fully resolve 😟
 
 ## View assembly graph in Bandage
 
-If you load the `consensus_assembly.gfa` file in [Bandage](https://github.com/rrwick/Bandage), you will hopefully see something like this:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/good-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/good.png" alt="Bandage assessment - good" width="30%"></picture></p>
+<table>
+  <colgroup>
+    <col width="50%">
+    <col width="50%">
+  </colgroup>
+  <tr>
+    <td>If you load the <code>consensus_assembly.gfa</code> file in <a href="https://github.com/rrwick/Bandage">Bandage</a>, you will hopefully see something like this. Note that each component of the graph has only one sequence, and each sequence is coloured blue, indicating that it's an Autocycler consentig.</td>
+    <td>However, if things didn't go as well, you might see something like this. Note that one component of the graph has multiple sequences where non-consentigs are coloured orange.</td>
+  </tr>
+  <tr>
+    <td align="center">
+      <picture>
+        <source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/good-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/good.png" alt="Bandage assessment - good" width="60%">
+      </picture>
+    </td>
+    <td align="center">
+      <picture>
+        <source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad.png" alt="Bandage assessment - bad" width="70%">
+      </picture>
+    </td>
+  </tr>
+</table>
 
-However, if things didn't go as well, you might see something like this:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad.png" alt="Bandage assessment - bad" width="35%"></picture></p>
+
 
 
 
