@@ -21,10 +21,10 @@ In addition to the stderr output, this information is in the `consensus_assembly
 ## View assembly graph in Bandage
 
 If you load the `consensus_assembly.gfa` file in [Bandage](https://github.com/rrwick/Bandage), you will hopefully see something like this:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment-good-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment-good.png" alt="Bandage assessment - good" width="75%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/good-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/good.png" alt="Bandage assessment - good" width="40%"></picture></p>
 
 However, if things didn't go as well, you might see something like this:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment-bad-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment-bad.png" alt="Bandage assessment - bad" width="75%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/assessment/bad.png" alt="Bandage assessment - bad" width="40%"></picture></p>
 
 
 
