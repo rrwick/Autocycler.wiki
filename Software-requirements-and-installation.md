@@ -1,5 +1,3 @@
-## Software requirements
-
 There are two components to an Autocycler installation:
 1. Autocycler itself
 2. the long-read assemblers needed to produce Autocycler's input assemblies
