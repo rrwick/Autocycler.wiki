@@ -7,7 +7,7 @@ The `autocycler compress` command uses your input assemblies to build a compacte
 ## Example command
 
 ```bash
-autocycler compress -i assemblies -a autocycler
+autocycler compress -i assemblies -a autocycler_out
 ```
 
 This command takes an input directory named `assemblies` which contains the input assemblies in FASTA format. It will create the `autocycler` directory which will contain the graph as file named `input_assemblies.gfa`.
