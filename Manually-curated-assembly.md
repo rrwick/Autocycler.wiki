@@ -36,8 +36,8 @@ At this stage, you can inspect each input assembly and decide whether you want t
 ## Steps 3 and 4: compress and cluster input assemblies
 
 ```bash
-autocycler compress -i assemblies -a autocycler
-autocycler cluster -a autocycler
+autocycler compress -i assemblies -a autocycler_out
+autocycler cluster -a autocycler_out
 ```
 
 
@@ -50,7 +50,7 @@ At this stage, you can inspect the clustering and, if desired, modify it before 
 ## Steps 5 and 6: trim and resolve each QC-pass cluster
 
 ```bash
-for c in autocycler/clustering/qc_pass/cluster_*; do
+for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
     if [[ $(wc -c <"$c"/1_untrimmed.gfa) -lt 1000000 ]]; then
         autocycler dotplot -i "$c"/1_untrimmed.gfa -o "$c"/1_untrimmed.png
@@ -79,7 +79,7 @@ In this step, you can review how Autocycler has bridged the sequences to form a 
 ## Step 7: combine resolved clusters into a final assembly
 
 ```bash
-autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
-The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`.
+The final consensus assembly will be saved as `autocycler_out/consensus_assembly.fasta`.
