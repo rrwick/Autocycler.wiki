@@ -1,10 +1,18 @@
 ## Software requirements
 
-Autocycler runs on macOS and Linux. It is a standalone tool which does not rely on other software to run. However, you will need to use long-read assemblers to generate input assemblies for Autocycler. See the [[Generating input assemblies]] page for more information.
+There are two components to an Autocycler installation:
+1. Autocycler itself
+2. the long-read assemblers needed to produce Autocycler's input assemblies
+
+The first part (Autocycler itself) should be easy to install! Autocycler runs on macOS and Linux and is a standalone tool which does not rely on other software to run. See below for installation options.
+
+The second part (long-read assemblers) can be trickier, since these are separate tools, some of which have dependencies of their own. While some assemblers can be installed on macOS, Linux will generally be a better platform for these tools.
 
 
 
-## Installing from pre-built binaries
+## Installing Autocycler
+
+### From pre-built binaries
 
 Autocycler compiles to a single executable binary (called `autocycler`), which makes installation easy!
 
@@ -17,9 +25,7 @@ Alternatively, you can skip installation and just run Autocycler from wherever t
 **Note for macOS users**: When trying to run Autocycler, you might encounter a message saying `"autocycler" cannot be opened because it is from an unidentified developer`. If so, go to System Settings, then Privacy & Security, and under `"autocycler" was blocked from use because it is not from an identified developer`, click 'Allow Anyway'.
 
 
-
-
-## Installing from source
+### From source
 
 There are a few reasons why you might want to build Autocycler from its source code:
 * The pre-built binaries are incompatible with your hardware or OS.
@@ -37,22 +43,27 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 
 
+## Installing long-read assemblers
 
-## Installing helper scripts
+### Conda environment
 
-The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with some Python and Bash scripts to help with [[generating input assemblies]] and [[genome size estimation]].
+The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
 
-If you plan on using these often, you can install them by copying them to a directory that's in your `PATH` variable, e.g. `/usr/local/bin/`, `~/.local/bin/` or `"$CONDA_PREFIX"/bin/`.
-
-
-
-
-## Conda environment for long-read assemblers
-
-The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
-
-To create an environment with the helper scripts included, run this from the `scripts` directory:
+To create an environment with these assemblers, run this from the `scripts` directory:
 ```bash
-conda env create --file environment.yml --name long-read-assemblers
-cp *.py *.sh $(conda info --base)/envs/long-read-assemblers/bin
+conda env create --file environment.yml --name autocycler
 ```
+
+Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error. If this happens, you can delete (or comment out) the relevant lines of the `environment.yml` and try again. Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating assemblies]] page for more information.
+
+
+### Helper scripts
+
+The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains some Python and Bash scripts to help with [[generating input assemblies]] and [[genome size estimation]].
+
+Assuming you've created a conda environment named 'autocycler', you can run this command from the `scripts` directory to copy the helper scripts into your conda environment:
+```bash
+cp *.py *.sh $(conda info --base)/envs/autocycler/bin
+```
+
+
