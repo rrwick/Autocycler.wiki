@@ -4,7 +4,7 @@ There are two components to an Autocycler installation:
 
 The first part (Autocycler itself) should be easy to install! Autocycler runs on macOS and Linux and is a standalone tool which does not rely on other software to run. See below for installation options.
 
-The second part (long-read assemblers) can be trickier, since these are separate tools, some of which have dependencies of their own. While some assemblers can be installed on macOS, Linux will generally be a better platform for these tools.
+The second part (long-read assemblers) can be trickier, since these are external tools, some of which have dependencies. While some assemblers can be installed on macOS, Linux will generally be a easier platform for these tools.
 
 
 
