@@ -14,7 +14,9 @@ The second part (long-read assemblers) can be trickier, since these are external
 
 Autocycler compiles to a single executable binary called `autocycler`.
 
-Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains pre-built binaries for common operating systems, so most users can download the appropriate binary for their system and put the `autocycler` file in a directory in their `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`. If you're installing Autocycler to a conda environment, activate the environment and then copy the Autocycler binary to the `"$CONDA_PREFIX"/bin/` directory.
+Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains pre-built binaries for common operating systems, so most users can download the appropriate binary for their system and put the `autocycler` file in a directory in their `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
+
+If you're installing Autocycler to a conda environment (see notes below), activate the environment and then copy the Autocycler binary to the `"$CONDA_PREFIX"/bin/` directory.
 
 If you can successfully run `autocycler --help`, then you should be good to go.
 
