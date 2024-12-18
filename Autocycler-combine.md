@@ -6,7 +6,7 @@ This is the final step in an Autocycler assembly, where the resolved sequences f
 ## Example command
 
 ```bash
-autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
 This command takes an Autocycler directory and one or more cluster graphs (typically `5_final.gfa`). It will create `consensus_assembly.fasta` and `consensus_assembly.gfa` files in the Autocycler directory.
