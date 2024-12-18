@@ -11,7 +11,7 @@ It can be used in two main ways:
 ## Example command
 
 ```bash
-autocycler decompress -i autocycler/input_assemblies.gfa -o assemblies
+autocycler decompress -i autocycler_out/input_assemblies.gfa -o assemblies
 ```
 
 
