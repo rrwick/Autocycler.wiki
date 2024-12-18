@@ -16,7 +16,7 @@ autocycler dotplot -i qc_pass/cluster_002/2_trimmed.gfa -o qc_pass/cluster_002/2
 
 Create pairwise dot plots for all sequences in a FASTA file:
 ```bash
-autocycler dotplot -i sequences.fasta -o doplots.png
+autocycler dotplot -i sequences.fasta -o dotplots.png
 ```
 
 
