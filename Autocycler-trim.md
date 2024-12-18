@@ -8,7 +8,7 @@ This step is performed on a per-cluster basis. For each contig, Autocycler looks
 ## Example command
 
 ```bash
-for c in autocycler/clustering/qc_pass/cluster_*; do
+for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
 done
 ```
