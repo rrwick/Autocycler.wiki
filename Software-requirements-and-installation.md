@@ -2,9 +2,9 @@ There are two components to an Autocycler installation:
 1. Autocycler itself
 2. the long-read assemblers needed to produce Autocycler's input assemblies
 
-The first part (Autocycler itself) should be easy to install! Autocycler runs on macOS and Linux and is a standalone tool which does not rely on other software to run. See below for installation options.
+The first part (Autocycler itself) should be easy! Autocycler runs on macOS and Linux, and it is a standalone tool which does not rely on other software to run.
 
-The second part (long-read assemblers) can be trickier, since these are external tools, some of which have dependencies. While some assemblers can be installed on macOS, Linux will generally be a easier platform for these tools.
+The second part (long-read assemblers) can be trickier, since these are external tools, some of which have dependencies. While some assemblers can be installed on macOS, Linux will generally be a better platform for these tools.
 
 
 
@@ -12,7 +12,7 @@ The second part (long-read assemblers) can be trickier, since these are external
 
 ### From pre-built binaries
 
-Autocycler compiles to a single executable binary (called `autocycler`), which makes installation easy!
+Autocycler compiles to a single executable binary called `autocycler`.
 
 Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains pre-built binaries for common operating systems, so most users can download the appropriate binary for their system and put the `autocycler` file in a directory in their `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`. If you're installing Autocycler to a conda environment, activate the environment and then copy the Autocycler binary to the `"$CONDA_PREFIX"/bin/` directory.
 
@@ -30,7 +30,7 @@ There are a few reasons why you might want to build Autocycler from its source c
 * You want a version of Autocycler that doesn't correspond to a release (e.g. the latest commit on the main branch).
 * You want to modify the source code.
 
-If any of these apply to you, [Install Rust](https://www.rust-lang.org/tools/install) if you don't already have it. Then clone and build Autocycler like this:
+If any of these apply to you, [install Rust](https://www.rust-lang.org/tools/install) if you don't already have it. Then clone and build Autocycler like this:
 ```bash
 git clone https://github.com/rrwick/Autocycler.git
 cd Autocycler
@@ -52,16 +52,16 @@ To create an environment with these assemblers, run this from the `scripts` dire
 conda env create --file environment.yml --name autocycler
 ```
 
-Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error. If this happens, you can delete (or comment out) the relevant lines of the `environment.yml` and try again. Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating assemblies]] page for more information.
+Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error or something similar. If this happens, you can delete (or comment out) the relevant lines of `environment.yml` and try again. Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating input assemblies]] page for more information.
 
 
 ### Helper scripts
 
 The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains some Python and Bash scripts to help with [[generating input assemblies]] and [[genome size estimation]].
 
-Assuming you've created a conda environment named 'autocycler', you can run this command from the `scripts` directory to copy the helper scripts into your conda environment:
+To copy the helper scripts into your conda environment, first activate your environment and then run this command from the `scripts` directory:
 ```bash
-cp *.py *.sh $(conda info --base)/envs/autocycler/bin
+cp *.py *.sh "$CONDA_PREFIX"/bin
 ```
 
 
