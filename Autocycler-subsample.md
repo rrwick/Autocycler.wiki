@@ -23,7 +23,7 @@ Options:
   -r, --reads <READS>                    Input long reads in FASTQ format (required)
   -o, --out_dir <OUT_DIR>                Output directory (required)
   -g, --genome_size <GENOME_SIZE>        Estimated genome size (required)
-  -c, --count <COUNT>                    Number of subsampled read sets to output [default: 24]
+  -c, --count <COUNT>                    Number of subsampled read sets to output [default: 4]
   -d, --min_read_depth <MIN_READ_DEPTH>  Minimum allowed read depth [default: 25.0]
   -s, --seed <SEED>                      Seed for random number generator [default: 0]
   -h, --help                             Print help
@@ -34,7 +34,7 @@ Options:
 
 ## Notes
 
-* A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, try a quick assembly of your reads (e.g. with [Raven](https://github.com/lbcb-sci/raven)) before running Autocycler.
+* A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, see this page: [[Genome size estimation]].
 * The genome size estimate does not need to be exact, ±10% is fine.
 * Suffixes can be used in the genome size estimate, e.g. 4m, 4000k and 4000000 are equivalent.
 * Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
