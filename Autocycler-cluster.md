@@ -9,7 +9,7 @@ For example, in a bacterial genome with a chromosome and a plasmid, each input a
 ## Example command
 
 ```bash
-autocycler cluster -a autocycler
+autocycler cluster -a autocycler_out
 ```
 
 This command takes a directory created by [[Autocycler compress]] (named `autocycler` in the example) which must contain an `input_assemblies.gfa` file. It will create a subdirectory named `clustering` which in turn contains a `qc_pass` directory for the good clusters and a `qc_fail` directory for the bad clusters.
