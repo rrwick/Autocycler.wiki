@@ -27,21 +27,21 @@ done
 rm -r subsampled_reads
 
 # Step 3: compress the input assemblies into a unitig graph
-autocycler compress -i assemblies -a autocycler
+autocycler compress -i assemblies -a autocycler_out
 
 # Step 4: cluster the input contigs into putative genomic sequences
-autocycler cluster -a autocycler
+autocycler cluster -a autocycler_out
 
 # Steps 5 and 6: trim and resolve each QC-pass cluster
-for c in autocycler/clustering/qc_pass/cluster_*; do
+for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
     autocycler resolve -c "$c"
 done
 
 # Step 7: combine resolved clusters into a final assembly
-autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
-The final consensus assembly will be named: `autocycler/consensus_assembly.fasta`
+The final consensus assembly will be named: `autocycler_out/consensus_assembly.fasta`
 
 If you perform many automated assemblies with Autocycler, I recommend using [[Autocycler table]] to produce a TSV after they finish to check for problematic genomes.
