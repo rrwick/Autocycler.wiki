@@ -14,27 +14,18 @@ threads=16
 genome_size="5500000"
 
 mkdir assemblies
-for i in 01 07 13 19; do
+for i in 01 02 03 04; do
     canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
-done
-for i in 02 08 14 20; do
     flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" "$threads"
-done
-for i in 03 09 15 21; do
     miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" "$threads"
-done
-for i in 04 10 16 22; do
     necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" "$threads" "$genome_size"
-done
-for i in 05 11 17 23; do
     nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" "$threads" "$genome_size"
-done
-for i in 06 12 18 24; do
     raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
 done
 ```
 
-These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 24`. Changing the assembler with each consecutive subset (e.g. Canu for subset 1, Flye for subset 2, etc) ensures that assemblies produced by any one tool are from maximally independent reads.
+These commands make use of the helper scripts (see below) and assume that [[Autocycler subsample]] was run with the default value of `--count 4`.
+
 
 
 ## Assembly helper scripts
