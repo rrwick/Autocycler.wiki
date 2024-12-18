@@ -13,7 +13,7 @@ Ideally, this will result in a single consentig for the cluster.
 ## Example command
 
 ```bash
-for c in autocycler/clustering/qc_pass/cluster_*; do
+for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler resolve -c "$c"
 done
 ```
