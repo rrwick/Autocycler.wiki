@@ -24,5 +24,8 @@ See the [[Linear sequences]] page for a more thorough description of these probl
 ## Now what do I do?
 
 If your Autocycler assembly went poorly due to low-quality input assemblies, you can try the following:
-* Try different methods for [[generating input assemblies]]. Different assemblers and parameters may work better for your genome.
-* 
+* Try using different assemblers to [[generate your input assemblies|Generating input assemblies]]. While Autocycler comes with helper scripts for some common ones, any long-read assembler can potentially work.
+* Try different parameters when making your input assemblies. Some assemblers (e.g. Canu) have a large number of parameters that can influence the result.
+* [[Manually curate your input assemblies|Generating-input-assemblies#optional-manual-intervention]] before using them with Autocycler.
+
+If none of the above work well, then your read set is likely insufficient, in which case you may need to sequence again aiming for deeper and longer reads.
