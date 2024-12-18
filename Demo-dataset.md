@@ -14,7 +14,7 @@ The `autocycler_demo_dataset.tar` file contains the following:
 
 ## Running Autocycler on the Demo Dataset
 
-The following commands will guide you through running a [[fully automated assemblyy|Fully automated assembly]] on the demo dataset. These commands use a reduced subsample count of 8 to minimise processing time.
+The following commands will guide you through running a [[fully automated assembly|Fully automated assembly]] on the demo dataset. These commands use a reduced subsample count of 8 to minimise processing time.
 
 ```bash
 threads="16"
