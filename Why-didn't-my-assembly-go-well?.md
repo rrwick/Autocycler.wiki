@@ -18,7 +18,7 @@ Autocycler can struggle to fully resolve linear sequences for a few reasons:
 * Input contigs can extend past hairpin ends, leading to erratic contig lengths. The [[Autocycler trim]] step can often but not always repair this.
 * Input contigs can be inconsistent regarding where blunt ends terminate, leading to unresolved sequences in the [[Autocycler resolve]] step.
 
-See the [[Linear sequences]] page for a more thorough description of these problems. Future versions of Autocycler will aim to improve behaviour on linear sequences.
+See the [[Linear sequences]] page for a more thorough description of these problems.
 
 
 
@@ -34,3 +34,5 @@ If none of the above work well, then your read set is likely insufficient, in wh
 If your Autocycler assembly went poorly due to a linear sequence, you can try the following:
 * In the input assemblies, manually trim the linear sequence to a consistent point. If each input contig for the linear sequence starts and ends at the same position, Autocycler will have an easier time generating a consensus.
 * Use [Bandage](https://github.com/rrwick/Bandage) to view and manipulate the graphs made by [[Autocycler resolve]] for the linear sequence. For example, the `5_final.gfa` graph will contain the most-resolved version of the sequence, but there may still be unresolved parts (multiple unitigs) at the sequence ends. You can then decide which unitigs to keep/discard for the consensus sequence.
+
+Manually resolving linear sequences in an Autocycler assembly is currently a cumbersome process, and future versions of Autocycler will aim to improve behaviour on linear sequences.
