@@ -47,12 +47,12 @@ The software requirements for each script are described at the top of the file. 
 
 * Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly.
 * While the above commands are written to run in serial (one after another), the input assemblies can be generated in parallel to save time, if you have the computational resources to do so.
-* If something went wrong with an input assembly (e.g. the assembler was not installed properly), the resulting file will be empty, and [[Autocycler compress]] will not be able to run. At least for your first time using an Autocycler installation, it's good to check that all input assemblies have an appropriate size before continuing.
+* If something goes wrong when running a helper script (e.g. the assembler was not installed properly), the resulting file will be empty, and [[Autocycler compress]] will not be able to run. At least for your first time using an Autocycler installation, it's good to check that all input assemblies have an appropriate size before continuing.
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
-* In my experience [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
-* There is also a helper script for [LJA](https://github.com/AntonBankevich/LJA), but I did not include this assembler in the above commands because it was designed specifically for PacBio HiFi reads. That being said, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
-* There is also a helper script for [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), but I did not include this assembler in the above commands because it was designed specifically for metagenomes. However, it seems to work well on isolates, and the helper script includes a depth filter to remove low-depth contigs from the assembly.
-* There is also a helper script for [Redbean](https://github.com/ruanjue/wtdbg2), but I did not include this assembler in the above commands because in my experience it produces lower quality assemblies. It is fast to run, however, so may be appropriate when computational resources are limited.
+* In my experience, [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
+* I did not include [LJA](https://github.com/AntonBankevich/LJA)'s helper script in the example commands because it was designed specifically for PacBio HiFi reads. However, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
+* I did not include [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)'s helper script in the example commands because it was designed specifically for metagenomes. However, it seems to work well on isolates, and the helper script includes a depth filter to remove low-depth contigs from the assembly.
+* I did not include [Redbean](https://github.com/ruanjue/wtdbg2)'s helper script in the example commands because in my experience it produces lower quality assemblies. It is fast to run, however, so may be appropriate when computational resources are limited.
 
 
 
