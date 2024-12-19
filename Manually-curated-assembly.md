@@ -79,7 +79,7 @@ In this step, you can review how Autocycler has bridged the sequences to form a 
 ## Step 7: combine resolved clusters into a final assembly
 
 ```bash
-autocycler combine -a autocycler_out -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
 The final consensus assembly will be saved as `autocycler_out/consensus_assembly.fasta`.
