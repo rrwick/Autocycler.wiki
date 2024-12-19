@@ -14,7 +14,7 @@ The `autocycler_demo_dataset.tar` file contains the following:
 
 ## Running Autocycler on the Demo Dataset
 
-The following commands will guide you through running a [[fully automated assembly|Fully automated assembly]] on the demo dataset. These commands use a reduced set of assemblers to minimise processing time.
+The following commands will guide you through running a [[fully automated assembly|Fully automated assembly]] on the demo dataset. These commands use only three different assemblers to minimise processing time.
 
 ```bash
 threads="16"
@@ -30,16 +30,16 @@ for i in 01 02 03 04; do
 done
 rm -r subsampled_reads
 
-autocycler compress -i assemblies -a autocycler
+autocycler compress -i assemblies -a autocycler_out
 
-autocycler cluster -a autocycler
+autocycler cluster -a autocycler_out
 
-for c in autocycler/clustering/qc_pass/cluster_*; do
+for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler trim -c "$c"
     autocycler resolve -c "$c"
 done
 
-autocycler combine -a autocycler -i autocycler/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
 The final consensus assembly will be saved as `autocycler/consensus_assembly.fasta`. This assembly should closely (ideally exactly) match `truth.fasta`, but since the plasmids are circular, the sequences may differ in strand and starting position.
