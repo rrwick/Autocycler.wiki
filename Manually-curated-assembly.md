@@ -12,13 +12,10 @@ genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually
 autocycler subsample --reads "$reads" --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
-for i in 01 02 03 04; do
-    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
-    flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" "$threads"
-    miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" "$threads"
-    necat.sh subsampled_reads/sample_"$i".fastq assemblies/necat_"$i" "$threads" "$genome_size"
-    nextdenovo.sh subsampled_reads/sample_"$i".fastq assemblies/nextdenovo_"$i" "$threads" "$genome_size"
-    raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
+for assembler in canu flye miniasm necat nextdenovo raven; do
+    for i in 01 02 03 04; do
+        "$assembler".sh subsampled_reads/sample_"$i".fastq assemblies/"$assembler"_"$i" "$threads" "$genome_size"
+    done
 done
 
 # Optional step: remove the subsampled reads to save space
