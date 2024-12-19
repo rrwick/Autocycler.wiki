@@ -14,25 +14,18 @@ The `autocycler_demo_dataset.tar` file contains the following:
 
 ## Running Autocycler on the Demo Dataset
 
-The following commands will guide you through running a [[fully automated assembly|Fully automated assembly]] on the demo dataset. These commands use a reduced subsample count of 8 to minimise processing time.
+The following commands will guide you through running a [[fully automated assembly|Fully automated assembly]] on the demo dataset. These commands use a reduced set of assemblers to minimise processing time.
 
 ```bash
 threads="16"
 genome_size="242000"
 
-autocycler subsample --reads reads.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size" --count 8
+autocycler subsample --reads reads.fastq.gz --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
-for i in 01 05; do
-    canu.sh subsampled_reads/sample_"$i".fastq assemblies/canu_"$i" "$threads" "$genome_size"
-done
-for i in 02 06; do
+for i in 01 02 03 04; do
     flye.sh subsampled_reads/sample_"$i".fastq assemblies/flye_"$i" "$threads"
-done
-for i in 03 07; do
     miniasm.sh subsampled_reads/sample_"$i".fastq assemblies/miniasm_"$i" "$threads"
-done
-for i in 04 08; do
     raven.sh subsampled_reads/sample_"$i".fastq assemblies/raven_"$i" "$threads"
 done
 rm -r subsampled_reads
