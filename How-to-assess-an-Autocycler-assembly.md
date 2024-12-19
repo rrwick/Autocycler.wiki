@@ -57,5 +57,5 @@ You can find this metric in the `consensus_assembly.yaml` file made by [[Autocyc
 Alternatively, you can use [[Autocycler table]] to access the metrics. If you only have one Autocycler assembly to assess, these commands will build a simple one-row TSV with some key metrics, one of which is `consensus_assembly_fully_resolved`:
 ```bash
 autocycler table > metrics.tsv
-autocycler table -a autocycler_dir >> metrics.tsv
+autocycler table -a autocycler_out >> metrics.tsv
 ```
