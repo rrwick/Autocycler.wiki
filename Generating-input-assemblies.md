@@ -29,13 +29,15 @@ These commands make use of the helper scripts (see below) and assume that [[Auto
 
 The helper scripts are written in Bash and can be found in the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory of the Autocycler repository.
 
+There are nine helper scripts available: `canu.sh`, `flye.sh`, `lja.sh`, `metamdbg.sh`, `miniasm.sh`, `necat.sh`, `nextdenovo.sh`, `raven.sh` and `redbean.sh`.
+
 Each takes the same arguments in the same order:
 1. Input reads (FASTQ format)
 2. Location/prefix of output file(s) (excluding file extension)
 3. Thread count
 4. Genome size (only required by some scripts but can be safely included for all)
 
-All scripts will produce a FASTA file as their final result with the name `prefix.fasta`. For tools that also produce a GFA file, this will be saved as `prefix.gfa`. The GFA file is not used by Autocycler, but it can be helpful for manual curation of assembly quality. The assemblies are performed in temporary directories, so all other files (intermediate files, logs, etc) will be deleted.
+All scripts will produce a FASTA file as their final result with the name `prefix.fasta`. For tools that also produce a GFA file, this will be saved as `prefix.gfa`. The GFA file is not used by Autocycler, but it can be helpful for manual curation of assembly quality (see below). The assemblies are performed in temporary directories, so all other files (intermediate files, logs, etc) will be deleted.
 
 The software requirements for each script are described at the top of the file. Some scripts (e.g. `flye.sh`) only require the assembler itself. Others (e.g. `miniasm.sh`) require other tools as well. If you use conda to manage your software dependencies, I have created a conda environment file which includes all tools needed for all helper scripts (see [[Software requirements and installation]]).
 
