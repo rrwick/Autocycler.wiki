@@ -54,7 +54,10 @@ To create an environment with these assemblers, run this from the `scripts` dire
 conda env create --file environment.yml --name autocycler
 ```
 
-Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error or something similar. If this happens, you can delete (or comment out) the relevant lines of `environment.yml` and try again. Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating input assemblies]] page for more information.
+Notes:
+* Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error or something similar. If this happens, you can delete (or comment out) the relevant lines of `environment.yml` and try again.
+* Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating input assemblies]] page for more information.
+* You can use `mamba` instead of `conda` in the installation command if you have [mamba](https://mamba.readthedocs.io/en/latest) installed, and it will probably be faster.
 
 
 ### Helper scripts
