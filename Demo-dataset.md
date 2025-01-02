@@ -4,7 +4,7 @@ This demo dataset is a small 'genome' consisting of some _E. coli_ plasmids. By 
 
 ## Download the Demo Dataset
 
-You can download the demo dataset from here: [`autocycler_demo_dataset.tar`](https://github.com/rrwick/Autocycler/releases/download/v0.1.0/autocycler_demo_dataset.tar)
+You can download the demo dataset from here: [`autocycler-demo-dataset.tar`](https://github.com/rrwick/Autocycler/releases/download/v0.1.0/autocycler-demo-dataset.tar)
 
 The `autocycler_demo_dataset.tar` file contains the following:
 * `reads.fastq.gz`: 75 Mbp of ONT reads
