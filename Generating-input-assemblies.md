@@ -9,9 +9,8 @@ Importantly, the input assemblies should be _complete_, i.e. each sequence in th
 ## Example commands
 
 ```bash
-# Set these variables as appropriate for your system and genome:
-threads=16
-genome_size=5500000
+threads=16  # set as appropriate for your system
+genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
 mkdir assemblies
 for assembler in canu flye miniasm necat nextdenovo raven; do
