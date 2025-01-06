@@ -21,7 +21,7 @@ for assembler in canu flye miniasm necat nextdenovo raven; do
 done
 
 # Optional step: remove the subsampled reads to save space
-rm -r subsampled_reads
+rm subsampled_reads/*.fastq
 
 # Step 3: compress the input assemblies into a unitig graph
 autocycler compress -i assemblies -a autocycler_out
