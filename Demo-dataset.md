@@ -28,7 +28,7 @@ for assembler in flye miniasm raven; do
         "$assembler".sh subsampled_reads/sample_"$i".fastq assemblies/"$assembler"_"$i" "$threads" "$genome_size"
     done
 done
-rm -r subsampled_reads
+rm subsampled_reads/*.fastq
 
 autocycler compress -i assemblies -a autocycler_out
 
