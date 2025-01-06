@@ -19,7 +19,7 @@ for assembler in canu flye miniasm necat nextdenovo raven; do
 done
 
 # Optional step: remove the subsampled reads to save space
-rm -r subsampled_reads
+rm subsampled_reads/*.fastq
 ```
 
 
