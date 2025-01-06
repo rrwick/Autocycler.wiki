@@ -24,6 +24,7 @@ parallel --jobs "$jobs" --joblog assemblies/joblog.txt --results assemblies/logs
 Some notes on the above commands:
 * The `jobs` variable stores the number of concurrent assemblies, so when set to 4 (as above), 4 assemblies will run at once. Running too many jobs at once can overwhelm your system, especially if you run out of RAM. I recommend conservatively setting `jobs` to a small value, at least initially.
 * The `threads` variable is how many threads are used _per job_. So the total threads used will be `threads`×`jobs` (64 in the above example).
+* Tools such as [`top`](https://en.wikipedia.org/wiki/Top_(software)) and [`htop`](https://en.wikipedia.org/wiki/Htop) can be used to monitor the resource usage of in-progress assemblies.
 * To insure that the assemblies run at a lower CPU priority, I included `nice -n 19`. This is optional but can help reduce the risk of the assemblies slowing down other processes.
 * The `assemblies/logs` directory will contain a subdirectory for each assembly containing `stdout` and `stderr` files, which can be useful in troubleshooting any unsuccessful assemblies.
 
@@ -53,3 +54,4 @@ Some notes on the above commands:
 * The above commands separate each assembler to allow for customising the resource requirements. For example, Canu is more resource intensive, so it can be granted a longer wall time and more memory than other assemblers.
 * The above commands assume that the assemblers and helper scripts are available in the `PATH` variable for the running jobs. Depending on the system setup, it may be necessary to activate the environment somehow (e.g. `conda activate autocycler` or `module load autocycler`) at the start of the wrapped command.
   * For example: `sbatch --job-name=canu_"$i" --time=12:00:00 --ntasks=1 --mem=128000 --cpus-per-task=16 --wrap "conda activate autocycler && canu.sh subsampled_reads/sample_$i.fastq assemblies/${assembler}_$i $threads $genome_size"`
+* Tools such as [`squeue`](https://slurm.schedmd.com/squeue.html) and [`sacct`](https://slurm.schedmd.com/sacct.html) can be used to monitor the progress of SLURM jobs.
