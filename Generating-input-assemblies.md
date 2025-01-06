@@ -11,7 +11,7 @@ Importantly, the input assemblies should be _complete_, i.e. each sequence in th
 ```bash
 # Set these variables as appropriate for your system and genome:
 threads=16
-genome_size="5500000"
+genome_size=5500000
 
 mkdir assemblies
 for assembler in canu flye miniasm necat nextdenovo raven; do
@@ -45,7 +45,7 @@ The software requirements for each script are described at the top of the file. 
 
 ## Notes
 
-* Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly.
+* Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly. See [[Parallelising input assemblies]] for some suggestions on speeding this up.
 * While the above commands are written to run in serial (one after another), the input assemblies can be generated in parallel to save time, if you have the computational resources to do so.
 * If something goes wrong when running a helper script (e.g. the assembler was not installed properly), the resulting file will be empty, and [[Autocycler compress]] will not be able to run. At least for your first time using an Autocycler installation, it's good to check that all input assemblies have an appropriate size before continuing.
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
