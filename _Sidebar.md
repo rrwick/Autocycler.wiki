@@ -36,5 +36,6 @@
 
 * [[Linear sequences]]
 * [[Genome size estimation]]
+* [[Parallelising input assemblies]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
