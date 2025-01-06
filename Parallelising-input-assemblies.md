@@ -12,7 +12,8 @@ jobs=4      # set as appropriate for your system
 
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
-mkdir assemblies
+mkdir -p assemblies
+rm -f assemblies/jobs.txt
 for assembler in canu flye miniasm necat nextdenovo raven; do
     for i in 01 02 03 04; do
         echo "nice -n 19 $assembler.sh subsampled_reads/sample_$i.fastq assemblies/${assembler}_$i $threads $genome_size" >> assemblies/jobs.txt
@@ -38,7 +39,7 @@ If you are running your assemblies on a cluster that is managed by [SLURM](https
 ```bash
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
-mkdir assemblies
+mkdir -p assemblies
 for i in 01 02 03 04; do
     sbatch --job-name=canu_"$i" --time=12:00:00 --mem=128000 --ntasks=1 --cpus-per-task=16 --wrap "canu.sh subsampled_reads/sample_$i.fastq assemblies/canu_$i $threads $genome_size"
     sbatch --job-name=flye_"$i" --time=2:00:00 --mem=64000 --ntasks=1 --cpus-per-task=16 --wrap "flye.sh subsampled_reads/sample_$i.fastq assemblies/flye_$i $threads $genome_size"
