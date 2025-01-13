@@ -8,6 +8,8 @@ _**consentig**_: a consensus sequences produced by merging anchors and bridges. 
 
 _**contig**_: a sequence from one of the input assemblies. Even though different assemblers might use different terms for their assembled sequences, in the context of Autocycler, I refer to them all as 'contigs'. This is to distinguish input assembly sequences (contigs) from Autocycler's sequences (unitigs).
 
+_**tig**_: a catch-all term for all of the words which end in 'tig'.
+
 _**unique bridge**_: a bridge which doesn't conflict with any other bridges. All unique bridges can be applied to a unitig graph.
 
 _**unitig**_: a sequence in one of Autocycler's compacted De Bruijn graphs: `input_assemblies.gfa` (made by [[Autocycler compress]]), `1_untrimmed.gfa` (made by [[Autocycler cluster]]) and `2_trimmed.gfa` (made by [[Autocycler trim]]).
