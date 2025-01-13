@@ -13,6 +13,7 @@ Autocycler clean allows users to manually delete sequences from a final consensu
 autocycler clean -i autocycler_out/consensus_assembly.gfa -o cleaned_assembly.gfa -r 7,8
 ```
 
+This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any linear paths in the graph and then saves the result to `cleaned_assembly.gfa`.
 
 ## Full usage
 
@@ -31,4 +32,6 @@ Options:
 
 ## Notes
 
+* Viewing `consensus_assembly.gfa` in [Bandage](https://github.com/rrwick/Bandage) can be useful for determining which tigs should be kept/deleted.
+* The depth values in `consensus_assembly.gfa` indicate the number of input sequences which contributed to the sequence. A user will typically want to delete the lower-depth tigs to allow for the resolution of higher-depth tigs.
 * The output GFA created by Autocycler clean is also a valid input. This means that you can clean in multiple stages, using the output of one round of cleaning as the input for the next.
