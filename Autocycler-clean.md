@@ -1,16 +1,14 @@
 ## Basics
 
 
-Autocycler clean allows users to manually delete sequences from a final consensus assembly created by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs for [[linear sequences]], where the ends can be inconsistent between input contigs.
-
-
+Autocycler clean allows users to manually delete sequences from a final consensus assembly created by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs for [[linear sequences]], where the ends can be inconsistent between input contigs. After deleting sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
 
 
 
 ## Example command
 
 ```bash
-autocycler clean -i autocycler_out/consensus_assembly.gfa -o cleaned_assembly.gfa -r 7,8
+autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/cleaned_assembly.gfa -r 7,8
 ```
 
 This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any linear paths in the graph and then saves the result to `cleaned_assembly.gfa`.
@@ -56,8 +54,10 @@ On the left side, the plasmid has a blunt end. All sequences here have lower dep
 
 Here is an Autocycler clean command which removes the 1× depth sequences from the graph and then merges linear paths:
 ```bash
-autocycler clean -i consensus_assembly.gfa -o cleaned.gfa -r 5,7,8,11
+autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/cleaned_assembly.gfa -r 5,7,8,11
 ```
 
-And here is Autocycler clean's output graph, where the linear plasmid now consists of just one sequence:
+And here is the resulting `cleaned_assembly.gfa` visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
+
+The linear plasmid now consists of just one sequence, so the whole assembly is complete. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
