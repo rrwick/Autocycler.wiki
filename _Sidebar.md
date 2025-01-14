@@ -28,6 +28,7 @@
 
 ## Additional commands
 
+* [[Autocycler clean]]
 * [[Autocycler decompress]]
 * [[Autocycler dotplot]]
 * [[Autocycler table]]
