@@ -80,3 +80,10 @@ autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluste
 ```
 
 The final consensus assembly will be saved as `autocycler_out/consensus_assembly.fasta`.
+
+
+
+
+## Manual step: remove any extraneous sequences
+
+If the consensus assembly is not fully resolved, viewing the assembly graph (`consensus_assembly.gfa`) in [Bandage](https://github.com/rrwick/Bandage) can reveal any problematic parts of the assembly. It may then be possible to use [[Autocycler clean]] to remove unwanted tigs to allow for a fully resolved assembly.
