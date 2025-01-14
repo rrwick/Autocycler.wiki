@@ -38,11 +38,14 @@ Options:
 
 
 
-# Example: linear plasmid
+## Example: linear plasmid
 
+Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
 
+As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
 
+Here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="80%"></picture></p>
 
 ```bash
