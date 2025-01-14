@@ -1,4 +1,4 @@
-Linear sequences can be challenging to assemble correctly, and assemblers often produce poor contigs. Autocycler assumes that at least some (but ideally most) of its [[input assemblies|Generating input assemblies]] are mostly correct. If most-to-all of the input assemblies have major problems (e.g. truncating the ends of a linear sequence), then Autocycler won't be able to home in on a correct consensus sequence. This means that Autocycler may not able to automatically complete linear sequences, and they will require manual intervention.
+Linear sequences can be challenging to assemble correctly, and assemblers often produce poor contigs. Autocycler assumes that at least some (but ideally most) of its [[input assemblies|Generating input assemblies]] are mostly correct. If most-to-all of the input assemblies have major problems (e.g. truncating the ends of a linear sequence), then Autocycler won't be able to home in on a correct consensus sequence. This means that Autocycler may not able to automatically complete linear sequences, and they will require manual intervention. See the [[Autocycler clean]] page for an example.
 
 
 
