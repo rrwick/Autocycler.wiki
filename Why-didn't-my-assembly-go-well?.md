@@ -18,13 +18,14 @@ Autocycler can struggle to fully resolve linear sequences for a few reasons:
 * Input contigs can extend past hairpin ends, leading to erratic contig lengths. The [[Autocycler trim]] step can often but not always repair this.
 * Input contigs can be inconsistent regarding where blunt ends terminate, leading to unresolved sequences in the [[Autocycler resolve]] step.
 
-See the [[Linear sequences]] page for a more thorough description of these problems.
+See the [[Linear sequences]] and [[Autocycler clean]] pages for a more thorough description of these problems.
 
 
 
 ## Now what do I do?
 
 If your Autocycler assembly went poorly due to low-quality input assemblies, you can try the following:
+* If the `consensus_assembly.gfa` file (made by [[Autocycler combine]]) is nearly complete, you might be able to use [[Autocycler clean]] to finish it. This is often required for linear sequences.
 * Try using different assemblers to [[generate your input assemblies|Generating input assemblies]]. While Autocycler comes with helper scripts for some common ones, any long-read assembler can potentially work.
 * Try different parameters when making your input assemblies. Some assemblers (e.g. Canu) have a large number of parameters that can influence the result.
 * [[Manually curate your input assemblies|Generating-input-assemblies#optional-manual-intervention]] before using them with Autocycler. Specifically, discard any assemblies that appear to be incomplete.
