@@ -35,3 +35,19 @@ Options:
 * Viewing `consensus_assembly.gfa` in [Bandage](https://github.com/rrwick/Bandage) can be useful for determining which tigs should be kept/deleted.
 * The depth values in `consensus_assembly.gfa` indicate the number of input sequences which contributed to the sequence. A user will typically want to delete the lower-depth tigs to allow for the resolution of higher-depth tigs.
 * The output GFA created by Autocycler clean is also a valid input. This means that you can clean in multiple stages, using the output of one round of cleaning as the input for the next.
+
+
+
+# Example: linear plasmid
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
+
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="80%"></picture></p>
+
+```bash
+autocycler clean -i consensus_assembly.gfa -o cleaned.gfa -r 5,7,8,11
+```
+
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
