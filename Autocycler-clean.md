@@ -52,11 +52,12 @@ For a final Autocycler graph, depth refers to how many input assemblies were use
 
 On the right side, the plasmid has a hairpin end. Sequences 4, 9 and 12 have decent depth (almost as high as the main consentig) but sequences 5 and 8 have a depth of only 1× (i.e. only a single input assembly supports these sequences). To clean up this end of the plasmid, it therefore makes sense to delete sequences 5 and 8.
 
-On the left side, the plasmid has a blunt end. All sequences here have lower depths, i.e. only a small number of input assemblies support them. The non-integer depths (sequences 6 and 10) are because linear paths were different depths were merged together. To clean up this end of the plasmid, one could take two approaches: either delete all of these sequences (because they are low depth relative to the main consentig) or delete just sequences 7 and 11 (the shorter and lower-depth options at each branch). The former approach errs on the side of too little sequence and the latter errs on the side of too much.
+On the left side, the plasmid has a blunt end. All sequences here have lower depths, i.e. only a small number of input assemblies support them. The non-integer depths (sequences 6 and 10) are because linear paths with different depths were merged together. To clean up this end of the plasmid, one could take two approaches: either delete all of these sequences (because they are low depth relative to the main consentig) or delete just sequences 7 and 11 (the shorter and lower-depth options at each branch). The former approach errs on the side of too little sequence and the latter errs on the side of too much.
 
+Here is an Autocycler clean command which removes the 1× depth sequences from the graph and then merges linear paths:
 ```bash
 autocycler clean -i consensus_assembly.gfa -o cleaned.gfa -r 5,7,8,11
 ```
 
-
+And here is Autocycler clean's output graph, where the linear plasmid now consists of just one sequence:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
