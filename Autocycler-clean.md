@@ -43,10 +43,16 @@ Options:
 Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
 
-As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
+As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one linear plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
 
 Here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="80%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="90%"></picture></p>
+
+For a final Autocycler graph, depth refers to how many input assemblies were used to create the sequence. The bulk of this plasmid is in sequence 3, a 90 kbp consentig made from 17 input assemblies.
+
+On the right side, the plasmid has a hairpin end. Sequences 4, 9 and 12 have decent depth (almost as high as the main consentig) but sequences 5 and 8 have a depth of only 1× (i.e. only a single input assembly supports these sequences). To clean up this end of the plasmid, it therefore makes sense to delete sequences 5 and 8.
+
+On the left side, the plasmid has a blunt end. All sequences here have lower depths, i.e. only a small number of input assemblies support them. The non-integer depths (sequences 6 and 10) are because linear paths were different depths were merged together. To clean up this end of the plasmid, one could take two approaches: either delete all of these sequences (because they are low depth relative to the main consentig) or delete just sequences 7 and 11 (the shorter and lower-depth options at each branch). The former approach errs on the side of too little sequence and the latter errs on the side of too much.
 
 ```bash
 autocycler clean -i consensus_assembly.gfa -o cleaned.gfa -r 5,7,8,11
