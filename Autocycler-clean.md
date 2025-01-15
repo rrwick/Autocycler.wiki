@@ -41,12 +41,12 @@ Options:
 ## Example: linear plasmid
 
 Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
 
 As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one linear plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
 
 Here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="90%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="90%"></picture></p>
 
 For a final Autocycler graph, depth refers to how many input assemblies were used to create the sequence. The bulk of this plasmid is in sequence 3, a 90 kbp consentig made from 17 input assemblies.
 
@@ -60,6 +60,6 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 ```
 
 And here is the resulting `cleaned_assembly.gfa` visualised by Bandage:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
 
 The linear plasmid now consists of just one sequence, so the whole assembly is complete. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
