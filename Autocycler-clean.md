@@ -87,7 +87,7 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 ```
 
 After cleaning, the TIR is a single sequence, but the assembly is still not complete:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="90%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="80%"></picture></p>
 
 So it is necessary to run Autocycler clean once more, this time duplicating the TIR:
 ```bash
