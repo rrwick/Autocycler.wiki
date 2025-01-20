@@ -1,7 +1,7 @@
 ## Basics
 
 
-Autocycler clean lets users manually remove and duplicate sequences in a consensus assembly produced by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs with [[linear sequences]] due to inconsistent ends between input contigs. After removing/duplicating sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
+Autocycler clean lets users manually remove or duplicate sequences in a consensus assembly produced by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs with [[linear sequences]] due to inconsistent ends between input contigs. After removing/duplicating sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
 
 
 
@@ -36,8 +36,9 @@ Options:
 * The output GFA created by Autocycler clean is also a valid input. This means that you can clean in multiple stages, using the output of one round of cleaning as the input for the next.
 * The values for `-r` and `-d` can contain spaces if it is enclosed in quotes. For example: `-r "7, 8"`. This allows for copy-pasting from Bandage's 'selected nodes' list.
 * If `-r` and `-d` are not specified, no sequences will be removed, and the input graph will remain unchanged.
-* The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of these links.
 * If any of the specified tigs in `-r` or `-d` do not exist in the input graph, Autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
+* The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of the links.
+* If an invalid tig ID is specified in `-d` (e.g., a tig with more than two links), Autocycler will return an error and terminate. Verify tig IDs and their properties in Bandage before running the command.
 
 
 
@@ -65,7 +66,7 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 And here is the resulting `cleaned_assembly.gfa` visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
 
-The linear plasmid now consists of just one sequence, so the whole assembly is complete. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
+The linear plasmid now consists of a single sequence, completing the assembly. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
 
 
 
@@ -89,7 +90,7 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 After cleaning, the TIR is a now single sequence, but the assembly is still incomplete:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="75%"></picture></p>
 
-So it is necessary to run Autocycler clean once more, this time duplicating the TIR:
+So it is necessary to run Autocycler clean once more, this time duplicating the TIR so each end of the plasmid has a copy. The TIR is tig 4 (note that tigs are renumbered when Autocycler clean is run), so here is the command:
 ```bash
 autocycler clean -i autocycler_out/cleaned_assembly_1.gfa -o autocycler_out/cleaned_assembly_2.gfa -d 4
 ```
