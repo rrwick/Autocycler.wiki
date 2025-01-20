@@ -24,4 +24,4 @@ When manually curating a blunt-end linear sequence, you may want to extend the f
 
 Some linear bacterial sequences have terminal inverted repeats (TIRs). If these are longer than the read length, the TIR may assemble into a single collapsed contig, leading to a fragmented incomplete assembly. If this happens consistently in the input assemblies, the genome may not be suitable for Autocycler (which requires mostly complete input assemblies).
 
-Even if the TIR is resolved in input assemblies, it may collapse in Autocycler's unitig graph. If this happens, the `5_final.gfa` file made by [[Autocycler resolve]] will contain multiple contigs, and the consensus assembly will therefore be incomplete and require manual resolution of the TIR. Future versions of Autocycler will improve upon this behaviour!
+Even if the TIR is resolved in input assemblies, it may collapse in Autocycler's unitig graph. If this happens, the `5_final.gfa` file made by [[Autocycler resolve]] will contain multiple contigs, and the consensus assembly will therefore be incomplete and require manual resolution of the TIR with [[Autocycler clean]].
