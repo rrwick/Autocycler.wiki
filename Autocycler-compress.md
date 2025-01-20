@@ -23,9 +23,12 @@ Options:
   -i, --assemblies_dir <ASSEMBLIES_DIR>  Directory containing input assemblies (required)
   -a, --autocycler_dir <AUTOCYCLER_DIR>  Autocycler directory to be created (required)
       --kmer <KMER>                      K-mer size for De Bruijn graph [default: 51]
+      --max_contigs <MAX_CONTIGS>        refuse to run if mean contigs per assembly exceeds this value
+                                         [default: 25]
   -t, --threads <THREADS>                Number of CPU threads [default: 8]
   -h, --help                             Print help
   -V, --version                          Print version
+
 ```
 
 
