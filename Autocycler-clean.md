@@ -71,7 +71,7 @@ The linear plasmid now consists of just one sequence, so the whole assembly is c
 
 ## Example 2: linear plasmid with terminal inverted repeat
 
-This example involves another linear plasmid, this time with a terminal inverted repeat (TIR) at its ends. This will require running Autocycler clean twice: first to remove low-depth sequences and then to duplicate the TIR.
+This example involves another linear plasmid, this time with a terminal inverted repeat (TIR) at its ends. This will require running Autocycler clean twice: first to remove low-depth sequences and then to duplicate the TIR. Many thanks to Tom Raaymakers for providing the data for this example!
 
 Here is the not-fully-resolved `consensus_assembly.gfa` assembly graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
