@@ -37,7 +37,7 @@ Options:
 
 * While different _k_-mer sizes will produce different unitig graphs, the final result of Autocycler is not sensitive to this parameter, so there is usually no need to change it from the default value.
 * Since Autocycler decompress can be used to fully restore the input assemblies (with a couple caveats, see the [[Autocycler decompress page|Autocycler decompress]]), you can delete the input assemblies after running Autocycler compress.
-
+* The `--max_contigs` option exists to catch obviously bad input data. If the mean number of contigs per input assemblies exceeds this value (default of 25), Autocycler compress will refuse to run and display an error message. For example, if you give Autocycler 10 input assemblies with a total of 1000 contigs, that is an average of 100 contigs per assembly, which almost certainly means that they are fragmented or contaminated and thus not appropriate for Autocycler.
 
 
 ## Toy example
