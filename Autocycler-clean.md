@@ -1,7 +1,7 @@
 ## Basics
 
 
-Autocycler clean lets users manually remove sequences from a final consensus assembly produced by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs with [[linear sequences]] due to inconsistent ends between input contigs. After deleting sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
+Autocycler clean lets users manually remove and duplicate sequences in a consensus assembly produced by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs with [[linear sequences]] due to inconsistent ends between input contigs. After removing/duplicating sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
 
 
 
@@ -19,11 +19,12 @@ This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any line
 Usage: autocycler clean [OPTIONS] --in_gfa <IN_GFA> --out_gfa <OUT_GFA>
 
 Options:
-  -i, --in_gfa <IN_GFA>    Autocycler GFA file (required)
-  -o, --out_gfa <OUT_GFA>  Output GFA file (required)
-  -r, --remove <REMOVE>    Tig numbers to remove from the input graph
-  -h, --help               Print help
-  -V, --version            Print version
+  -i, --in_gfa <IN_GFA>        Autocycler GFA file (required)
+  -o, --out_gfa <OUT_GFA>      Output GFA file (required)
+  -r, --remove <REMOVE>        Tig numbers to remove from the input graph
+  -d, --duplicate <DUPLICATE>  Tig numbers to duplication in the input graph
+  -h, --help                   Print help
+  -V, --version                Print version
 ```
 
 
@@ -33,12 +34,14 @@ Options:
 * Viewing `consensus_assembly.gfa` in [Bandage](https://github.com/rrwick/Bandage) can be useful for determining which tigs should be kept/deleted.
 * Depth values in `consensus_assembly.gfa` represent the number of input sequences that contributed to each sequence. Users will typically delete lower-depth tigs to prioritise resolving higher-depth tigs.
 * The output GFA created by Autocycler clean is also a valid input. This means that you can clean in multiple stages, using the output of one round of cleaning as the input for the next.
-* The value for `-r` can contain spaces if it is enclosed in quotes. For example: `-r "7, 8"`. This allows for copy-pasting from Bandage's 'selected nodes' list.
-* If `-r` is not specified, no sequences will be removed, and the input graph will remain unchanged.
-* If any of the specified tigs in `-r` do not exist in the input graph, autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
+* The values for `-r` and `-d` can contain spaces if it is enclosed in quotes. For example: `-r "7, 8"`. This allows for copy-pasting from Bandage's 'selected nodes' list.
+* If `-r` and `-d` are not specified, no sequences will be removed, and the input graph will remain unchanged.
+* The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of these links.
+* If any of the specified tigs in `-r` or `-d` do not exist in the input graph, Autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
 
 
-## Example: linear plasmid
+
+## Example 1: linear plasmid with hairpin and blunt ends
 
 Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
@@ -46,7 +49,7 @@ Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Aut
 As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one linear plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
 
 Here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid.png" alt="Linear plasmids (before cleaning)" width="90%"></picture></p>
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_linear_plasmid.png" alt="Linear plasmid (before cleaning)" width="90%"></picture></p>
 
 For a final Autocycler graph, depth refers to how many input assemblies were used to create the sequence. The bulk of this plasmid is in sequence 3, a 90 kbp consentig made from 17 input assemblies.
 
@@ -63,3 +66,33 @@ And here is the resulting `cleaned_assembly.gfa` visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
 
 The linear plasmid now consists of just one sequence, so the whole assembly is complete. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
+
+
+
+## Example 2: linear plasmid with terminal inverted repeat
+
+This example involves another linear plasmid, this time with a terminal inverted repeat (TIR) at its ends. This will require running Autocycler clean twice: first to remove low-depth sequence and then to duplicate the TIR.
+
+Here is the not-fully-resolved final assembly graph (`consensus_assembly.gfa`):
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
+
+And here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_1-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_1.png" alt="Linear plasmid (before cleaning)" width="90%"></picture></p>
+
+Unlike the previous example, this plasmid has a TIR, so both ends of its main consentig connect to the unresolved part.
+
+As with the previous example, we can clean this graph by removing the lower-depth sequences from the graph:
+```bash
+autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/cleaned_assembly_1.gfa -r 4,6,7,8,11,15
+```
+
+After cleaning, the TIR is a single sequence, but the assembly is still not complete:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="90%"></picture></p>
+
+So it is necessary to run Autocycler clean once more, this time duplicating the TIR:
+```bash
+autocycler clean -i autocycler_out/cleaned_assembly_1.gfa -o autocycler_out/cleaned_assembly_2.gfa -d 4
+```
+
+Which now results in a fully-resolved assembly graph:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
