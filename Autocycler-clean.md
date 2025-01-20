@@ -43,7 +43,7 @@ Options:
 
 ## Example 1: linear plasmid with hairpin and blunt ends
 
-Here is an example final assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
+Here is an example assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
 
 As you can see, the chromosome and five plasmids have assembled to completion (one sequence), but one linear plasmid did not. This is made obvious by the fact that consentigs are coloured blue and other sequences are coloured orange.
@@ -71,9 +71,9 @@ The linear plasmid now consists of just one sequence, so the whole assembly is c
 
 ## Example 2: linear plasmid with terminal inverted repeat
 
-This example involves another linear plasmid, this time with a terminal inverted repeat (TIR) at its ends. This will require running Autocycler clean twice: first to remove low-depth sequence and then to duplicate the TIR.
+This example involves another linear plasmid, this time with a terminal inverted repeat (TIR) at its ends. This will require running Autocycler clean twice: first to remove low-depth sequences and then to duplicate the TIR.
 
-Here is the not-fully-resolved final assembly graph (`consensus_assembly.gfa`):
+Here is the not-fully-resolved `consensus_assembly.gfa` assembly graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
 
 And here is a zoomed-in view of the incomplete plasmid, with Bandage's labels for name (top), length (middle) and depth (bottom):
@@ -81,13 +81,13 @@ And here is a zoomed-in view of the incomplete plasmid, with Bandage's labels fo
 
 Unlike the previous example, this plasmid has a TIR, so both ends of its main consentig connect to the unresolved part.
 
-As with the previous example, we can clean this graph by removing the lower-depth sequences from the graph:
+As with the previous example, we can clean this graph by removing the lower-depth sequences from the graph. We'll keep tigs 2, 3, 14, 12, 9, 13, 10 and 5 (tracing the highest-depth path), which means we'll remove tigs 4, 6, 7, 8, 11 and 15. Here is the command:
 ```bash
 autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/cleaned_assembly_1.gfa -r 4,6,7,8,11,15
 ```
 
-After cleaning, the TIR is a single sequence, but the assembly is still not complete:
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="80%"></picture></p>
+After cleaning, the TIR is a now single sequence, but the assembly is still incomplete:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_linear_plasmid_2.png" alt="Linear plasmid (after first round of cleaning)" width="75%"></picture></p>
 
 So it is necessary to run Autocycler clean once more, this time duplicating the TIR:
 ```bash
@@ -96,3 +96,5 @@ autocycler clean -i autocycler_out/cleaned_assembly_1.gfa -o autocycler_out/clea
 
 Which now results in a fully-resolved assembly graph:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_2_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
+
+Note that this process has relied on an assumption: that both ends of the linear plasmid are identical (but opposite strands). If this was not the case, i.e. if the two ends had sequence differences, then our assembly will have erased those differences. For this reason, post-Autocycler polishing (e.g. with [Medaka](https://github.com/nanoporetech/medaka) is a good idea, as it can reintroduce any lost variation in the TIR. And as with the previous example, our assembled sequence may contain too many bases, so manual trimming may be warranted.
