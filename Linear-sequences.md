@@ -12,11 +12,11 @@ Also, if your linear sequence has hairpin ends, you should be careful with quali
 
 
 
-## Blunt ends
+## Open ends
 
-When a linear sequence does not have a hairpin, contigs are less likely to be overly long. Insufficiently long contigs are more of problem, i.e. contigs which terminate before the sequence end.
+When a linear sequence does not have a hairpin, contigs are less likely to be overly long. Insufficiently long contigs are more of problem, i.e. contigs which terminate before the sequence end. Some linear plasmids have terminal proteins covalently attached to the DNA ends, which may affect long-read sequencing.
 
-When manually curating a blunt-end linear sequence, you may want to extend the final consensus sequence as far as possible, using the longest of the input sequences. Then a post-assembly read-mapping step can inform whether any trimming of the consensus sequence is warranted.
+When manually curating an open-end linear sequence, you may want to extend the final consensus sequence as far as possible, using the longest of the input sequences. Then a post-assembly read-mapping step can inform whether any trimming of the consensus sequence is warranted.
 
 
 
