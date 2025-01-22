@@ -42,3 +42,5 @@ autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluste
 The final consensus assembly will be named: `autocycler_out/consensus_assembly.fasta`
 
 If you perform many automated assemblies with Autocycler, I recommend using [[Autocycler table]] to produce a TSV after they finish to check for problematic genomes.
+
+And if you want to automate the entire Autocycler assembly process, take a look at the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory in the Autocycler repo. It contains user-contributed pipelines designed to simplify and streamline running Autocycler. Feel free to use, modify or contribute your own!
