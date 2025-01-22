@@ -8,6 +8,8 @@ _**consentig**_: a consensus sequences produced by merging anchors and bridges. 
 
 _**contig**_: a sequence from one of the input assemblies. Even though different assemblers might use different terms for their assembled sequences, in the context of Autocycler, I refer to them all as 'contigs'. This is to distinguish input assembly sequences (contigs) from Autocycler's sequences (unitigs).
 
+_**open end**_: the end of a linear sequence without a hairpin structure.
+
 _**tig**_: a catch-all term for all of the words which end in 'tig'.
 
 _**unique bridge**_: a bridge which doesn't conflict with any other bridges. All unique bridges can be applied to a unitig graph.
