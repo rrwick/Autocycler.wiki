@@ -42,7 +42,7 @@ Options:
 
 
 
-## Example 1: linear plasmid with hairpin and blunt ends
+## Example 1: linear plasmid with hairpin and open ends
 
 Here is an example assembly graph (`consensus_assembly.gfa`) made by [[Autocycler combine]] that is not fully resolved, as visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_consensus_assembly.png" alt="Consensus assembly (before cleaning)" width="50%"></picture></p>
@@ -56,7 +56,7 @@ For a final Autocycler graph, depth refers to how many input assemblies were use
 
 On the right side, the linear plasmid has a hairpin end. Sequences 4, 9 and 12 have decent depth (almost as high as the main consentig) but sequences 5 and 8 have a depth of only 1× (i.e. supported by just one input assembly). To clean up this end of the plasmid, it therefore makes sense to delete sequences 5 and 8, which will allow the other sequences (4, 9 and 12) to merge with the main consentig.
 
-On the left side, the linear plasmid has a blunt end. All sequences here have lower depths, i.e. only a small number of input assemblies support them. The non-integer depths (sequences 6 and 10) are because linear paths with different depths were merged together. To clean up this end of the plasmid, one could take two approaches: either delete all of these sequences (because they are low depth relative to the main consentig) or delete just sequences 7 and 11 (the shorter and lower-depth options at each branch). The former approach errs on the side of too little sequence and the latter errs on the side of too much.
+On the left side, the linear plasmid has an open end. All sequences here have lower depths, i.e. only a small number of input assemblies support them. The non-integer depths (sequences 6 and 10) are because linear paths with different depths were merged together. To clean up this end of the plasmid, one could take two approaches: either delete all of these sequences (because they are low depth relative to the main consentig) or delete just sequences 7 and 11 (the shorter and lower-depth options at each branch). The former approach errs on the side of too little sequence and the latter errs on the side of too much.
 
 Here is an Autocycler clean command which removes the 1× depth sequences from the graph and then merges linear paths:
 ```bash
@@ -66,7 +66,7 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 And here is the resulting `cleaned_assembly.gfa` visualised by Bandage:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/clean/example_1_cleaned.png" alt="Consensus assembly (after cleaning)" width="50%"></picture></p>
 
-The linear plasmid now consists of a single sequence, completing the assembly. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's blunt end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
+The linear plasmid now consists of a single sequence, completing the assembly. However, since this took the erring-on-too-much-sequence approach for the linear plasmid's open end, trimming that contig may be warranted. This could be done by aligning the reads to the assembly and looking for a position where the read depth drops off sharply.
 
 
 
