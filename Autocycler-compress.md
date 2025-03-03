@@ -28,7 +28,6 @@ Options:
   -t, --threads <THREADS>                Number of CPU threads [default: 8]
   -h, --help                             Print help
   -V, --version                          Print version
-
 ```
 
 
