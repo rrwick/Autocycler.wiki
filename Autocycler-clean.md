@@ -1,6 +1,5 @@
 ## Basics
 
-
 Autocycler clean lets users manually remove or duplicate sequences in a consensus assembly produced by [[Autocycler combine]]. This is typically done when the consensus assembly is not fully resolved (one or more clusters contain multiple tigs), which often occurs with [[linear sequences]] due to inconsistent ends between input contigs. After removing/duplicating sequences, any linear paths will be merged together, which can allow the incomplete part of the genome to be resolved into a single sequence.
 
 
@@ -12,6 +11,8 @@ autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/clea
 ```
 
 This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any linear paths in the graph and then saves the result to `cleaned_assembly.gfa`.
+
+
 
 ## Full usage
 
