@@ -65,7 +65,7 @@ This example shows the Autocycler dotplot images for a small plasmid, before and
 
 ## Example 2: linear plasmid
 
-This example shows the Autocycler dotplot images for a linear plasmid, before and after running Autocycler trim. This plasmid contains one blunt end and one hairpin end, the latter causing sequences to extend past the end of the plasmid on the opposite strand. This hairpin artefact can be seen as a cross structure in the before-trimming dot plots, but after trimming all sequences are the same length and no hairpin artefact is present.
+This example shows the Autocycler dotplot images for a linear plasmid, before and after running Autocycler trim. This plasmid contains one open end and one hairpin end, the latter causing sequences to extend past the end of the plasmid on the opposite strand. This hairpin artefact can be seen as a cross structure in the before-trimming dot plots, but after trimming all sequences are the same length and no hairpin artefact is present.
 
 <table>
   <tr>
