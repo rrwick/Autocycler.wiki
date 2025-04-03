@@ -23,7 +23,7 @@
 ## Assessing Autocycler assemblies
 
 * [[How to assess an Autocycler assembly]]
-* [[Troubleshooting assembly problems]]
+* [[Troubleshooting problems]]
 * [[Metrics]]
 
 ## Additional commands
