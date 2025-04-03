@@ -10,7 +10,7 @@ Autocycler clean lets users manually remove or duplicate sequences in a consensu
 autocycler clean -i autocycler_out/consensus_assembly.gfa -o autocycler_out/cleaned_assembly.gfa -r 7,8
 ```
 
-This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any linear paths in the graph and then saves the result to `cleaned_assembly.gfa`.
+This command removes tigs 7 and 8 from `consensus_assembly.gfa`, merges any linear paths in the graph and then saves the result to `cleaned_assembly.gfa`. If you need your result in FASTA format, you can use [[Autocycler gfa2fasta]] to convert.
 
 
 
