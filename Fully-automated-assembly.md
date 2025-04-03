@@ -39,7 +39,7 @@ done
 autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
 ```
 
-The final consensus assembly will be named: `autocycler_out/consensus_assembly.fasta`
+The final consensus assembly will be named `autocycler_out/consensus_assembly.fasta`. Autocycler does not reorient circular sequences, so you may want to [[use Dnaapler for that|Reorienting with Dnaapler]].
 
 If you perform many automated assemblies with Autocycler, I recommend using [[Autocycler table]] to produce a TSV after they finish to check for problematic genomes.
 
