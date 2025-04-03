@@ -32,11 +32,13 @@
 * [[Autocycler decompress]]
 * [[Autocycler dotplot]]
 * [[Autocycler table]]
+* [[Autocycler gfa2fasta]]
 
 ## Other pages
 
 * [[Linear sequences]]
 * [[Genome size estimation]]
 * [[Parallelising input assemblies]]
+* [[Reorienting with Dnaapler]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
