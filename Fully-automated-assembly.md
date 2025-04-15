@@ -6,7 +6,7 @@ For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
 reads=ont.fastq.gz  # your read set goes here
-threads=16  # set as appropriate for your system
+threads=16  # set as appropriate for your system (no more than 128)
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
 # Step 1: subsample the long-read set into multiple files
