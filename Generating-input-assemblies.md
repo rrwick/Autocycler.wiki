@@ -9,7 +9,7 @@ Importantly, the input assemblies should be _complete_, i.e. each sequence in th
 ## Example commands
 
 ```bash
-threads=16  # set as appropriate for your system
+threads=16  # set as appropriate for your system (no more than 128)
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
 mkdir assemblies
