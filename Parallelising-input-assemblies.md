@@ -7,7 +7,7 @@ The [[Generating input assemblies]] step is by far the slowest part of an Autocy
 If you are running your assemblies on a server that is not managed by a queuing system, [GNU parallel](https://www.gnu.org/software/parallel) can manage the parallelisation:
 
 ```bash
-threads=16  # set as appropriate for your system
+threads=16  # set as appropriate for your system (no more than 128)
 jobs=4      # set as appropriate for your system
 
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
