@@ -28,7 +28,7 @@ These commands make use of the helper scripts (see below) and assume that [[Auto
 
 The helper scripts are written in Bash and can be found in the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory of the Autocycler repository.
 
-There are nine helper scripts available: `canu.sh`, `flye.sh`, `lja.sh`, `metamdbg.sh`, `miniasm.sh`, `necat.sh`, `nextdenovo.sh`, `raven.sh` and `redbean.sh`.
+There are ten helper scripts available: `canu.sh`, `flye.sh`, `lja.sh`, `metamdbg.sh`, `miniasm.sh`, `necat.sh`, `nextdenovo.sh`, `plassembler.sh`, `raven.sh` and `redbean.sh`.
 
 Each takes the same arguments in the same order:
 1. Input reads (FASTQ format)
@@ -52,7 +52,7 @@ The software requirements for each script are described at the top of the file. 
 * I did not include [LJA](https://github.com/AntonBankevich/LJA)'s helper script in the example commands because it was designed specifically for PacBio HiFi reads. However, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
 * I did not include [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)'s helper script in the example commands because it was designed specifically for metagenomes. However, it seems to work well on isolates, and the helper script includes a depth filter to remove low-depth contigs from the assembly.
 * I did not include [Redbean](https://github.com/ruanjue/wtdbg2)'s helper script in the example commands because in my experience it produces lower quality assemblies. It is fast to run, however, so may be appropriate when computational resources are limited.
-
+* Assemblies made by [Plassembler](https://github.com/gbouras13/plassembler) will only include plasmids (i.e. will exclude the chromosome). I did not include Plassembler's helper script in the example commands because it can be more challenging to install, especially if trying to include it in the same conda environment as other assemblers. However, it can improve the recovery of small plasmids, so I use it in my [full Autocycler pipeline](https://github.com/rrwick/Autocycler/tree/main/pipelines/Automated_Autocycler_Bash_script_by_Ryan_Wick).
 
 
 ## Optional manual intervention
