@@ -10,7 +10,7 @@ To mark a contig as trusted, include `Autocycler_trusted` (case insensitive) in 
 * 12 input assemblies were generated, each containing the chromosome. One assembly also includes a small plasmid.
 * When Autocycler cluster is run, two clusters are created: one for the chromosome (12 contigs) and one for the plasmid (1 contig).
 * By default, the plasmid cluster fails QC (i.e. is placed in `clustering/qc_fail/`), with the message: `failed QC: present in too few assemblies`
-* This is because the plasmid is present in only 1 of 12 assemblies (8.3%), below the 25% default threshold for `--min_assemblies` (read more [here](https://github.com/rrwick/Autocycler/wiki/Autocycler-cluster#cluster-qc)).
+* This is because the plasmid is present in only 1 of 12 assemblies (8.3%), below the 25% default threshold for `--min_assemblies` (read more [[here|Autocycler-cluster#cluster-qc]]).
 * However, if the plasmid contig is labelled as trusted (`Autocycler_trusted` in its FASTA header), the cluster will pass QC (i.e. placed in `clustering/qc_pass/`), ensuring it is retained for downstream steps.
 
 **Example 2: phage excision**
