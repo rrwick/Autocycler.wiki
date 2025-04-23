@@ -40,6 +40,6 @@
 * [[Genome size estimation]]
 * [[Parallelising input assemblies]]
 * [[Reorienting with Dnaapler]]
-* [[Influencing Autocycler via input contig headers]]
+* [[Influencing Autocycler via contig headers]]
 * [[FAQ and miscellaneous tips]]
 * [[Glossary]]
