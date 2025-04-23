@@ -24,7 +24,10 @@ Note that trusted contigs are still subject to the other processing that takes p
 
 ## Cluster weight
 
+To adjust the weight given to a contig in [[Autocycler cluster]], include `Autocycler_cluster_weight=` (case insensitive) followed by an integer. For example, `Autocycler_cluster_weight=2`.
 
 
 
 ## Consensus weight
+
+To adjust the weight given to a contig in [[Autocycler resolve]], include `Autocycler_consensus_weight=` (case insensitive) followed by an integer. For example, `Autocycler_consensus_weight=2`.
