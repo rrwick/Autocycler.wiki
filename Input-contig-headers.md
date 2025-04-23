@@ -8,7 +8,7 @@ To label an input contig as trusted, include `Autocycler_trusted` (case insensit
 **Example 1**:
 * 12 input assemblies were generated for Autocycler, each of which contains a bacterial chromosome. One of the 12 assemblies also contains a plasmid sequence.
 * When Autocycler cluster is run, two clusters are made: one with the chromosome (12 sequences) and one with the plasmid (1 sequence).
-* Normally, the plasmid cluster will fail QC (i.e. be put in the `clustering/qc_fail` directory) with this message: `failed QC: present in too few assemblies`. This is because the plasmid cluster only appears in 8.3% of the input assemblies which is below the 25% default threshold for `--min_assemblies` (read more [here](https://github.com/rrwick/Autocycler/wiki/Autocycler-cluster#cluster-qc)).
+* Normally, the plasmid cluster will fail QC (i.e. be put in the `clustering/qc_fail` directory) with this message: `failed QC: present in too few assemblies`. This is because the plasmid cluster only appears in 1/12 = 8.3% of the input assemblies which is below the 25% default threshold for `--min_assemblies` (read more [here](https://github.com/rrwick/Autocycler/wiki/Autocycler-cluster#cluster-qc)).
 * However, if the plasmid contig is labelled as trusted (by adding `Autocycler_trusted` to its FASTA header), then the plasmid cluster will pass QC (i.e. be put in the `clustering/qc_pass` directory), ensuring that the plasmid is included in the final Autocycler consensus assembly.
 
 
@@ -26,8 +26,22 @@ Note that trusted contigs are still subject to the other processing that takes p
 
 To adjust the weight given to a contig in [[Autocycler cluster]], include `Autocycler_cluster_weight=` (case insensitive) followed by an integer. For example, `Autocycler_cluster_weight=2`.
 
+This cluster weight adjusts how Autocycler counts the number of assemblies per cluster. Giving input contigs an increased cluster count makes it more likely that a cluster will pass the `--min_assemblies` threshold, and therefore more likely that a cluster will pass QC.
+
+Example:
+* 12 input assemblies were generated for Autocycler, each of which contains a bacterial chromosome. Two of the 12 assemblies also contain a plasmid sequence.
+* When Autocycler cluster is run, two clusters are made: one with the chromosome (12 sequences) and one with the plasmid (2 sequences).
+* Normally, the plasmid cluster will fail QC (i.e. be put in the `clustering/qc_fail` directory) with this message: `failed QC: present in too few assemblies`. This is because the plasmid cluster only appears in 2/12 = 16.7% of the input assemblies which is below the 25% default threshold for `--min_assemblies` (read more [here](https://github.com/rrwick/Autocycler/wiki/Autocycler-cluster#cluster-qc)).
+* However, if the two plasmid contigs were both given a cluster weight of 2 (by adding `Autocycler_cluster_weight=2` to their FASTA headers), then those assemblies will be counted twice during clustering. This will mean that Autocycler cluster will consider them to be in (2×2)/12 = 33.3% of the input assemblies, so the the plasmid cluster will pass QC (i.e. be put in the `clustering/qc_pass` directory).
+
+My [full Autocycler pipeline](https://github.com/rrwick/Autocycler/tree/main/pipelines/Automated_Autocycler_Bash_script_by_Ryan_Wick) uses this feature – it add a cluster weight of 2 to any circular contigs made by Plassembler. Plassembler can often assemble small contigs that other long-read assemblers will miss, so giving its contigs more cluster weight helps those plasmids to be included in the final Autocycler consensus assembly, even if they were missed by other assemblers.
+
 
 
 ## Consensus weight
 
 To adjust the weight given to a contig in [[Autocycler resolve]], include `Autocycler_consensus_weight=` (case insensitive) followed by an integer. For example, `Autocycler_consensus_weight=2`.
+
+
+Example:
+* 
