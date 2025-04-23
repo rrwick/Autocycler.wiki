@@ -54,6 +54,8 @@ There are two reasons that a cluster might fail QC:
 * __Present in too few assemblies__: the cluster is only found in a small number of assemblies. This threshold is controlled by the `--min_assemblies` option. If not explicitly set, `--min_assemblies` is set with the following logic: If there is just 1 input assembly (unusual) then set to 1. Otherwise, set to one-quarter of the assembly count (rounded) but no less than 2.
 * __Contained within another cluster__: the cluster is contained within another larger cluster which has passed QC. This is to exclude clusters which contain a fragmented piece of a sequence. For example, consider input assemblies where most contain a complete chromosome but some contain the chromosome fragmented into two contigs. This will likely result in three clusters: complete chromosome, chromosome piece 1 and chromosome piece 2. The two chromosome piece clusters will fail QC because their sequences are contained within the larger complete chromosome cluster.
 
+Note that input contig header hints can affect whether or not a cluster passes QC – see [[Influencing Autocycler via contig headers]] for more details.
+
 
 ### Distance calculation
 
