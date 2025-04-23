@@ -26,7 +26,9 @@ rm subsampled_reads/*.fastq
 
 ## Manual step: curate input assemblies
 
-At this stage, you can inspect each input assembly and decide whether you want to delete or modify it before continuing with Autocycler. See the [[Generating input assemblies page|Generating-input-assemblies#optional-manual-intervention]] for more details.
+At this stage, you can inspect each input assembly and decide whether you want to delete or modify it before continuing with Autocycler. See the [[Generating input assemblies]] page for more details.
+
+You can also adjust the relative weights of contigs for the clustering and consensus steps by adding hints to their FASTA headers. See the [[Influencing Autocycler via contig headers]] page for more details.
 
 
 
@@ -41,7 +43,7 @@ autocycler cluster -a autocycler_out
 
 ## Manual step: curate clusters
 
-At this stage, you can inspect the clustering and, if desired, modify it before continuing with Autocycler. See the [[Autocycler cluster page|Autocycler-cluster#optional-manual-intervention]] for more details.
+At this stage, you can inspect the clustering and, if desired, modify it before continuing with Autocycler. See the [[Autocycler cluster]] page for more details.
 
 
 ## Steps 5 and 6: trim and resolve each QC-pass cluster
