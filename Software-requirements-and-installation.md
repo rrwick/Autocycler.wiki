@@ -8,7 +8,7 @@ The second part (long-read assemblers) can be trickier, since these are external
 
 
 
-## Installing Autocycler
+## Installing just Autocycler
 
 ### From pre-built binaries
 
@@ -16,7 +16,7 @@ Autocycler compiles to a single executable binary called `autocycler`.
 
 Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains pre-built binaries for common operating systems, so most users can download the appropriate binary for their system and put the `autocycler` file in a directory in their `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
 
-If you're installing Autocycler to a conda environment (see notes below), activate the environment and then copy the Autocycler binary to the `"$CONDA_PREFIX"/bin/` directory.
+Autocycler is also [in bioconda](https://bioconda.github.io/recipes/autocycler/README.html), so you can install it with `conda install autocycler`.
 
 If you can successfully run `autocycler --help`, then you should be good to go.
 
@@ -43,11 +43,11 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 
 
-## Installing long-read assemblers
+## Installing everything (Autocycler + long-read assemblers) via conda
 
-The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Plassembler](https://github.com/gbouras13/plassembler), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
+The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing Autocycler plus commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Plassembler](https://github.com/gbouras13/plassembler), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
 
-To create a conda environment with these assemblers, run this from the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory:
+To create a conda environment with Autocycler and these assemblers, run this from the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory:
 ```bash
 conda env create --file environment.yml --name autocycler 
 conda activate autocycler
