@@ -13,7 +13,7 @@ threads=16  # set as appropriate for your system (no more than 128)
 genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
 
 mkdir assemblies
-for assembler in canu flye miniasm necat nextdenovo raven; do
+for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; do
     for i in 01 02 03 04; do
         "$assembler".sh subsampled_reads/sample_"$i".fastq assemblies/"$assembler"_"$i" "$threads" "$genome_size"
     done
@@ -47,12 +47,11 @@ The software requirements for each script are described at the top of the file. 
 * Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly. See [[Parallelising input assemblies]] for some suggestions on speeding this up.
 * While the above commands are written to run in serial (one after another), the input assemblies can be generated in parallel to save time, if you have the computational resources to do so.
 * If something goes wrong when running a helper script (e.g. the assembler was not installed properly), the resulting file will be empty, and [[Autocycler compress]] will not be able to run. At least for your first time using an Autocycler installation, it's good to check that all input assemblies have an appropriate size before continuing.
-* [Canu](https://github.com/marbl/canu) assemblies can be very accurate but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
+* [Canu](https://github.com/marbl/canu) assemblies can be very accurate, but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
 * In my experience, [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
-* I did not include [LJA](https://github.com/AntonBankevich/LJA)'s helper script in the example commands because it was designed specifically for PacBio HiFi reads. However, I have tried it on modern ONT reads (R10.4.1 with sup basecalling) and it worked well.
-* I did not include [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)'s helper script in the example commands because it was designed specifically for metagenomes. However, it seems to work well on isolates, and the helper script includes a depth filter to remove low-depth contigs from the assembly.
+* I did not include [LJA](https://github.com/AntonBankevich/LJA)'s helper script in the example commands because its conda recipe conflicts with Canu's, making it difficult to install in the same conda environment.
 * I did not include [Redbean](https://github.com/ruanjue/wtdbg2)'s helper script in the example commands because in my experience it produces lower quality assemblies. It is fast to run, however, so may be appropriate when computational resources are limited.
-* Assemblies made by [Plassembler](https://github.com/gbouras13/plassembler) will only include plasmids (i.e. will exclude the chromosome). I did not include Plassembler's helper script in the example commands because it can be more challenging to install, especially if trying to include it in the same conda environment as other assemblers. However, it can improve the recovery of small plasmids, so I use it in my [full Autocycler pipeline](https://github.com/rrwick/Autocycler/tree/main/pipelines/Automated_Autocycler_Bash_script_by_Ryan_Wick).
+* Assemblies made by [Plassembler](https://github.com/gbouras13/plassembler) will only include plasmids (i.e. will exclude the chromosome). Using its assembler with Autocycler can improve the recovery of small plasmids, which other long-read assemblers often struggle with.
 
 
 ## Optional manual intervention
