@@ -45,28 +45,17 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 ## Installing long-read assemblers
 
-### Conda environment
+The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Plassembler](https://github.com/gbouras13/plassembler), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
 
-The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing some commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
-
-To create an environment with these assemblers, run this from the `scripts` directory:
+To create a conda environment with these assemblers, run this from the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory:
 ```bash
-conda env create --file environment.yml --name autocycler
+conda env create --file environment.yml --name autocycler 
+conda activate autocycler
+cp *.py *.sh "$CONDA_PREFIX"/bin  # copy assembly helper scripts into conda env
+plassembler download -d "$CONDA_PREFIX"/plassembler_db  # download plassembler_db
 ```
 
 Notes:
 * Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error or something similar. If this happens, you can delete (or comment out) the relevant lines of `environment.yml` and try again.
 * Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating input assemblies]] page for more information.
 * You can use `mamba` instead of `conda` in the installation command if you have [mamba](https://mamba.readthedocs.io/en/latest) installed, and it will probably be faster.
-
-
-### Helper scripts
-
-The [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory also contains some Python and Bash scripts to help with [[generating input assemblies]] and [[genome size estimation]].
-
-To copy the helper scripts into your conda environment, first activate your environment and then run this command from the `scripts` directory:
-```bash
-cp *.py *.sh "$CONDA_PREFIX"/bin
-```
-
-
