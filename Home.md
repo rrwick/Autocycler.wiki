@@ -40,3 +40,10 @@ If you're new to Autocycler, follow these steps to get started:
 * __Try the demo__: practise using Autocycler on the provided [[demo dataset|Demo dataset]].
 
 Happy assembling!
+
+
+
+## Citation
+
+If you use Autocycler in your research, please cite the following preprint:<br>
+[Wick RR, Howden BP, Stinear TP. _Autocycler: long-read consensus assembly for bacterial genomes._ bioRxiv. 2025. doi:10.1101/2025.05.12.653612v1.](https://www.biorxiv.org/content/10.1101/2025.05.12.653612v1)
