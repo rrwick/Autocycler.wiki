@@ -6,6 +6,7 @@
 * [How does Autocycler compare to Hybracter?](#how-does-autocycler-compare-to-hybracter)
 * [Can Autocycler be used on eukaryote genomes?](#can-autocycler-be-used-on-eukaryote-genomes)
 * [Can Autocycler be used on mitochondrial/chloroplast genomes?](#can-autocycler-be-used-on-mitochondrialchloroplast-genomes)
+* [Can Autocycler be used on metagenomes?](#can-autocycler-be-used-on-metagenomes)
 * [Is Autocycler deterministic?](#is-autocycler-deterministic)
 * [Does Autocycler rotate circular sequences to a consistent position?](#does-autocycler-rotate-circular-sequences-to-a-consistent-position)
 * [How does Autocycler colour sequences in its graphs?](#how-does-autocycler-colour-sequences-in-its-graphs)
@@ -69,6 +70,16 @@ However, phased diploid assemblies might create a problem in the clustering step
 ## Can Autocycler be used on mitochondrial/chloroplast genomes?
 
 Yes! Since these genomes are circular and descended from bacterial genomes, they are well suited to an Autocycler assembly. I recommend first extracting just the mitochondrial/chloroplast reads from your long read set so you can produce input assemblies without the nuclear genome.
+
+
+
+## Can Autocycler be used on metagenomes?
+
+Autocycler is _not_ suitable for assembling an entire metagenome. It expects most input assemblies to be complete (one contig per replicon) which is rarely the case in metagenomic datasets.
+
+However, Autocycler can potentially be used to refine specific components of a metagenome. For example, if a metagenomic sample contains a few high-abundance species that assemble to completion, Autocycler could be used to generate high-quality consensus assemblies for those genomes. A practical approach might involve filtering input assemblies to retain only high-confidence contigs (e.g. those that are circular and/or have high read depth) while discarding fragmented or low-confidence contigs.
+
+Use on metagenomes falls outside Autocycler’s intended scope, and users should approach it as experimental. Manual filtering and careful validation will likely be required!
 
 
 
