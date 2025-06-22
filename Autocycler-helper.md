@@ -1,0 +1,87 @@
+## Basics
+
+Autocycler helper is a wrapper for various long-read assemblers, providing a consistent command-line interface and standardised outputs. It simplifies scripting and automation by standardising how each assembler is invoked, making it easier to [[generate input assemblies|Generating input assemblies]] for Autocycler. It replaces the helper Bash scripts that were part of Autocycle v0.4.0 and earlier.
+
+
+
+
+## Example commands
+
+Each assembler is run the same way:
+```bash
+autocycler helper canu --reads subsampled_reads/sample_01.fastq --out_prefix canu_01 --threads 16 --genome_size 5.5m
+autocycler helper flye --reads subsampled_reads/sample_01.fastq --out_prefix flye_01 --threads 16 --genome_size 5.5m
+autocycler helper raven --reads subsampled_reads/sample_01.fastq --out_prefix raven_01 --threads 16 --genome_size 5.5m
+```
+
+This allows assemblers to be called in a Bash loop:
+```bash
+for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; do
+    autocycler helper "$assembler" --reads subsampled_reads/sample_01.fastq --out_prefix "$assembler"_01 --threads 16 --genome_size 5.5m
+done
+
+```
+
+Autocycler helper can also do [[genome-size estimation]] via Raven  – the size will be printed to stdout:
+```bash
+autocycler helper genome_size --reads subsampled_reads/sample_01.fastq --threads 16
+```
+
+
+
+
+## Full usage
+
+```
+Usage: autocycler helper [OPTIONS] --reads <READS> <TASK>
+
+Arguments:
+  <TASK>  Task (required positional) [possible values: genome_size, canu, flye, lja, metamdbg, miniasm,
+          myloasm, necat, nextdenovo, plassembler, raven, redbean]
+
+Options:
+  -r, --reads <READS>                  Input long reads in FASTQ format (required)
+  -o, --out_prefix <OUT_PREFIX>        Output prefix (required for all tasks except genome_size)
+  -g, --genome_size <GENOME_SIZE>      Estimated genome size (required for some tasks)
+  -t, --threads <THREADS>              Number of CPU threads [default: 8]
+  -d, --dir <DIR>                      Working directory [default: use a temporary directory]
+      --read_type <READ_TYPE>          Read type [default: ont_r10] [possible values: ont_r9, ont_r10,
+                                       pacbio_clr, pacbio_hifi]
+      --min_depth_abs <MIN_DEPTH_ABS>  Exclude contigs with a depth below this value
+      --min_depth_rel <MIN_DEPTH_REL>  Exclude contigs with a depth below this fraction of the longet
+                                       contig's depth
+      --args <ARGS>...                 Additional arguments for the task
+  -h, --help                           Print help
+  -V, --version                        Print version
+```
+
+
+
+## Notes
+
+* The `genome_size` task is unique: it produces no output files (therefore does not require `--out_prefix`) and prints a number to stdout. All other tasks run an assembler and produce at least one output file.
+* All assemblers produce a FASTA output, which will be saved as `<prefix>.fasta`. The output prefix can contain directories, which will be made if needed. If an assembler produces an assembly graph and/or log file, those will be saved as `<prefix>.gfa` and `<prefix>.log`.
+* By default, each assembly will use a temporary directory that is deleted when Autocycler helper finishes, with only final files (FASTA, GFA and log) copied out. If you specify a directory with `--dir`, then the assembly will use that directory and it will not be deleted.
+* This is the only subcommand of Autocycler which relies on calling external tools, making it somewhat fragile. I.e. it may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it up to date with the current version of all its dependent assemblers.
+* Not all assemblers require `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
+* Similarly, not all assemblers can make use of `--read_type`, and this parameter will be ignored for assemblers that do not use this information.
+* For assemblers that report per-contig read depth, the `--min_depth_abs` and `--min_depth_rel` options can be used to filter out low-depth contigs. This is especially useful for metagenome assemblers (metaMDBG and Myloasm) which are more likely to include low-depth contigs in their assemblies.
+
+
+
+## Task details
+
+|      Task     |       Assembly method      |     Outputs     | Uses<br>`--read_type`? | Provides<br>per-contig<br>depths? |
+|:-------------:|:--------------------------:|:---------------:|:----------------------:|:---------------------------------:|
+| `genome_size` |            Raven           |       none      |           no           |                                   |
+|     `canu`    |            Canu            |    FASTA, log   |           yes          |                                   |
+|     `flye`    |            Flye            | FASTA, GFA, log |           yes          |                                   |
+|     `lja`     |             LJA            | FASTA, GFA, log |           no           |                                   |
+|   `metamdbg`  |          metaMDBG          |    FASTA, log   |           yes          |                                   |
+|   `miniasm`   |   miniasm+<br>Minipolish   |    FASTA, GFA   |           yes          |                                   |
+|   `myloasm`   |           Myloasm          | FASTA, GFA, log |           yes          |                                   |
+|    `necat`    |            NECAT           |      FASTA      |           no           |                                   |
+|  `nextdenovo` | NextDenovo+ <br>NextPolish |    FASTA, log   |           yes          |                                   |
+| `plassembler` |         Plassembler        | FASTA, GFA, log |           yes          |                                   |
+|    `raven`    |            Raven           |    FASTA, GFA   |           no           |                                   |
+|   `redbean`   |           Redbean          |      FASTA      |           yes          |                                   |
