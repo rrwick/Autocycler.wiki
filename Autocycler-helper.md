@@ -71,17 +71,18 @@ Options:
 
 ## Task details
 
-|      Task     |       Assembly method      |     Outputs     | Uses<br>`--read_type`? | Provides<br>per-contig<br>depths? |
-|:-------------:|:--------------------------:|:---------------:|:----------------------:|:---------------------------------:|
-| `genome_size` |            Raven           |       none      |           no           |                                   |
-|     `canu`    |            Canu            |    FASTA, log   |           yes          |                                   |
-|     `flye`    |            Flye            | FASTA, GFA, log |           yes          |                                   |
-|     `lja`     |             LJA            | FASTA, GFA, log |           no           |                                   |
-|   `metamdbg`  |          metaMDBG          |    FASTA, log   |           yes          |                                   |
-|   `miniasm`   |   miniasm+<br>Minipolish   |    FASTA, GFA   |           yes          |                                   |
-|   `myloasm`   |           Myloasm          | FASTA, GFA, log |           yes          |                                   |
-|    `necat`    |            NECAT           |      FASTA      |           no           |                                   |
-|  `nextdenovo` | NextDenovo+ <br>NextPolish |    FASTA, log   |           yes          |                                   |
-| `plassembler` |         Plassembler        | FASTA, GFA, log |           yes          |                                   |
-|    `raven`    |            Raven           |    FASTA, GFA   |           no           |                                   |
-|   `redbean`   |           Redbean          |      FASTA      |           yes          |                                   |
+|      Task     |       Assembly method      |     Outputs     | Uses<br>`--read_type`? | Provides<br>per-contig<br>depths? | Notes                                                                                            |
+|:-------------:|:--------------------------:|:---------------:|:----------------------:|:---------------------------------:|--------------------------------------------------------------------------------------------------|
+| `genome_size` |            Raven           |       none      |           no           |                n/a                |                                                                                                  |
+|     `canu`    |            Canu            |    FASTA, log   |           yes          |                yes                |                                                                                                  |
+|     `flye`    |            Flye            | FASTA, GFA, log |           yes          |                yes                |                                                                                                  |
+|     `lja`     |             LJA            | FASTA, GFA, log |           no           |                 no                |                                                                                                  |
+|   `metamdbg`  |          metaMDBG          |    FASTA, log   |           yes          |                yes                |                                                                                                  |
+|   `miniasm`   |   miniasm+<br>Minipolish   |    FASTA, GFA   |           yes          |                yes                |                                                                                                  |
+|   `myloasm`   |           Myloasm          | FASTA, GFA, log |           yes          |                yes                |                                                                                                  |
+|    `necat`    |            NECAT           |      FASTA      |           no           |                 no                |                                                                                                  |
+|  `nextdenovo` | NextDenovo+ <br>NextPolish |    FASTA, log   |           yes          |                 no                |                                                                                                  |
+| `plassembler` |         Plassembler        | FASTA, GFA, log |           yes          |                 no                | Requires a database which can be in `$CONDA_PREFIX/plassembler_db` or set with `$PLASSEMBLER_DB` |
+|    `raven`    |            Raven           |    FASTA, GFA   |           no           |                 no                |                                                                                                  |
+|   `redbean`   |           Redbean          |      FASTA      |           yes          |                 no                |                                                                                                  |
+
