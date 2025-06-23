@@ -68,7 +68,7 @@ Options:
 * Similarly, not all assemblers use `--read_type` (see table below), and it is ignored by those that don't.
 * Assemblers that report per-contig read depth (see table below) support filtering with `--min_depth_abs` and `--min_depth_rel`. This is especially useful for metagenome assemblers like metaMDBG and Myloasm.
 * Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the first command receives them.
-* stderr is printed to the terminal, and stdout is printed too, unless used for file output.
+* stderr is printed to the terminal. stdout is printed too, unless used for file output.
 * Output files are overwritten if they already exist.
 * If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
 
