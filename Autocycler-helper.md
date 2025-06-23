@@ -2,25 +2,27 @@
 
 Autocycler helper is a wrapper for various long-read assemblers, providing a consistent command-line interface and standardised outputs. It simplifies scripting and automation by standardising how each assembler is invoked, making it easier to [[generate input assemblies|Generating input assemblies]] for Autocycler. It replaces the helper Bash scripts that were part of Autocycle v0.4.0 and earlier.
 
+This is the only Autocycler subcommand that relies on external tools, making it somewhat fragile. It may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it compatible with current tool versions. As of its initial release (June 2025), it works with the latest versions of all supported tools.
+
 
 
 ## Example commands
 
-Each assembler is run the same way:
+Each assembler is run in the same way:
 ```bash
 autocycler helper canu --reads subsampled_reads/sample_01.fastq --out_prefix canu_01 --threads 16 --genome_size 5.5m
 autocycler helper flye --reads subsampled_reads/sample_01.fastq --out_prefix flye_01 --threads 16 --genome_size 5.5m
 autocycler helper raven --reads subsampled_reads/sample_01.fastq --out_prefix raven_01 --threads 16 --genome_size 5.5m
 ```
 
-This allows assemblers to be called in a Bash loop:
+This allows a Bash loop over assemblers:
 ```bash
 for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; do
     autocycler helper "$assembler" --reads subsampled_reads/sample_01.fastq --out_prefix "$assembler"_01 --threads 16 --genome_size 5.5m
 done
 ```
 
-Autocycler helper can also do [[genome-size estimation]] via Raven, and the value will be printed to stdout:
+Autocycler helper can also [[estimate genome size|Genome-size estimation]] via Raven:
 ```bash
 autocycler helper genome_size --reads ont.fastq.gz --threads 16
 ```
@@ -57,31 +59,30 @@ Options:
 
 ## Notes
 
-* The `genome_size` task is unique: it produces no output files (therefore does not require `--out_prefix`) and prints a number to stdout. All other tasks run an assembler and produce at least one output file.
-* All assemblers produce a FASTA output, which will be saved as `<prefix>.fasta`. If an assembler produces an assembly graph and/or log file, those will be saved as `<prefix>.gfa` and `<prefix>.log`.
-* The output prefix can contain directories, which will be made if needed.
-* By default, each assembly will use a temporary directory that is deleted when Autocycler helper finishes, with only final files (FASTA, GFA and log) copied out. If you specify a directory with `--dir`, then the assembly will use that directory and it will not be deleted.
-* This is the only subcommand of Autocycler which relies on calling external tools, making it somewhat fragile. I.e. it may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it up to date with the current version of all its dependent assemblers.
+* The `genome_size` task is unique: it produces no output files (therefore does not require `--out_prefix`) and prints a number to stdout.
+* All assemblers produce a FASTA file named `<prefix>.fasta`. If available, GFA and log files are saved as `<prefix>.gfa` and `<prefix>.log`.
+* The `--out_prefix` value can include directories, which will be created if they don't exist.
+* By default, a temporary working directory is used and deleted when Autocycler helper finishes. If you provide `--dir`, it will be used instead and not deleted.
 * Some assemblers require a genome size estimate to be provided via `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
-* Similarly, not all assemblers can make use of `--read_type`, and this parameter will be ignored for assemblers that do not use this information.
-* For assemblers that report per-contig read depth (see table below), the `--min_depth_abs` and `--min_depth_rel` options can be used to filter out low-depth contigs. This is especially useful for metagenome assemblers (metaMDBG and Myloasm) which are more likely to include low-depth contigs in their assemblies.
-* Additional arguments can be passed to assemblers using the `--args` option. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For assemblers where there are multiple commands, this only applies to the first command.
-* The stderr of each assembler is redirected to the terminal, so it can be seen as if the tool was run directly. This also applies to stdout except for when the tool uses stdout to produce its output file.
-* When re-run with the same value for `--out_prefix`, Autocycler helper will overwrite existing output files.
-* If an assembler fails or produces an empty result, Autocycler helper will delete any empty FASTA files that result, ensuring that it only produces FASTA files which contain sequence.
+* Similarly, not all assemblers use `--read_type` (see table below), and it is ignored by those that don't.
+* Assemblers that report per-contig read depth (see table below) support filtering with `--min_depth_abs` and `--min_depth_rel`. This is especially useful for metagenome assemblers like metaMDBG and Myloasm.
+* Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the first command receives them.
+* stderr is printed to the terminal, and stdout is printed too, unless used for file output.
+* Output files are overwritten if they already exist.
+* If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
 
 
-|      Task     |      Assembly method      |     Outputs     | Requires<br>`--genome_size`? | Uses<br>`--read_type`? | Per-contig<br>depths? |
-|:-------------:|:-------------------------:|:---------------:|:----------------------------:|:----------------------:|:---------------------:|
-| `genome_size` |           Raven           |       none      |              n/a             |           no           |          n/a          |
-|     `canu`    |            Canu           |    FASTA, log   |              yes             |           yes          |          yes          |
-|     `flye`    |            Flye           | FASTA, GFA, log |              no              |           yes          |          yes          |
-|     `lja`     |            LJA            | FASTA, GFA, log |              no              |           no           |           no          |
-|   `metamdbg`  |          metaMDBG         |    FASTA, log   |              no              |           yes          |          yes          |
-|   `miniasm`   |   miniasm+<br>Minipolish  |    FASTA, GFA   |              no              |           yes          |          yes          |
-|   `myloasm`   |          Myloasm          | FASTA, GFA, log |              no              |           yes          |          yes          |
-|    `necat`    |           NECAT           |      FASTA      |              yes             |           no           |           no          |
-|  `nextdenovo` | NextDenovo+<br>NextPolish |    FASTA, log   |              yes             |           yes          |           no          |
-| `plassembler` |        Plassembler        | FASTA, GFA, log |              no              |           yes          |           no          |
-|    `raven`    |           Raven           |    FASTA, GFA   |              no              |           no           |           no          |
-|   `redbean`   |    wtdbg2+<br>wtpoa-cns   |      FASTA      |              yes             |           yes          |           no          |
+|      Task     |                                             Assembly method                                             |     Outputs     | Requires<br>`--genome_size`? | Uses<br>`--read_type`? | Per-contig<br>depths? |
+|:-------------:|:-------------------------------------------------------------------------------------------------------:|:---------------:|:----------------------------:|:----------------------:|:---------------------:|
+| `genome_size` |                                [Raven](https://github.com/lbcb-sci/raven)                               |       none      |              n/a             |           no           |          n/a          |
+|     `canu`    |                                  [Canu](https://github.com/marbl/canu)                                  |    FASTA, log   |              yes             |           yes          |          yes          |
+|     `flye`    |                               [Flye](https://github.com/mikolmogorov/Flye)                              | FASTA, GFA, log |              no              |           yes          |          yes          |
+|     `lja`     |                               [LJA](https://github.com/AntonBankevich/LJA)                              | FASTA, GFA, log |              no              |           no           |           no          |
+|   `metamdbg`  |                         [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)                         |    FASTA, log   |              no              |           yes          |          yes          |
+|   `miniasm`   |     [miniasm](https://github.com/lh3/miniasm)+<br>[Minipolish](https://github.com/rrwick/Minipolish)    |    FASTA, GFA   |              no              |           yes          |          yes          |
+|   `myloasm`   |                           [Myloasm](https://github.com/bluenote-1577/myloasm)                           | FASTA, GFA, log |              no              |           yes          |          yes          |
+|    `necat`    |                              [NECAT](https://github.com/xiaochuanle/NECAT)                              |      FASTA      |              yes             |           no           |           no          |
+|  `nextdenovo` | [NextDenovo](https://github.com/Nextomics/NextDenovo)+<br>[NextPolish](github.com/Nextomics/NextPolish) |    FASTA, log   |              yes             |           yes          |           no          |
+| `plassembler` |                         [Plassembler](https://github.com/gbouras13/plassembler)                         | FASTA, GFA, log |              no              |           yes          |           no          |
+|    `raven`    |                                [Raven](https://github.com/lbcb-sci/raven)                               |    FASTA, GFA   |              no              |           no           |           no          |
+|   `redbean`   |                        [wtdbg2+<br>wtpoa-cns](https://github.com/ruanjue/wtdbg2)                        |      FASTA      |              yes             |           yes          |           no          |
