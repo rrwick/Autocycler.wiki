@@ -129,16 +129,59 @@ Options:
 * Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`.
 * Uses different all-vs-all minimap2 settings for different read types: ONT R9 → `-x ava-ont`, ONT R10 → `-k19 -Xw7 -e0 -m100`, PacBio CLR → `-x ava-pb`, PacBio HiFi → `-k23 -Xw11 -e0 -m100`. Minimap2 does not have all-vs-all presets for ONT R10 or PacBio HiFi reads, so those settings were gotten from some experimentation and some guesswork.
 * Uses different read-to-reference minimap2 settings for different read types: ONT R9 → `-x map-ont`, ONT R10 → `-x lr:hq`, PacBio CLR → `-x map-pb`, PacBio HiFi → `-x map-hifi`.
+* Requires Minipolish v0.2.0 (or later).
 * The `--args` option applies only to `miniasm`, i.e. it's not possible to pass extra arguments to Minipolish.
 
 
 ### `myloasm`
+
+* Runs a [Myloasm](https://github.com/bluenote-1577/myloasm) assembly.
+* Required CLI commands: `myloasm`
+* Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
+* Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`.
+* Uses the `--nano-r10` flag for ONT R10 reads and the `--hifi` flag for PacBio HiFi reads.
+* Unlikely to work well (or at all) for PacBio CLR or ONT R9 reads.
+
+
 ### `necat`
+
+* Runs a [NECAT](https://github.com/xiaochuanle/NECAT) assembly.
+* Required CLI commands: `necat` or `necat.pl`
+* Output: `<prefix>.fasta`
+* Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
+* Uses the same config for all read types, so `--read_type` will have no effect.
+
+
 ### `nextdenovo`
+
+* Runs a [NextDenovo](https://github.com/Nextomics/NextDenovo) assembly followed by [NextPolish](https://github.com/Nextomics/NextPolish) polishing.
+* Required CLI commands: `nextDenovo`, `nextPolish`
+* Output: `<prefix>.fasta`, `<prefix>.log`
+* Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
+
+
 ### `plassembler`
+
+* Runs a plasmid-only [Plassembler](https://github.com/gbouras13/plassembler) assembly.
+* Required CLI commands: `plassembler`
+* Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
+* Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
+
+
 ### `raven`
+
+* Runs a [Raven](https://github.com/lbcb-sci/raven) assembly.
+* Required CLI commands: `raven`
+* Output: `<prefix>.fasta`, `<prefix>.gfa`
+* Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
+
+
 ### `redbean`
 
+* Runs a [Redbean](https://github.com/ruanjue/wtdbg2) (a.k.a. wtdbg2) assembly.
+* Required CLI commands: `wtdbg2`, `wtpoa-cns`
+* Output: `<prefix>.fasta`
+* Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
 
 
 
