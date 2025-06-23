@@ -88,10 +88,7 @@ Options:
 * Output: `<prefix>.fasta`, `<prefix>.log`
 * Requires `--genome_size`.
 * Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`.
-* Uses different input flag for different read types:
-  * ONT R9 or ONT R10 → `-nanopore`
-  * PacBio CLR → `-pacbio`
-  * PacBio HiFi → `-pacbio-hifi`
+* Uses different input flag for different read types: ONT R9 or ONT R10 → `-nanopore`, PacBio CLR → `-pacbio`, PacBio HiFi → `-pacbio-hifi`
 
 
 ### `flye`
@@ -100,11 +97,7 @@ Options:
 * Required CLI commands: `flye`
 * Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
 * Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`.
-* Uses different input flag for different read types:
-  * ONT R9 → `--nano-raw`
-  * ONT R10 → `--nano-hq`
-  * PacBio CLR → `--pacbio-raw`
-  * PacBio HiFi → `--pacbio-hifi`
+* Uses different input flag for different read types: ONT R9 → `--nano-raw`, ONT R10 → `--nano-hq`, PacBio CLR → `--pacbio-raw`, PacBio HiFi → `--pacbio-hifi`
 
 
 ### `lja`
@@ -113,6 +106,7 @@ Options:
 * Required CLI commands: `lja`
 * Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
 * Does not have per-contig depths, so `--min_depth_abs` and `--min_depth_rel` will have no effect.
+* Uses the same command for all read types, so `--read_type` will have no effect.
 * While advertised as an assembler for PacBio HiFi reads, LJA may also work for high-quality ONT reads (R10 with sup basecalling).
 * Unlikely to work well (or at all) for PacBio CLR or ONT R9 reads.
 
@@ -123,9 +117,7 @@ Options:
 * Required CLI commands: `metaMDBG`
 * Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
 * Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`. Since metaMDBG is a metagenome assembler, it is prone to including low-depth contig, so using a depth filter (e.g. `--min_depth_rel 0.1` is recommended for isolate genomes.
-* Uses different input flag for different read types:
-  * ONT R9, ONT R10 or PacBio CLR → `--in-ont`
-  * PacBio HiFi → `--in-hifi`
+* Uses different input flag for different read types: ONT R9, ONT R10 or PacBio CLR → `--in-ont`, PacBio HiFi → `--in-hifi`
 * Unlikely to work well (or at all) for PacBio CLR or ONT R9 reads.
 
 
@@ -135,6 +127,8 @@ Options:
 * Required CLI commands: `miniasm`, `minipolish`, `minimap2`, `racon`
 * Output: `<prefix>.fasta`, `<prefix>.gfa`, `<prefix>.log`
 * Has per-contig depths, so will work with `--min_depth_abs` and `--min_depth_rel`.
+* Uses different all-vs-all minimap2 settings for different read types: ONT R9 → `-x ava-ont`, ONT R10 → `-k19 -Xw7 -e0 -m100`, PacBio CLR → `-x ava-pb`, PacBio HiFi → `-k23 -Xw11 -e0 -m100`. Minimap2 does not have all-vs-all presets for ONT R10 or PacBio HiFi reads, so those settings were gotten from some experimentation and some guesswork.
+* Uses different read-to-reference minimap2 settings for different read types: ONT R9 → `-x map-ont`, ONT R10 → `-x lr:hq`, PacBio CLR → `-x map-pb`, PacBio HiFi → `-x map-hifi`.
 * The `--args` option applies only to `miniasm`, i.e. it's not possible to pass extra arguments to Minipolish.
 
 
