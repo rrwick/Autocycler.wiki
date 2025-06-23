@@ -65,8 +65,8 @@ Options:
 * Some assemblers require a genome size estimate to be provided via `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
 * Similarly, not all assemblers can make use of `--read_type`, and this parameter will be ignored for assemblers that do not use this information.
 * For assemblers that report per-contig read depth (see table below), the `--min_depth_abs` and `--min_depth_rel` options can be used to filter out low-depth contigs. This is especially useful for metagenome assemblers (metaMDBG and Myloasm) which are more likely to include low-depth contigs in their assemblies.
-* Additional arguments can be passed to assemblers using the `--args` option. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For assemblers where there are multiple commands, this only applies to one of the commands.
-* The stderr of each assembler is redirected to the terminal, so it can be seen as if the tool was run directly. This also applies to stdout except for when the tool uses stdout for its assembly.
+* Additional arguments can be passed to assemblers using the `--args` option. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For assemblers where there are multiple commands, this only applies to the first command.
+* The stderr of each assembler is redirected to the terminal, so it can be seen as if the tool was run directly. This also applies to stdout except for when the tool uses stdout to produce its output file.
 * When re-run with the same value for `--out_prefix`, Autocycler helper will overwrite existing output files.
 * If an assembler fails or produces an empty result, Autocycler helper will delete any empty FASTA files that result, ensuring that it only produces FASTA files which contain sequence.
 
