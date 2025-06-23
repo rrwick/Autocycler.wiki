@@ -72,18 +72,17 @@ Options:
 * Output files are overwritten if they already exist.
 * If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
 
-
-|      Task     |                                             Assembly method                                             |     Outputs     | Requires<br>`--genome_size`? | Uses<br>`--read_type`? | Per-contig<br>depths? |
-|:-------------:|:-------------------------------------------------------------------------------------------------------:|:---------------:|:----------------------------:|:----------------------:|:---------------------:|
-| `genome_size` |                                [Raven](https://github.com/lbcb-sci/raven)                               |       none      |              n/a             |           no           |          n/a          |
-|     `canu`    |                                  [Canu](https://github.com/marbl/canu)                                  |    FASTA, log   |              yes             |           yes          |          yes          |
-|     `flye`    |                               [Flye](https://github.com/mikolmogorov/Flye)                              | FASTA, GFA, log |              no              |           yes          |          yes          |
-|     `lja`     |                               [LJA](https://github.com/AntonBankevich/LJA)                              | FASTA, GFA, log |              no              |           no           |           no          |
-|   `metamdbg`  |                         [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)                         |    FASTA, log   |              no              |           yes          |          yes          |
-|   `miniasm`   |     [miniasm](https://github.com/lh3/miniasm)+<br>[Minipolish](https://github.com/rrwick/Minipolish)    |    FASTA, GFA   |              no              |           yes          |          yes          |
-|   `myloasm`   |                           [Myloasm](https://github.com/bluenote-1577/myloasm)                           | FASTA, GFA, log |              no              |           yes          |          yes          |
-|    `necat`    |                              [NECAT](https://github.com/xiaochuanle/NECAT)                              |      FASTA      |              yes             |           no           |           no          |
-|  `nextdenovo` | [NextDenovo](https://github.com/Nextomics/NextDenovo)+<br>[NextPolish](github.com/Nextomics/NextPolish) |    FASTA, log   |              yes             |           yes          |           no          |
-| `plassembler` |                         [Plassembler](https://github.com/gbouras13/plassembler)                         | FASTA, GFA, log |              no              |           yes          |           no          |
-|    `raven`    |                                [Raven](https://github.com/lbcb-sci/raven)                               |    FASTA, GFA   |              no              |           no           |           no          |
-|   `redbean`   |                        [wtdbg2+<br>wtpoa-cns](https://github.com/ruanjue/wtdbg2)                        |      FASTA      |              yes             |           yes          |           no          |
+|      Task     |                                                 Assembly method                                                 |     Outputs     | Requires<br>`--genome_size`? | Uses<br>`--read_type`? | Per-contig<br>depths? |
+|:-------------:|:---------------------------------------------------------------------------------------------------------------:|:---------------:|:----------------------------:|:----------------------:|:---------------------:|
+| `genome_size` |                                    [Raven](https://github.com/lbcb-sci/raven)                                   |       none      |              n/a             |           no           |          n/a          |
+|     `canu`    |                                      [Canu](https://github.com/marbl/canu)                                      |    FASTA, log   |              yes             |           yes          |          yes          |
+|     `flye`    |                                   [Flye](https://github.com/mikolmogorov/Flye)                                  | FASTA, GFA, log |              no              |           yes          |          yes          |
+|     `lja`     |                                   [LJA](https://github.com/AntonBankevich/LJA)                                  | FASTA, GFA, log |              no              |           no           |           no          |
+|   `metamdbg`  |                             [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)                             |    FASTA, log   |              no              |           yes          |          yes          |
+|   `miniasm`   |         [miniasm](https://github.com/lh3/miniasm)+<br>[Minipolish](https://github.com/rrwick/Minipolish)        |    FASTA, GFA   |              no              |           yes          |          yes          |
+|   `myloasm`   |                               [Myloasm](https://github.com/bluenote-1577/myloasm)                               | FASTA, GFA, log |              no              |           yes          |          yes          |
+|    `necat`    |                                  [NECAT](https://github.com/xiaochuanle/NECAT)                                  |      FASTA      |              yes             |           no           |           no          |
+|  `nextdenovo` | [NextDenovo](https://github.com/Nextomics/NextDenovo)+<br>[NextPolish](https://github.com/Nextomics/NextPolish) |    FASTA, log   |              yes             |           yes          |           no          |
+| `plassembler` |                             [Plassembler](https://github.com/gbouras13/plassembler)                             | FASTA, GFA, log |              no              |           yes          |           no          |
+|    `raven`    |                                    [Raven](https://github.com/lbcb-sci/raven)                                   |    FASTA, GFA   |              no              |           no           |           no          |
+|   `redbean`   |                            [wtdbg2+<br>wtpoa-cns](https://github.com/ruanjue/wtdbg2)                            |      FASTA      |              yes             |           yes          |           no          |
