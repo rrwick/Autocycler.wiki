@@ -1,6 +1,6 @@
 ## Basics
 
-Autocycler helper is a wrapper for various long-read assemblers, providing a consistent command-line interface and standardised outputs. It simplifies scripting and automation by standardising how each assembler is invoked, making it easier to [[generate input assemblies|Generating input assemblies]] for Autocycler. It replaces the helper Bash scripts that were part of Autocycle v0.4.0 and earlier.
+Autocycler helper is a wrapper for various long-read assemblers, providing a consistent command-line interface and standardised outputs. It is an optional tool: not required for running Autocycler, but helpful for scripting and automation. By standardising how each assembler is invoked, it simplifies the process of [[generating input assemblies|Generating input assemblies]]. It replaces the helper Bash scripts used in Autocycler v0.4.0 and earlier.
 
 This is the only Autocycler subcommand that relies on external tools, making it somewhat fragile. It may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it compatible with current tool versions. As of its initial release (June 2025), it works with the latest versions of all supported tools.
 
@@ -47,9 +47,9 @@ Options:
   -d, --dir <DIR>                      Working directory [default: use a temporary directory]
       --read_type <READ_TYPE>          Read type [default: ont_r10] [possible values: ont_r9, ont_r10,
                                        pacbio_clr, pacbio_hifi]
-      --min_depth_abs <MIN_DEPTH_ABS>  Exclude contigs with a depth below this value
-      --min_depth_rel <MIN_DEPTH_REL>  Exclude contigs with a depth below this fraction of the longet
-                                       contig's depth
+      --min_depth_abs <MIN_DEPTH_ABS>  Exclude contigs with read depth less than this absolute value
+      --min_depth_rel <MIN_DEPTH_REL>  Exclude contigs with read depth less than this fraction of the
+                                       longest contig's depth
       --args <ARGS>...                 Additional arguments for the task
   -h, --help                           Print help
   -V, --version                        Print version
