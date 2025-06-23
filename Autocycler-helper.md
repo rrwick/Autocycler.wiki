@@ -4,7 +4,6 @@ Autocycler helper is a wrapper for various long-read assemblers, providing a con
 
 
 
-
 ## Example commands
 
 Each assembler is run the same way:
@@ -19,12 +18,11 @@ This allows assemblers to be called in a Bash loop:
 for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; do
     autocycler helper "$assembler" --reads subsampled_reads/sample_01.fastq --out_prefix "$assembler"_01 --threads 16 --genome_size 5.5m
 done
-
 ```
 
-Autocycler helper can also do [[genome-size estimation]] via Raven  – the size will be printed to stdout:
+Autocycler helper can also do [[genome-size estimation]] via Raven, and the value will be printed to stdout:
 ```bash
-autocycler helper genome_size --reads subsampled_reads/sample_01.fastq --threads 16
+autocycler helper genome_size --reads ont.fastq.gz --threads 16
 ```
 
 
@@ -64,7 +62,7 @@ Options:
 * The output prefix can contain directories, which will be made if needed.
 * By default, each assembly will use a temporary directory that is deleted when Autocycler helper finishes, with only final files (FASTA, GFA and log) copied out. If you specify a directory with `--dir`, then the assembly will use that directory and it will not be deleted.
 * This is the only subcommand of Autocycler which relies on calling external tools, making it somewhat fragile. I.e. it may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it up to date with the current version of all its dependent assemblers.
-* Not all assemblers require `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
+* Some assemblers require a genome size estimate to be provided via `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
 * Similarly, not all assemblers can make use of `--read_type`, and this parameter will be ignored for assemblers that do not use this information.
 * For assemblers that report per-contig read depth (see table below), the `--min_depth_abs` and `--min_depth_rel` options can be used to filter out low-depth contigs. This is especially useful for metagenome assemblers (metaMDBG and Myloasm) which are more likely to include low-depth contigs in their assemblies.
 * Additional arguments can be passed to assemblers using the `--args` option. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For assemblers where there are multiple commands, this only applies to one of the commands.
