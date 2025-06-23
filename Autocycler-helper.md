@@ -62,12 +62,13 @@ Options:
 * The `genome_size` task is unique: it produces no output files (therefore does not require `--out_prefix`) and prints a number to stdout.
 * All assemblers produce a FASTA file named `<prefix>.fasta`. If available, GFA and log files are saved as `<prefix>.gfa` and `<prefix>.log`.
 * The `--out_prefix` value can include directories, which will be created if they don't exist.
-* All assemblers work with ONT R10 and PacBio HiFi reads. Some (LJA, Myloasm and metaMDBG) may work poorly or not at all with ONT R9 or PacBio CLR reads due to their lower accuracy.
 * By default, a temporary working directory is used and deleted when Autocycler helper finishes. If you provide `--dir`, it will be used instead and not deleted.
 * Some assemblers require a genome size estimate to be provided via `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
 * Similarly, not all assemblers use `--read_type` (see table below), and it is ignored by those that don't.
 * Assemblers that report per-contig read depth (see table below) support filtering with `--min_depth_abs` and `--min_depth_rel`. This is especially useful for metagenome assemblers like metaMDBG and Myloasm.
+* All assemblers work with ONT R10 and PacBio HiFi reads. Some (LJA, Myloasm and metaMDBG) may work poorly or not at all with ONT R9 or PacBio CLR reads due to their lower accuracy.
 * Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the first command receives them.
+* For Canu assemblies, additional processing is applied: contigs labelled as 'bubble' or 'repeat' are removed, and circular contigs are trimmed to remove their start-end overlap.
 * stderr is printed to the terminal. stdout is printed too, unless used for file output.
 * Output files are overwritten if they already exist.
 * If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
