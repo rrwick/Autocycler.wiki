@@ -45,7 +45,7 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 ## Installing everything (Autocycler + long-read assemblers)
 
-There's no one-size-fits-all method for installing Autocycler along with all the long-read assemblers it supports – different users and systems have different needs. That's why this repo doesn't prescribe a single installation approach. Instead, the [pipelines](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory provides several options for creating a working environment. If you have your own setup that works well, contributions are welcome via pull request!
+There's no one-size-fits-all method for installing Autocycler along with all the long-read assemblers it supports – different users and systems have different needs. That's why this repo doesn't prescribe a single installation approach. Instead, the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory provides several options for creating a working environment. If you have your own setup that works well, contributions to the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory are welcome via pull request!
 
 Available options:
 * [Conda environment file by Ryan Wick](https://github.com/rrwick/Autocycler/tree/main/pipelines/Conda_environment_file_by_Ryan_Wick): installs Autocycler and assemblers into a single conda environment.
