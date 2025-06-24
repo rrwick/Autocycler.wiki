@@ -25,7 +25,7 @@ autocycler subsample --reads reads.fastq.gz --out_dir subsampled_reads --genome_
 mkdir assemblies
 for assembler in flye miniasm raven; do
     for i in 01 02 03 04; do
-        "$assembler".sh subsampled_reads/sample_"$i".fastq assemblies/"$assembler"_"$i" "$threads" "$genome_size"
+        autocycler helper "$assembler" --reads subsampled_reads/sample_"$i".fastq --out_prefix assemblies/"$assembler"_"$i" --threads "$threads" --genome_size "$genome_size"
     done
 done
 rm subsampled_reads/*.fastq
