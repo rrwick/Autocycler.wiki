@@ -1,8 +1,4 @@
-The following commands can be run without any human intervention.
-
-In addition to Autocycler, these commands use some of the helper scripts. See [[Generating input assemblies]] and [[Genome size estimation]] for more details.
-
-For more details on each step in the process, see the corresponding wiki pages.
+The following commands can be run without any human intervention. For more details on each step in the process, see the corresponding wiki pages.
 
 ```bash
 reads=ont.fastq.gz  # your read set goes here
