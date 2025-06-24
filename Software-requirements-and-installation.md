@@ -43,18 +43,11 @@ You'll find the freshly built executable in `target/release/autocycler`, which y
 
 
 
-## Installing everything (Autocycler + long-read assemblers) via conda
+## Installing everything (Autocycler + long-read assemblers)
 
-The Autocycler repo contains a [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory with a conda environment file for installing Autocycler plus commonly-used long-read assemblers: [Canu](https://github.com/marbl/canu), [Flye](https://github.com/mikolmogorov/Flye), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [miniasm](https://github.com/lh3/miniasm)+[Minipolish](https://github.com/rrwick/Minipolish), [NECAT](https://github.com/xiaochuanle/NECAT), [NextDenovo](https://github.com/Nextomics/NextDenovo)+[NextPolish](https://github.com/Nextomics/NextPolish), [Plassembler](https://github.com/gbouras13/plassembler), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2).
+There's no one-size-fits-all method for installing Autocycler along with all the long-read assemblers it supports – different users and systems have different needs. That's why this repo doesn't prescribe a single installation approach. Instead, the [pipelines](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory provides several options for creating a working environment. If you have your own setup that works well, contributions are welcome via pull request!
 
-To create a conda environment with Autocycler and these assemblers, run this from the [`scripts`](https://github.com/rrwick/Autocycler/tree/main/scripts) directory:
-```bash
-conda env create --file environment.yml --name autocycler 
-conda activate autocycler
-plassembler download -d "$CONDA_PREFIX"/plassembler_db  # download plassembler_db
-```
-
-Notes:
-* Depending on your platform, not all of these assemblers may be available, in which case you might encounter a `PackagesNotFoundError` error or something similar. If this happens, you can delete (or comment out) the relevant lines of `environment.yml` and try again.
-* Autocycler does not require any specific assemblers to work, just a range of different assemblers – see the [[Generating input assemblies]] page for more information.
-* You can use `mamba` instead of `conda` in the installation command if you have [mamba](https://mamba.readthedocs.io/en/latest) installed, and it will probably be faster.
+Available options:
+* [Conda environment file by Ryan Wick](https://github.com/rrwick/Autocycler/tree/main/pipelines/Conda_environment_file_by_Ryan_Wick): installs Autocycler and assemblers into a single conda environment.
+* [Dockerfile by Ryan Wick](https://github.com/rrwick/Autocycler/tree/main/pipelines/Dockerfile_by_Ryan_Wick): builds a container with Autocycler and all assemblers in one environment.
+* [Dockerfile by Thomas Roder](https://github.com/rrwick/Autocycler/tree/main/pipelines/Dockerfile_by_Thomas_Roder): builds a container with Autocycler and each assembler in its own environment.
