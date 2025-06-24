@@ -75,7 +75,7 @@ Options:
 * Output files are overwritten if they already exist.
 * If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
 
-|      Task     |                                                 Assembly method                                                 |     Outputs     | Requires<br>`--genome_size`? | Uses<br>`--read_type`? | Per-contig<br>depths? |
+|      Task     |                                                 Assembly method                                                 |     Outputs     | Requires<br>`‑‑genome_size`? | Uses<br>`‑‑read_type`? | Per-contig<br>depths? |
 |:-------------:|:---------------------------------------------------------------------------------------------------------------:|:---------------:|:----------------------------:|:----------------------:|:---------------------:|
 | `genome_size` |                                    [Raven](https://github.com/lbcb-sci/raven)                                   |       none      |              n/a             |           no           |          n/a          |
 |     `canu`    |                                      [Canu](https://github.com/marbl/canu)                                      |    FASTA, log   |              yes             |           yes          |          yes          |
