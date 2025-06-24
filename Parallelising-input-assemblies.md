@@ -53,6 +53,6 @@ done
 Some notes on the above commands:
 * Additional `sbatch` flags (e.g. `--partition`, `--qos`, etc.) may be necessary, depending on the configuration of your cluster.
 * The above commands separate each assembler to allow for customising the resource requirements. For example, Canu is more resource intensive, so it can be granted a longer wall time and more memory than other assemblers.
-* The above commands assume that the assemblers and helper scripts are available in the `PATH` variable for the running jobs. Depending on the system setup, it may be necessary to activate the environment (e.g. `conda activate autocycler`) at the start of the wrapped command.
+* The above commands assume that the assemblers are available in the `PATH` variable for the running jobs. Depending on the system setup, it may be necessary to activate the environment (e.g. `conda activate autocycler`) at the start of the wrapped command.
   * For example: `sbatch --job-name=canu_"$i" --time=12:00:00 --ntasks=1 --mem=128000 --cpus-per-task=16 --wrap "conda activate autocycler && autocycler helper canu --reads subsampled_reads/sample_$i.fastq --out_prefix assemblies/canu_$i --threads $threads --genome_size $genome_size"`
 * Tools such as [`squeue`](https://slurm.schedmd.com/squeue.html), [`sacct`](https://slurm.schedmd.com/sacct.html) and [`scancel`](https://slurm.schedmd.com/scancel.html) can be used to monitor and control SLURM jobs.
