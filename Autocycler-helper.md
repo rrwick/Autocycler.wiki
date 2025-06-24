@@ -69,6 +69,7 @@ Options:
 * All assemblers work with ONT R10 and PacBio HiFi reads. Some (LJA, Myloasm and metaMDBG) may work poorly or not at all with ONT R9 or PacBio CLR reads due to their lower accuracy.
 * Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the first command receives them.
 * For Canu assemblies, additional processing is applied: contigs labelled as 'bubble' or 'repeat' are removed, and circular contigs are trimmed to remove their start-end overlap.
+* Plassembler requires a database which can be in `$CONDA_PREFIX/plassembler_db` or set with `$PLASSEMBLER_DB`.
 * Circular Plassembler contigs are randomly reoriented because Autocycler benefits when circular sequences have different starting points, unlike Plassembler which standardises them.
 * stderr is printed to the terminal. stdout is printed too, unless used for file output.
 * Output files are overwritten if they already exist.
