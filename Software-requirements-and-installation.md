@@ -51,7 +51,6 @@ To create a conda environment with Autocycler and these assemblers, run this fro
 ```bash
 conda env create --file environment.yml --name autocycler 
 conda activate autocycler
-cp *.py *.sh "$CONDA_PREFIX"/bin  # copy assembly helper scripts into conda env
 plassembler download -d "$CONDA_PREFIX"/plassembler_db  # download plassembler_db
 ```
 
