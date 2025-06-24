@@ -4,7 +4,7 @@ When running [[Autocycler subsample]] and [[Generating input assemblies]], you'l
 ### Methods
 
 1. **Assemble your reads and measure the assembly size**<br>
-[Raven](https://github.com/lbcb-sci/raven) is a fast assembler well-suited for this purpose. To streamline the process, use the `genome_size_raven.sh` helper script, located in Autocycler's [scripts](https://github.com/rrwick/Autocycler/tree/main/scripts) directory.
+[Raven](https://github.com/lbcb-sci/raven) is a fast assembler well-suited for this purpose. To streamline the process, use the [[Autocycler helper]] command.
 
 2. **Use the [LRGE](https://github.com/mbhall88/lrge) tool**<br>
 LRGE estimates genome size directly from reads and is straightforward to run without requiring a helper script.
@@ -16,7 +16,7 @@ LRGE estimates genome size directly from reads and is straightforward to run wit
 reads=ont.fastq.gz  # your read set goes here
 threads=16  # set as appropriate for your system
 
-genome_size=$(genome_size_raven.sh "$reads" "$threads")
+genome_size=$(autocycler helper genome_size --reads "$reads" --threads "$threads")
 # OR
 genome_size=$(lrge -t "$threads" "$reads")
 ```
