@@ -7,14 +7,14 @@ This page follows the same steps as the [[Fully Automated Assembly]] page but ad
 ```bash
 reads=ont.fastq.gz  # your read set goes here
 threads=16  # set as appropriate for your system (no more than 128)
-genome_size=$(genome_size_raven.sh "$reads" "$threads")  # can set this manually if you know the value
+genome_size=$(autocycler helper genome_size --reads "$reads" --threads "$threads")  # can set this manually if you know the value
 
 autocycler subsample --reads "$reads" --out_dir subsampled_reads --genome_size "$genome_size"
 
 mkdir assemblies
 for assembler in canu flye miniasm necat nextdenovo raven; do
     for i in 01 02 03 04; do
-        "$assembler".sh subsampled_reads/sample_"$i".fastq assemblies/"$assembler"_"$i" "$threads" "$genome_size"
+        autocycler helper "$assembler" --reads subsampled_reads/sample_"$i".fastq --out_prefix assemblies/"$assembler"_"$i" --threads "$threads" --genome_size "$genome_size"
     done
 done
 
