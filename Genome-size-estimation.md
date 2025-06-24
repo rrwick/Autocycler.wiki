@@ -7,7 +7,7 @@ When running [[Autocycler subsample]] and [[Generating input assemblies]], you'l
 [Raven](https://github.com/lbcb-sci/raven) is a fast assembler well-suited for this purpose. To streamline the process, use the [[Autocycler helper]] command.
 
 2. **Use the [LRGE](https://github.com/mbhall88/lrge) tool**<br>
-LRGE estimates genome size directly from reads and is straightforward to run without requiring a helper script.
+LRGE estimates genome size directly from reads and is straightforward to run on its own.
 
 
 ### Example commands
