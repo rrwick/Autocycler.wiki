@@ -31,6 +31,7 @@
 * [[Autocycler clean]]
 * [[Autocycler decompress]]
 * [[Autocycler dotplot]]
+* [[Autocycler helper]]
 * [[Autocycler table]]
 * [[Autocycler gfa2fasta]]
 
