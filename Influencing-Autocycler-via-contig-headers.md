@@ -53,3 +53,9 @@ This affects the [[Autocycler resolve]] step. During consensus generation, Autoc
 * This raises the number of votes for `A`×14 to 8, causing the consensus to become `A`×14.
 
 This is also used in my [full Autocycler pipeline](https://github.com/rrwick/Autocycler/tree/main/pipelines/Automated_Autocycler_Bash_script_by_Ryan_Wick), which assigns a consensus weight of 2 to contigs from Flye and Canu, as those tools tend to produce higher sequence accuracy than other long-read assemblers.
+
+
+
+## Ignored
+
+To ignore a contig, include `Autocycler_ingore` (case insensitive) in its FASTA header. This affects the [[Autocycler compress]] step. Ignored contigs will not be included in the De Bruijn graph and therefore excluded from the rest of the Autocycler pipeline.
