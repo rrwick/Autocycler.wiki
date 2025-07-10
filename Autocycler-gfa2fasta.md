@@ -11,7 +11,7 @@ Example FASTA header: `>1 length=2885786 circular=true`
 ## Example command
 
 ```bash
-autocycler clean -i autocycler.gfa -o autocycler.fasta
+autocycler gfa2fasta -i autocycler.gfa -o autocycler.fasta
 ```
 
 
