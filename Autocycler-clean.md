@@ -23,7 +23,7 @@ Options:
   -i, --in_gfa <IN_GFA>        Autocycler GFA file (required)
   -o, --out_gfa <OUT_GFA>      Output GFA file (required)
   -r, --remove <REMOVE>        Tig numbers to remove from the input graph
-  -d, --duplicate <DUPLICATE>  Tig numbers to duplication in the input graph
+  -d, --duplicate <DUPLICATE>  Tig numbers to duplicate in the input graph
   -h, --help                   Print help
   -V, --version                Print version
 ```
