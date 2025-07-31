@@ -28,7 +28,7 @@ These commands assume that [[Autocycler subsample]] was run with the default val
 
 * Autocycler itself is relatively quick to run, so this step (generating input assemblies) will be the slowest step of a full Autocycler assembly. While the above commands are written to run in serial (one after another), the input assemblies can be [[generated in parallel|Parallelising input assemblies]] to save time, if you have the computational resources to do so.
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate, but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
-* In my experience, [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. Re-running with a different thread count often allows it to complete successfully.
+* In my experience, [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. This is usually not a problem (as there are plenty of other input assemblies), but re-running with a different thread count often allows it to complete successfully.
 * Assemblies made by [Plassembler](https://github.com/gbouras13/plassembler) will only include plasmids (i.e. will exclude the chromosome). Using its assembler with Autocycler can improve the recovery of small plasmids, which other long-read assemblers often struggle with. Note that Plassembler [requires a database](https://github.com/gbouras13/plassembler#running-plassembler) in order to run.
 
 
