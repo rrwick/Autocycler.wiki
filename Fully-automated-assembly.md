@@ -10,7 +10,7 @@ autocycler subsample --reads "$reads" --out_dir subsampled_reads --genome_size "
 
 # Step 2: assemble each subsampled file
 mkdir assemblies
-for assembler in canu flye miniasm necat nextdenovo raven; do
+for assembler in canu flye metamdbg miniasm necat nextdenovo raven; do
     for i in 01 02 03 04; do
         autocycler helper "$assembler" --reads subsampled_reads/sample_"$i".fastq --out_prefix assemblies/"$assembler"_"$i" --threads "$threads" --genome_size "$genome_size"
     done
