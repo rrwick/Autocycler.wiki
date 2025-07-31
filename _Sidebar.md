@@ -6,6 +6,7 @@
 
 ## Quick start
 
+* [[Very quick start]]
 * [[Fully automated assembly]]
 * [[Manually curated assembly]]
 * [[Demo dataset]]
