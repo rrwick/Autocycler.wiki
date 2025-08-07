@@ -43,9 +43,9 @@ Further information about polishing is available in these papers:
 Autocycler was designed as a faster and automated successor to Trycycler. Both tools perform the same task: combining multiple alternative assemblies of the same genome into a clean consensus assembly. Here are some key differences:
 * Trycycler is human-guided and almost always requires user intervention to complete. Autocycler is automated but still allows for human intervention when needed. For many genomes, Autocycler can complete without intervention.
 * Both tools produce similar results, but Autocycler is generally easier to use.
-* Trycycler is slower because it is written in Python and includes steps that align all the reads, which can be time-intensive. Autocycler is faster, being written in Rust and avoiding read alignments.
+* Trycycler is slower because it is written in Python and includes sequence alignment in some steps, which can be time-intensive. Autocycler is faster, being written in Rust and avoiding sequence alignment.
 
-For most users, Autocycler is likely the better choice!
+For most users, Autocycler is the better choice!
 
 
 
