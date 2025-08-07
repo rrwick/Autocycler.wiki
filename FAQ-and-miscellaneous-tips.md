@@ -16,13 +16,17 @@
 
 ## Does Autocycler include an assembly pipeline?
 
-No, Autocycler does not include an assembly pipeline. The documentation provides example commands to run in Bash, but further optimisation is left to the user. The ideal approach will depend on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
+Autocycler itself does not include a full assembly pipeline. The ideal approach will depend on your computational environment and requirements. For example, some users may need to use job schedulers like [SLURM](https://slurm.schedmd.com/documentation.html), while others might use workflow managers such as [Nextflow](https://www.nextflow.io) or [Snakemake](https://snakemake.readthedocs.io/en/stable).
+
+However, I have added the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory to the Autocycler repository to gather such resources. It includes a [Bash-based pipeline created by myself](https://github.com/rrwick/Autocycler/tree/main/pipelines/Automated_Autocycler_Bash_script_by_Ryan_Wick) and pipelines submitted by others.
 
 If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
 * The most time-consuming step in an Autocycler workflow is the creation of input assemblies, which can be carried out in parallel.
-* The choice of input assemblers is up to you, and there can be a speed-vs-quality tradeoff: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
+* The choice of input assemblers is up to you, and there can be a speed-vs-quality trade-off: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
 * I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
 * If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each isolate assembled.
+* You are welcome to create a pull request to add your creation to the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory so others can use it. See that page for some basic contribution guidelines.
+
 
 
 
