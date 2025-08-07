@@ -30,6 +30,7 @@ These commands assume that [[Autocycler subsample]] was run with the default val
 * [Canu](https://github.com/marbl/canu) assemblies can be very accurate, but it often takes much longer to run than other assemblers. I recommend using Canu if you have the time and computational resources, but you may wish to exclude it for performance reasons.
 * In my experience, [NECAT](https://github.com/xiaochuanle/NECAT) can sometimes crash and fail to produce an assembly. This is usually not a problem (as there are plenty of other input assemblies), but re-running with a different thread count often allows it to complete successfully.
 * Assemblies made by [Plassembler](https://github.com/gbouras13/plassembler) will only include plasmids (i.e. will exclude the chromosome). Using its assembler with Autocycler can improve the recovery of small plasmids, which other long-read assemblers often struggle with. Note that Plassembler [requires a database](https://github.com/gbouras13/plassembler#running-plassembler) in order to run.
+* Hybrid assemblies (e.g. from [Unicycler](https://github.com/rrwick/Unicycler)) can be used as input for Autocycler, but this is generally not recommended since they can introduce errors in repetitive regions (e.g. ribosomal operons). Long-read-only assemblies are preferred, with short reads reserved for post-Autocycler polishing (see [this FAQ](https://github.com/rrwick/Autocycler/wiki/FAQ-and-miscellaneous-tips#polishing-after-autocycler)).
 
 
 ## Optional manual intervention
