@@ -4,7 +4,7 @@ Autocycler helper is a wrapper for various long-read assemblers, providing a con
 
 Autocycler helper replaces the Bash helper scripts used in Autocycler v0.4.0 and earlier. If you prefer to use those scripts (e.g. because they're easier to modify), you can find them in [this earlier commit](https://github.com/rrwick/Autocycler/tree/4815552adfc5540136dc313560d6f1e6d24a506f/scripts) from the Autocycler repository.
 
-This is the only Autocycler subcommand that relies on external tools, making it somewhat fragile. It may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it compatible with current tool versions. As of July 2025, it works with the latest versions of all supported tools.
+This is the only Autocycler subcommand that relies on external tools, making it somewhat fragile. It may fail to run if the assemblers it depends on are not the versions it was developed for. I will do my best to keep it compatible with current tool versions. As of August 2025, it works with the latest versions of all supported tools.
 
 
 
