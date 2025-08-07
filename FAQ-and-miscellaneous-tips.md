@@ -91,7 +91,7 @@ Yes, Autocycler itself is deterministic: for a given set of input assemblies and
 
 ## Does Autocycler rotate circular sequences to a consistent position?
 
-No, unlike [Trycycler](https://github.com/rrwick/Trycycler), Autocycler does not rotate circular sequences to start at a particular gene (e.g. _dnaA_). I may add this feature in the future, but for now I recommend using [Dnaapler](https://github.com/gbouras13/dnaapler).
+No, unlike [Trycycler](https://github.com/rrwick/Trycycler), Autocycler does not rotate circular sequences to start at a particular gene (e.g. _dnaA_). I recommend using [Dnaapler](https://github.com/gbouras13/dnaapler) which can be run on Autocycler's FASTA and GFA files.
 
 
 
