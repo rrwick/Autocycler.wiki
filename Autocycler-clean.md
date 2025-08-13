@@ -24,6 +24,7 @@ Options:
   -o, --out_gfa <OUT_GFA>      Output GFA file (required)
   -r, --remove <REMOVE>        Tig numbers to remove from the input graph
   -d, --duplicate <DUPLICATE>  Tig numbers to duplicate in the input graph
+  -m, --min_depth <MIN_DEPTH>  Automatically remove tigs up to this depth
   -h, --help                   Print help
   -V, --version                Print version
 ```
@@ -40,6 +41,7 @@ Options:
 * If any of the specified tigs in `-r` or `-d` do not exist in the input graph, Autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
 * The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of the links.
 * If an invalid tig ID is specified in `-d` (e.g., a tig with more than two links), Autocycler will return an error and terminate. Verify tig IDs and their properties in Bandage before running the command.
+* If you are dealing with a particularly messy graph, then removing all tigs below a depth-threshold with `-m` can be a useful shortcut for simplifying the graph. For example, `-m 1` will remove all tigs with a depth of 1, i.e. all tigs present in just one input assembly.
 
 
 
