@@ -1,12 +1,12 @@
 Autocycler was written with bacterial genomes in mind, but the underlying concept of consensus assembly can also apply to eukaryote genomes.
 
 I don't have much experience using Autocycler on eukaryote genomes, but here are some general thoughts/predictions:
-* Autocycler expects its input assemblies to be complete, which for a eukaryote genome means T2T. If that's not possible, then Autocycler isn't appropriate.
+* Autocycler expects its input assemblies to be complete, which for a eukaryote genome means telomere-to-telomere (T2T). If that's not possible, then Autocycler isn't appropriate.
 * The ends of eukaryote chromosomes will probably not assemble well with Autocycler. This is because they are [[linear|Linear sequences]] and repetitive.
 * If you're working with a diploid (or polyploid) genome, then Autocycler will likely produce a collapsed assembly where the assembly switches between haplotypes (see [Heng Li's blog post](https://lh3.github.io/2021/04/17/concepts-in-phased-assemblies)). This is because the homologous sequences for each chromosome will likely be grouped together by [[Autocycler cluster]].
 * If you want a haplotype-resolved assembly from Autocycler, you will need to sort input assemblies into consistent haplotypes and run them through Autocycler separately.
 
-Overall, using Autocycler on a eukaryote genome may be possible, but you're venturing into uncharted territory! Manual intervention and experimentation will likely be required.
+Overall, if you're assembling a small haploid eukaryote genome, then Autocycler might do well (except for chromosome ends, see the example below). But if you're assembling a large and/or diploid eukaryote genome, then you're venturing into uncharted territory! Manual intervention and experimentation will likely be required.
 
 
 ## Example small eukaryote genome
