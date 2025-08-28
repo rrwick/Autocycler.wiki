@@ -65,16 +65,15 @@ For most users, Autocycler is the better choice!
 
 ## Can Autocycler be used on eukaryote genomes?
 
-Autocycler was written for bacterial genomes, but the consensus approach can in principle apply to eukaryotes.
+Autocycler was written for bacterial genomes, but its consensus approach can in principle apply to eukaryotes as well. Some things to keep in mind:
 * Input assemblies must be complete (telomere-to-telomere). If this is not achievable, Autocycler is unsuitable.
-* Chromosome ends are problematic because they are linear and repetitive.
-* Diploid or polyploid genomes will usually collapse to a consensus that switches between haplotypes (see [Heng Li's blog post](https://lh3.github.io/2021/04/17/concepts-in-phased-assemblies)). To obtain haplotype-resolved assemblies, users would need to separate haplotypes in advance and run Autocycler on each independently.
+* Chromosome ends are problematic because they are [[linear|Linear sequences]] and repetitive, so probably won't assemble well (see example below).
+* Diploid or polyploid genomes will likely collapse to a consensus that switches between haplotypes (see [Heng Li's blog post](https://lh3.github.io/2021/04/17/concepts-in-phased-assemblies)). To obtain haplotype-resolved assemblies, users would need to separate haplotypes in advance and run Autocycler on each independently.
 
-In practice, small haploid eukaryote genomes may work, but larger or diploid genomes will require manual intervention and experimentation.
+In practice, small haploid eukaryote genomes may work with Autocycler, but larger or diploid genomes will require manual intervention and experimentation.
 
-I tested Autocycler on Cryptosporidium (9 Mbp, eight chromosomes). The tool produced long consentigs for each chromosome, but each ended in an unresolved hairball due to repetitive telomeres:
-
-<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium.png" alt="Cryptosporidium Autocycler graph" width="60%"></picture></p>
+I tested Autocycler on _Cryptosporidium_ (9 Mbp genome, eight chromosomes). The tool produced long consentigs for each chromosome, but each ended in an unresolved hairball due to repetitive telomeres. Here is the `consensus_assembly.gfa` file:
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium.png" alt="Cryptosporidium Autocycler graph" width="70%"></picture></p>
 
 
 
