@@ -65,9 +65,16 @@ For most users, Autocycler is the better choice!
 
 ## Can Autocycler be used on eukaryote genomes?
 
-For Autocycler to work, the input assemblies need to mostly be complete: one sequence per piece of DNA in the genome. So if T2T assemblies are possible, then Autocycler should work!
+Autocycler was written for bacterial genomes, but the consensus approach can in principle apply to eukaryotes.
+* Input assemblies must be complete (telomere-to-telomere). If this is not achievable, Autocycler is unsuitable.
+* Chromosome ends are problematic because they are linear and repetitive.
+* Diploid or polyploid genomes will usually collapse to a consensus that switches between haplotypes (see [Heng Li's blog post](https://lh3.github.io/2021/04/17/concepts-in-phased-assemblies)). To obtain haplotype-resolved assemblies, users would need to separate haplotypes in advance and run Autocycler on each independently.
 
-However, phased diploid assemblies might create a problem in the clustering step. If there is a lot of heterozygosity, the two haplotypes for each chromosome might separate in the UPGMA tree, in which case clustering might work (potentially requiring manual specification of the clusters). But more likely it will require the user to separate the haplotypes in the input assemblies. I.e. split each phased input assembly into a maternal assembly and paternal assembly, then run Autocycler twice (once for maternal, once for paternal).
+In practice, small haploid eukaryote genomes may work, but larger or diploid genomes will require manual intervention and experimentation.
+
+I tested Autocycler on Cryptosporidium (9 Mbp, eight chromosomes). The tool produced long consentigs for each chromosome, but each ended in an unresolved hairball due to repetitive telomeres:
+
+<p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium.png" alt="Cryptosporidium Autocycler graph" width="60%"></picture></p>
 
 
 
