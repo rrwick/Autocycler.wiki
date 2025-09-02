@@ -14,12 +14,12 @@ genome_size=$(autocycler helper genome_size --reads "$reads" --threads "$threads
 
 mkdir -p assemblies
 rm -f assemblies/jobs.txt
-for assembler in canu flye miniasm necat nextdenovo raven; do
+for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; do
     for i in 01 02 03 04; do
         echo "autocycler helper $assembler --reads subsampled_reads/sample_$i.fastq --out_prefix assemblies/${assembler}_$i --threads $threads --genome_size $genome_size >> assemblies/jobs.txt
     done
 done
-parallel --jobs "$jobs" --joblog assemblies/joblog.txt --results assemblies/logs < assemblies/jobs.txt
+parallel --jobs "$jobs" --joblog assemblies/joblog.tsv --results assemblies/logs < assemblies/jobs.txt
 ```
 
 Some notes on the above commands:
