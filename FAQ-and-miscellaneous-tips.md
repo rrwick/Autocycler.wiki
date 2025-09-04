@@ -72,7 +72,7 @@ Autocycler was written for bacterial genomes, but its consensus approach can in 
 
 In practice, small haploid eukaryote genomes may work with Autocycler, but larger or diploid genomes will require manual intervention and experimentation.
 
-I tested Autocycler on _Cryptosporidium_ (9 Mbp genome, eight chromosomes). It produced long consentigs for each chromosome, but each ended in an unresolved hairball due to repetitive telomeres. Here is the `consensus_assembly.gfa` file:
+I used Autocycler on _Cryptosporidium_ (9 Mbp genome, eight chromosomes), and it produced long consentigs for each chromosome, but each ended in an unresolved hairball due to repetitive telomeres. Here is the `consensus_assembly.gfa` file:
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/eukaryote/cryptosporidium.png" alt="Cryptosporidium Autocycler graph" width="70%"></picture></p>
 
 
