@@ -1,6 +1,7 @@
 ## Table of contents
 
 * [Does Autocycler include an assembly pipeline?](#does-autocycler-include-an-assembly-pipeline)
+* [Which assemblers should be used with Autocycler?](#which-assemblers-should-be-used-with-autocycler)
 * [Polishing after Autocycler](#polishing-after-autocycler)
 * [How does Autocycler compare to Trycycler?](#how-does-autocycler-compare-to-trycycler)
 * [How does Autocycler compare to Hybracter?](#how-does-autocycler-compare-to-hybracter)
@@ -22,11 +23,23 @@ However, I have added the [`pipelines`](https://github.com/rrwick/Autocycler/tre
 
 If you are optimising Autocycler assemblies or creating a pipeline, here are some things to keep in mind:
 * The most time-consuming step in an Autocycler workflow is the creation of input assemblies, which can be carried out in parallel.
-* The choice of input assemblers is up to you, and there can be a speed-vs-quality trade-off: some tools (e.g. Canu) are slow but produce high-quality assemblies, while others (e.g. Raven) are faster but tend to introduce more errors.
-* I recommend using a variety of input assemblers. For example, even if Flye is your favourite assembler, a Flye-only pipeline is more prone to errors than one that also includes others assemblers.
+* The choice of input assemblers is up to you, see the next FAQ for some guidance.
 * If your pipeline handles multiple isolates, I suggest running [[Autocycler table]] at the end to generate a summary table indicating how well each isolate assembled.
 * You are welcome to create a pull request to add your creation to the [`pipelines`](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory so others can use it. See that page for some basic contribution guidelines.
 
+
+
+## Which assemblers should be used with Autocycler?
+
+Autocycler is a consensus assembly tool, not an assembler itself, so you need to generate the input long-read assemblies using other tools. I have not done a systematic evaluation of exactly which combinations of assemblers work best with Autocycler, and I suspect the answer would be 'it depends' – some assemblers do better on certain taxa or types of sequences. So I recommend including at least a few different assemblers in your workflow.
+
+Here are some of my thoughts on the available options:
+* [Flye](https://github.com/mikolmogorov/Flye) is a good all-rounder and I recommend it for most workflows.
+* [Canu](https://github.com/marbl/canu) produces accurate assemblies, but it can be very slow to run. Include it if you can spare the computational time. Skip it if you need a faster workflow.
+* [Plassember](https://github.com/gbouras13/plassembler) is slow to run and complicated to install (has many dependencies and needs a database), but it is the best tool at recovering small plasmids. I recommend including it if small plasmids matter to you.
+* [miniasm](https://github.com/lh3/miniasm)(+[Minipolish](https://github.com/rrwick/Minipolish)), [Myloasm](https://github.com/bluenote-1577/myloasm), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2) are all quite fast, often taking just 1 minute or so to run. If you need a quick pipeline, you can try using just these.
+* Other options include [Hifiasm](https://github.com/chhylp123/hifiasm), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [NECAT](https://github.com/xiaochuanle/NECAT) and [NextDenovo](https://github.com/Nextomics/NextDenovo)(+[NextPolish](https://github.com/Nextomics/NextPolish)). None of these are critical, but they can be nice to include for more variety.
+* All of the tools mentioned above can be run via [[Autocycler helper]] for convenience.
 
 
 
