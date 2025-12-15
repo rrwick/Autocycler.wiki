@@ -9,6 +9,10 @@ When running [[Autocycler subsample]] and [[Generating input assemblies]], you'l
 2. **Use the [LRGE](https://github.com/mbhall88/lrge) tool**<br>
 LRGE estimates genome size directly from reads and is straightforward to run on its own.
 
+For more details on genome size estimation (including a comparison of Raven and LRGE), check out this paper:<br>
+[Hall MB, Zhou C, Coin LJM (2025). Genome size estimation from long read overlaps. _Bioinformatics_. doi:10.1093/bioinformatics/btaf593.](https://doi.org/10.1093/bioinformatics/btaf593)
+
+
 
 ### Example commands
 
