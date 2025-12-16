@@ -9,10 +9,6 @@ When running [[Autocycler subsample]] and [[Generating input assemblies]], you'l
 2. **Use the [LRGE](https://github.com/mbhall88/lrge) tool**<br>
 LRGE estimates genome size directly from reads and is straightforward to run on its own.
 
-For more details on genome size estimation (including a comparison of Raven and LRGE), check out this paper:<br>
-[Hall MB, Zhou C, Coin LJM (2025). Genome size estimation from long read overlaps. _Bioinformatics_. doi:10.1093/bioinformatics/btaf593.](https://doi.org/10.1093/bioinformatics/btaf593)
-
-
 
 ### Example commands
 
@@ -32,4 +28,7 @@ genome_size=$(lrge -t "$threads" "$reads")
 | Raven  | 1-10 minutes |        <3% |
 | LRGE   |    <1 minute |       <10% |
 
-Raven tends to produce more accurate results, while LRGE is faster. Both methods are accurate enough for Autocycler's requirements. For more details on genome size estimation and comparative performance, see the [LRGE paper](https://www.biorxiv.org/content/10.1101/2024.11.27.625777v1).
+Raven tends to produce more accurate results, while LRGE is faster. Both methods are accurate enough for Autocycler's requirements.
+
+For more on genome size estimation (including a detailed comparison of Raven and LRGE), check out this paper:<br>
+[Hall MB, Zhou C, Coin LJM (2025). Genome size estimation from long read overlaps. _Bioinformatics_. doi:10.1093/bioinformatics/btaf593.](https://doi.org/10.1093/bioinformatics/btaf593)
