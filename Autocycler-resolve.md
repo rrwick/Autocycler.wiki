@@ -2,7 +2,7 @@
 
 This step is performed on a per-cluster basis. It aims to resolve repeats and ambiguities in the cluster by following these steps:
 * Identifying anchors: unitigs which occur exactly once in each of the cluster's contigs.
-* Creating bridges: connections between anchors that follow the most common path.
+* Creating bridges: connections between anchors that follow the most supported path.
 * Applying bridges: first unique bridges (those with no conflicts) and then the most supported conflicting bridges.
 * Merging linear sequences into 'consentigs'.
 
@@ -38,6 +38,8 @@ Options:
 
 
 ## Implementation details
+
+To choose a representative path for each bridge, Autocycler computes the sum of weighted global‑alignment distances from each path to all others and selects the path with the smallest total (the medoid). In most cases this corresponds to the most common path (the one seen in the most input assemblies).
 
 Bridges can either be unique or conflicting. Unique bridges are where the anchor order is consistent across all input contigs, and conflicting bridges are where different input contigs have different anchor orders. The `3_bridged.gfa` and `4_merged.gfa` files contain unique bridges but not conflicting bridges. The `5_final.gfa` file also has the most-supported conflicting bridges applied. If a cluster has no conflicting bridges, `4_merged.gfa` and `5_final.gfa` will be the same.
 
