@@ -38,6 +38,7 @@ If you're new to Autocycler, follow these steps to get started:
 * __Install Autocycler__: see the [[Software requirements and installation]] page.
 * __Learn the basics__: check out the [[Illustrated pipeline overview]] and quick start pages.
 * __Try the demo__: practise using Autocycler on the provided [[demo dataset|Demo dataset]].
+* __Ask an LLM__: [Autocycler GPT](https://chatgpt.com/g/g-6994dd5671108191beb90f059ea59b2f-autocycler-gpt) is ChatGPT-based chatbot pre-loaded with Autocycler's documentation and issue threads.
 
 Happy assembling!
 
