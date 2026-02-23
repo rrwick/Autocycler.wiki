@@ -38,8 +38,8 @@ autocycler helper genome_size --reads ont.fastq.gz --threads 16
 Usage: autocycler helper [OPTIONS] --reads <READS> <TASK>
 
 Arguments:
-  <TASK>  Task (required positional) [possible values: genome_size, canu, flye, lja, metamdbg, miniasm,
-          myloasm, necat, nextdenovo, plassembler, raven, redbean]
+  <TASK>  Task (required positional) [possible values: genome_size, canu, flye, hifiasm, lja, metamdbg,
+          miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean]
 
 Options:
   -r, --reads <READS>                  Input long reads in FASTQ format (required)
