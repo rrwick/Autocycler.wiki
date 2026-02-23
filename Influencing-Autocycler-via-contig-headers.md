@@ -58,4 +58,4 @@ This is also used in my [full Autocycler pipeline](https://github.com/rrwick/Aut
 
 ## Ignored
 
-To ignore a contig, include `Autocycler_ingore` (case insensitive) in its FASTA header. This affects the [[Autocycler compress]] step. Ignored contigs will not be included in the De Bruijn graph and therefore excluded from the rest of the Autocycler pipeline.
+To ignore a contig, include `Autocycler_ignore` (case insensitive) in its FASTA header. This affects the [[Autocycler compress]] step. Ignored contigs will not be included in the De Bruijn graph and therefore excluded from the rest of the Autocycler pipeline.
