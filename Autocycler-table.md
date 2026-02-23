@@ -55,7 +55,7 @@ Options:
 * `untrimmed_cluster_size`: the number of sequences in each QC-pass cluster before trimming. Ideally, these will be close to the number of input assemblies.
 * `untrimmed_cluster_distance`: the maximum pairwise distance between sequences for each QC-pass cluster before trimming. Lower is better, as this indicates tighter clusters.
 * `trimmed_cluster_size`: the number of sequences in each QC-pass cluster after trimming. Ideally, these will be close to the number of input assemblies, but will likely be lower than the untrimmed cluster sizes (because outlier sequences are discarded during trimming).
-* `trimmed_sequence_length_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for each QC-pass cluster after trimming. Lower is better, as this indicates consistent sequence lengths within the cluster.
+* `trimmed_cluster_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence lengths for each QC-pass cluster after trimming. Lower is better, as this indicates consistent sequence lengths within the cluster.
 * `consensus_assembly_bases`: the total number of bases in the final consensus assembly.
 * `consensus_assembly_unitigs`: the number of unitigs in the final consensus assembly. Ideally, this will match the `pass_cluster_count` metric.
 * `consensus_assembly_fully_resolved`: whether or not each cluster has resolved to a single sequence. 'True' is good and 'false' is bad.
