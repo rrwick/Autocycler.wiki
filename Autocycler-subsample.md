@@ -97,4 +97,4 @@ Since we have lower input depth in this example, Autocycler has made the subset 
 
 <p align="center"><picture><source srcset="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3-dark.png" media="(prefers-color-scheme: dark)"><img src="https://github.com/rrwick/Autocycler/wiki/images/read_subsets/subsets3.png" alt="read subset example 3" width="60%"></picture></p>
 
-This example has a very deep input set. The subsets are therefore deeper than in the the previous two examples, which might help them to assemble better, and they are quite independent, with each subset only sharing some overlap with two others.
+This example has a very deep input set. The subsets are therefore deeper than in the previous two examples, which might help them to assemble better, and they are quite independent, with each subset only sharing some overlap with two others.
