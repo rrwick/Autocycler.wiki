@@ -19,7 +19,7 @@ for assembler in canu flye metamdbg miniasm necat nextdenovo plassembler raven; 
         echo "autocycler helper $assembler --reads subsampled_reads/sample_$i.fastq --out_prefix assemblies/${assembler}_$i --threads $threads --genome_size $genome_size" >> assemblies/jobs.txt
     done
 done
-parallel --jobs "$jobs" --joblog assemblies/joblog.tsv --results assemblies/logs < assemblies/jobs.txt
+nice -n 19 parallel --jobs "$jobs" --joblog assemblies/joblog.tsv --results assemblies/logs < assemblies/jobs.txt
 ```
 
 Some notes on the above commands:
