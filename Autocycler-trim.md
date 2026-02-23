@@ -51,7 +51,7 @@ Options:
 
 ## Implementation details
 
-Autocycler trim uses a dynamic-programming alignment algorithm, similar to Needleman-Wunsch and Smith-Watermanbut. It essentially performs a self-vs-self [overlap alignment](https://seqan.readthedocs.io/en/main/Tutorial/Algorithms/Alignment/PairwiseSequenceAlignment.html#overlap-alignments), with the following modifications:
+Autocycler trim uses a dynamic-programming alignment algorithm, similar to Needleman-Wunsch and Smith-Waterman. It essentially performs a self-vs-self [overlap alignment](https://seqan.readthedocs.io/en/main/Tutorial/Algorithms/Alignment/PairwiseSequenceAlignment.html#overlap-alignments), with the following modifications:
 * Instead of aligning bases directly, it aligns the unitig path, which greatly improves performance. Scores are weighted by the length of the unitig (matches are positive scores, mismatches and indels are negative scores).
 * The matrix diagonal cells are always set to zero, preventing the algorithm from choosing the whole-vs-whole alignment. 
 * The final chosen alignment can only extend from the top edge of the matrix to the right edge of the matrix.
