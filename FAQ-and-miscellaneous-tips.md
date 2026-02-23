@@ -36,7 +36,7 @@ Autocycler is a consensus assembly tool, not an assembler itself, so you need to
 Here are some of my thoughts on the available options:
 * [Flye](https://github.com/mikolmogorov/Flye) is a good all-rounder and I recommend it for most workflows.
 * [Canu](https://github.com/marbl/canu) produces accurate assemblies, but it can be very slow to run. Include it if you can spare the computational time. Skip it if you need a faster workflow.
-* [Plassember](https://github.com/gbouras13/plassembler) is slow to run and complicated to install (has many dependencies and needs a database), but it is the best tool at recovering small plasmids. I recommend including it if small plasmids matter to you.
+* [Plassembler](https://github.com/gbouras13/plassembler) is slow to run and complicated to install (has many dependencies and needs a database), but it is the best tool at recovering small plasmids. I recommend including it if small plasmids matter to you.
 * [miniasm](https://github.com/lh3/miniasm)(+[Minipolish](https://github.com/rrwick/Minipolish)), [Myloasm](https://github.com/bluenote-1577/myloasm), [Raven](https://github.com/lbcb-sci/raven) and [Redbean](https://github.com/ruanjue/wtdbg2) are all quite fast, often taking just 1 minute or so to run. If you need a quick pipeline, you can try using just these.
 * Other options include [Hifiasm](https://github.com/chhylp123/hifiasm), [LJA](https://github.com/AntonBankevich/LJA), [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG), [NECAT](https://github.com/xiaochuanle/NECAT) and [NextDenovo](https://github.com/Nextomics/NextDenovo)(+[NextPolish](https://github.com/Nextomics/NextPolish)). None of these are critical, but they can be nice to include for more variety.
 * All of the tools mentioned above can be run via [[Autocycler helper]] for convenience.
@@ -121,7 +121,7 @@ No, unlike [Trycycler](https://github.com/rrwick/Trycycler), Autocycler does not
 ## How does Autocycler colour sequences in its graphs?
 
 For some of the GFA files it creates, Autocycler adds colours to the segments using the `CL:z:` tag that [Bandage](https://github.com/rrwick/Bandage) can read:
-* For the `3_bridged.gfa` graph, anchors are coloured green and bridges are coloured pink (the same scheme used by [Unicycler](https://github.com/rrwick/Unicycler).
+* For the `3_bridged.gfa` graph, anchors are coloured green and bridges are coloured pink (the same scheme used by [Unicycler](https://github.com/rrwick/Unicycler)).
 * For the `4_merged.gfa` and `5_final.gfa` graphs, consentigs (sequences created by merging unitigs together) are coloured blue.
 * For the final consensus graph made by [[Autocycler combine]], consentigs are again coloured blue, and anything else is a bright orange-red to indicate that the assembly is not complete.
 
