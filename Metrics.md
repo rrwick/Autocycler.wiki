@@ -69,7 +69,7 @@ These metrics are created by [[Autocycler trim]] and can be found in `clustering
 * `trimmed_cluster_size`: the number of sequences in the cluster (positive integer). Ideally, this will be close to the number of input assemblies (i.e. each input assembly contributes one sequence to the cluster), but since [[Autocycler trim]] discards outlier sequences, it will often be lower than the `untrimmed_cluster_size` metric.
 * `trimmed_cluster_lengths`: the lengths of all sequences in the cluster (list of positive integers). Ideally, these will all be close to each other.
 * `trimmed_cluster_median`: the median sequence length for the cluster after trimming (positive integer).
-* `trimmed_cluster_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence length for the cluster after trimming (positive integer). Lower is better, as this indicates consistent sequence lengths within the cluster. Due to trimming and discarding of outliers, this will likely be lower than `untrimmed_sequence_length_mad`.
+* `trimmed_cluster_mad`: the [median absolute deviation](https://en.wikipedia.org/wiki/Median_absolute_deviation) of sequence length for the cluster after trimming (positive integer). Lower is better, as this indicates consistent sequence lengths within the cluster. Due to trimming and discarding of outliers, this will likely be lower than `untrimmed_cluster_mad`.
 
 
 
