@@ -26,7 +26,7 @@ Some notes on the above commands:
 * The `jobs` variable stores the number of concurrent assemblies, so when set to 4 (as above), 4 assemblies will run at once. Running too many jobs at once can overwhelm your system, especially if you run out of RAM. I recommend conservatively setting `jobs` to a small value, at least initially.
 * The `threads` variable is how many threads are used _per job_. So the total threads used will be `threads`×`jobs` (64 in the above example).
 * Tools such as [`top`](https://en.wikipedia.org/wiki/Top_(software)) and [`htop`](https://en.wikipedia.org/wiki/Htop) can be used to monitor the resource usage of in-progress assemblies.
-* To insure that the assemblies run at a lower CPU priority, I included `nice -n 19`. This is optional but can help reduce the risk of the assemblies slowing down other processes.
+* To ensure that the assemblies run at a lower CPU priority, I included `nice -n 19`. This is optional but can help reduce the risk of the assemblies slowing down other processes.
 * The `assemblies/logs` directory will contain a subdirectory for each assembly containing `stdout` and `stderr` files, which can be useful in troubleshooting any unsuccessful assemblies.
 
 
