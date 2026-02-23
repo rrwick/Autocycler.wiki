@@ -1,4 +1,4 @@
-Autocycler's behaviour can be influenced using special text in the headers of input contigs which affect how contigs are treated during clustering and consensus steps. Three types of header hints are supported: trusted, cluster weight and consensus weight.
+Autocycler's behaviour can be influenced using special text in the headers of input contigs which affect how contigs are treated during clustering and consensus steps. Four types of header hints are supported: trusted, cluster weight, consensus weight and ignored.
 
 
 
