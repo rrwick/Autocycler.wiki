@@ -14,6 +14,7 @@ Each assembler is run in the same way:
 ```bash
 autocycler helper canu --reads subsampled_reads/sample_01.fastq --out_prefix canu_01 --threads 16 --genome_size 5.5m
 autocycler helper flye --reads subsampled_reads/sample_01.fastq --out_prefix flye_01 --threads 16 --genome_size 5.5m
+autocycler helper ilesta --reads subsampled_reads/sample_01.fastq --out_prefix ilesta_01 --threads 16
 autocycler helper raven --reads subsampled_reads/sample_01.fastq --out_prefix raven_01 --threads 16 --genome_size 5.5m
 ```
 
@@ -38,8 +39,8 @@ autocycler helper genome_size --reads ont.fastq.gz --threads 16
 Usage: autocycler helper [OPTIONS] --reads <READS> <TASK>
 
 Arguments:
-  <TASK>  Task (required positional) [possible values: genome_size, canu, flye, hifiasm, lja, metamdbg,
-          miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean]
+  <TASK>  Task (required positional) [possible values: genome_size, canu, flye, hifiasm, ilesta, lja,
+          metamdbg, miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean]
 
 Options:
   -r, --reads <READS>                  Input long reads in FASTQ format (required)
@@ -84,6 +85,7 @@ Options:
 |     `canu`    |                                      [Canu](https://github.com/marbl/canu)                                      |    FASTA, log   |              yes             |           yes          |          yes          |
 |     `flye`    |                                   [Flye](https://github.com/mikolmogorov/Flye)                                  | FASTA, GFA, log |              no              |           yes          |          yes          |
 |   `hifiasm`   |                                 [Hifiasm](https://github.com/chhylp123/hifiasm)                                 |    FASTA, GFA   |              no              |           yes          |          yes          |
+|   `ilesta`    |          [Ilesta](https://github.com/yvlaere/Ilesta)+<br>[Minipolish](https://github.com/rrwick/Minipolish)         |    FASTA, GFA   |              no              |           yes          |          yes          |
 |     `lja`     |                                   [LJA](https://github.com/AntonBankevich/LJA)                                  | FASTA, GFA, log |              no              |           no           |           no          |
 |   `metamdbg`  |                             [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)                             |    FASTA, log   |              no              |           yes          |          yes          |
 |   `miniasm`   |         [miniasm](https://github.com/lh3/miniasm)+<br>[Minipolish](https://github.com/rrwick/Minipolish)        |    FASTA, GFA   |              no              |           yes          |          yes          |
