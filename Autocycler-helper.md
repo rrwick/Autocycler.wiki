@@ -14,7 +14,6 @@ Each assembler is run in the same way:
 ```bash
 autocycler helper canu --reads subsampled_reads/sample_01.fastq --out_prefix canu_01 --threads 16 --genome_size 5.5m
 autocycler helper flye --reads subsampled_reads/sample_01.fastq --out_prefix flye_01 --threads 16 --genome_size 5.5m
-autocycler helper ilesta --reads subsampled_reads/sample_01.fastq --out_prefix ilesta_01 --threads 16
 autocycler helper raven --reads subsampled_reads/sample_01.fastq --out_prefix raven_01 --threads 16 --genome_size 5.5m
 ```
 
