@@ -41,7 +41,7 @@ Options:
 * If any of the specified tigs in `-r` or `-d` do not exist in the input graph, Autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
 * The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of the links.
 * If an invalid tig ID is specified in `-d` (e.g., a tig with more than two links), Autocycler will return an error and terminate. Verify tig IDs and their properties in Bandage before running the command.
-* If you are dealing with a particularly messy graph, then removing all tigs below a depth-threshold with `-m` can be a useful shortcut for simplifying the graph. For example, `-m 1` will remove all tigs with a depth of 1, i.e. all tigs present in just one input assembly.
+* If you are dealing with a particularly messy graph, then removing all tigs below a depth-threshold with `-m` can be a useful shortcut for simplifying the graph. Depth can mean either input-assembly depth or read depth, depending on whether reads were provided at the [[Autocycler combine]] step. If using read depths, then any tig with an 'unavailable' depth (because it could not get a read depth value) will be removed by using the `-m` option.
 
 
 

@@ -32,7 +32,7 @@ for c in autocycler_out/clustering/qc_pass/cluster_*; do
 done
 
 # Step 7: combine resolved clusters into a final assembly
-autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa --reads "$reads"
 ```
 
 The final consensus assembly will be named `autocycler_out/consensus_assembly.fasta`. Autocycler does not reorient circular sequences, so you may want to [[use Dnaapler for that|Reorienting with Dnaapler]].
