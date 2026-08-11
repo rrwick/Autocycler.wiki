@@ -6,7 +6,7 @@ Each FASTA record corresponds to a segment in the input GFA. The sequence name w
 
 Example FASTA header: `>1 length=2885786 depth=8.0 circular=true topology=circular`
 
-The depth comes from the input GFA's `DP` tag, so its meaning depends on which graph you convert. For most Autocycler graphs it is the number of input assemblies containing the sequence, but for a `consensus_assembly.gfa` made by [[Autocycler combine]] with reads, it is the read depth.
+The depth comes from the input GFA's `DP` tag, so its meaning depends on which graph you convert. For most Autocycler graphs it is the number of times the sequence occurs in the input contigs, but for a `consensus_assembly.gfa` made by [[Autocycler combine]] with reads, it is the read depth.
 
 
 
@@ -29,3 +29,9 @@ Options:
   -h, --help                   Print help
   -V, --version                Print version
 ```
+
+
+
+## Notes
+
+* A GFA cannot mark a sequence as having no read depth (see [[Autocycler combine]]), so such sequences will get `depth=0.0` here, whereas the FASTA made by Autocycler combine gives them `depth=unavailable`. This is only likely to affect sequences which consist entirely of repeat sequences.

@@ -32,6 +32,8 @@ Options:
 ## Notes
 
 * While Autocycler combine is typically run using each cluster's final graph (`5_final.gfa`), it can also be run on earlier graphs (e.g. `4_merged.gfa`) if desired.
+* If `--reads` are provided, then the `consensus_assembly.fasta` file will contain depth information (e.g. `depth=87.3`). Otherwise, there will be no depth information in the FASTA file.
+* `--depth_kmer` and `--threads` are only used when `--reads` are provided. Otherwise, they have no effect.
 
 
 
@@ -50,7 +52,7 @@ In order to quickly assign read depths to sequences, Autocycler combine does the
 Other notes:
 * While it would be typical to use the same read set as was used to generate the assembly, this is not required. For example, you could use ONT reads to generate the Autocycler assembly but then use Illumina reads at this step to assign the depth.
 * The default _k_-mer size is 19. This is large enough that most _k_-mers in the assembly will not be repeats (and are therefore able to be used for depth) but small enough that exact matches should occur with sufficient frequency in most long-read sets.
-* _K_-mers which span the links between tigs are used as well, so tigs shorter than the _k_-mer size can still be given a depth. A tig only misses out if all of its _k_-mers are repeats or if its part of the graph is too short to contain a _k_-mer. Such tigs get `read_depth: unavailable` in `consensus_assembly.yaml`, no `depth=` in their `consensus_assembly.fasta` header and a depth of zero in `consensus_assembly.gfa`.
+* _K_-mers which span the links between tigs are used as well, so tigs shorter than the _k_-mer size can still be given a depth. A tig only misses out if all of its _k_-mers are repeats or if its part of the graph is too short to contain a _k_-mer. Such tigs get `read_depth: unavailable` in `consensus_assembly.yaml` and `depth=unavailable` in their `consensus_assembly.fasta` header. In `consensus_assembly.gfa` they get a depth of zero, as the GFA format requires the depth tag to be a number, so the GFA cannot distinguish them from tigs which the reads genuinely gave a depth of zero.
 * Reads which have too few _k_-mers in common with the consensus assembly are excluded, so contamination doesn't affect the depths. If no reads at all match, Autocycler combine will quit with an error.
 
 

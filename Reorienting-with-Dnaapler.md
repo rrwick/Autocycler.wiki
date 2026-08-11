@@ -7,7 +7,7 @@ Example workflow:
 # previous Autocycler commands...
 
 # Combine resolved clusters into a GFA-format consensus assembly
-autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa -r reads.fastq.gz
 
 # Reorient circular sequences with Dnaapler
 dnaapler all -i autocycler_out/consensus_assembly.gfa -o dnaapler -t 8

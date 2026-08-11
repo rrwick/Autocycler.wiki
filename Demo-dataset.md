@@ -39,7 +39,7 @@ for c in autocycler_out/clustering/qc_pass/cluster_*; do
     autocycler resolve -c "$c"
 done
 
-autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa
+autocycler combine -a autocycler_out -i autocycler_out/clustering/qc_pass/cluster_*/5_final.gfa -r reads.fastq.gz
 ```
 
 The final consensus assembly will be saved as `autocycler_out/consensus_assembly.fasta`. This assembly should closely (ideally exactly) match `truth.fasta`, but since the plasmids are circular, the sequences will probably differ in strand and starting position.
