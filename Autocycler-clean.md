@@ -34,14 +34,15 @@ Options:
 ## Notes
 
 * Viewing `consensus_assembly.gfa` in [Bandage](https://github.com/rrwick/Bandage) can be useful for determining which tigs should be kept/deleted.
-* Depth values in `consensus_assembly.gfa` represent the number of input sequences that contributed to each sequence. Users will typically delete lower-depth tigs to prioritise resolving higher-depth tigs.
+* Depth values in `consensus_assembly.gfa` are either the number of input sequences that contributed to each sequence or the read depth, depending on whether reads were provided at the [[Autocycler combine]] step. Users will typically delete lower-depth tigs to prioritise resolving higher-depth tigs.
 * The output GFA created by Autocycler clean is also a valid input. This means that you can clean in multiple stages, using the output of one round of cleaning as the input for the next.
 * The values for `-r` and `-d` can contain spaces if it is enclosed in quotes. For example: `-r "7, 8"`. This allows for copy-pasting from Bandage's 'selected nodes' list.
 * If `-r` and `-d` are not specified, no sequences will be removed, and the input graph will remain unchanged.
 * If any of the specified tigs in `-r` or `-d` do not exist in the input graph, Autocycler clean will return an error and terminate. Ensure tig IDs match those in the GFA.
 * The only tigs which can be duplicated are those which contain exactly two links to other tigs. Each copy of the duplicated tig will keep one of the links.
 * If an invalid tig ID is specified in `-d` (e.g., a tig with more than two links), Autocycler will return an error and terminate. Verify tig IDs and their properties in Bandage before running the command.
-* If you are dealing with a particularly messy graph, then removing all tigs below a depth-threshold with `-m` can be a useful shortcut for simplifying the graph. Depth can mean either input-assembly depth or read depth, depending on whether reads were provided at the [[Autocycler combine]] step. If using read depths, then any tig with an 'unavailable' depth (because it could not get a read depth value) will be removed by using the `-m` option.
+* If you are dealing with a particularly messy graph, then removing all tigs below a depth-threshold with `-m` can be a useful shortcut for simplifying the graph. Tigs are left in place if removing them would create a dead end.
+* When using read depths, tigs which could not be given a depth are stored with a depth of zero, so `-m` can remove them.
 
 
 
