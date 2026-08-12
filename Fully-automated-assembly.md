@@ -2,7 +2,7 @@ The following commands can be run without any human intervention. For more detai
 
 ```bash
 reads=ont.fastq.gz  # your read set goes here
-threads=16  # set as appropriate for your system (no more than 128)
+threads=16  # set as appropriate for your system
 genome_size=$(autocycler helper genome_size --reads "$reads" --threads "$threads")  # can set this manually if you know the value
 
 # Step 1: subsample the long-read set into multiple files
