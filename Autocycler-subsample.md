@@ -17,10 +17,10 @@ This command takes an input read set named `ont.fastq.gz` and will create the `s
 ## Full usage
 
 ```
-Usage: autocycler subsample [OPTIONS] --reads <READS> --out_dir <OUT_DIR> --genome_size <GENOME_SIZE>
+Usage: autocycler subsample [OPTIONS] --reads <READS>... --out_dir <OUT_DIR> --genome_size <GENOME_SIZE>
 
 Options:
-  -r, --reads <READS>                    Input long reads in FASTQ format (required)
+  -r, --reads <READS>...                 Input long reads in FASTQ or uBAM format (required)
   -o, --out_dir <OUT_DIR>                Output directory (required)
   -g, --genome_size <GENOME_SIZE>        Estimated genome size (required)
   -c, --count <COUNT>                    Number of subsampled read sets to output [default: 4]
@@ -37,7 +37,9 @@ Options:
 * A genome size estimate is required for this step and for some assemblers in the [[next step|Generating input assemblies]]. If you don't know the size of the genome you're assembling, see this page: [[Genome size estimation]].
 * The genome size estimate does not need to be exact, ±10% is fine.
 * Suffixes can be used in the genome size estimate, e.g. 4m, 4000k and 4000000 are equivalent.
-* Autocycler subsample reads the input FASTQ twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be a literal file – process substitutions like `<(cat *.fastq.gz)` are not supported.
+* Input reads can be FASTQ (optionally gzipped) or unaligned BAM (uBAM), and multiple files can be given (e.g. `--reads *.bam`). Regardless of input format, the output subsampled reads are always FASTQ.
+* Read names must be unique across all input files.
+* Autocycler subsample reads the input twice: first to get read statistics, then again to write the subsampled files. Because of this, the input must be literal files, and process substitutions like `<(cat *.fastq.gz)` are not supported.
 
 
 

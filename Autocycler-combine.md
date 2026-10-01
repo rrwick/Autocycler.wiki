@@ -21,7 +21,7 @@ Usage: autocycler combine [OPTIONS] --autocycler_dir <AUTOCYCLER_DIR> --in_gfas 
 Options:
   -a, --autocycler_dir <AUTOCYCLER_DIR>  Autocycler directory (required)
   -i, --in_gfas <IN_GFAS>...             Autocycler cluster GFA files (one or more required)
-  -r, --reads <READS>...                 Reads in FASTQ format to set consentig depths [default: none]
+  -r, --reads <READS>...                 Reads in FASTQ or uBAM format to set consentig depths [default: none]
       --depth_kmer <DEPTH_KMER>          K-mer size used for read-based depths [default: 19]
   -t, --threads <THREADS>                Number of CPU threads [default: 8]
   -h, --help                             Print help

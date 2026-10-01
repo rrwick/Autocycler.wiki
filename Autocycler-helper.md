@@ -35,14 +35,14 @@ autocycler helper genome_size --reads ont.fastq.gz --threads 16
 ## Full usage
 
 ```
-Usage: autocycler helper [OPTIONS] --reads <READS> <TASK>
+Usage: autocycler helper [OPTIONS] --reads <READS>... <TASK>
 
 Arguments:
   <TASK>  Task (required positional) [possible values: genome_size, canu, flye, hifiasm, ilesta, lja,
           metamdbg, miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean]
 
 Options:
-  -r, --reads <READS>                  Input long reads in FASTQ format (required)
+  -r, --reads <READS>...               Input long reads in FASTQ or uBAM format (required)
   -o, --out_prefix <OUT_PREFIX>        Output prefix (required for all tasks except genome_size)
   -g, --genome_size <GENOME_SIZE>      Estimated genome size (required for some tasks)
   -t, --threads <THREADS>              Number of CPU threads [default: 8]
@@ -64,6 +64,7 @@ Options:
 * The `genome_size` task is unique: it produces no output files (therefore does not require `--out_prefix`) and prints a number to stdout.
 * All assemblers produce a FASTA file named `<prefix>.fasta`. If available, GFA and log files are saved as `<prefix>.gfa` and `<prefix>.log`.
 * The `--out_prefix` value can include directories, which will be created if they don't exist.
+* If the input is BAM or multiple files, the reads are first converted to a temporary FASTQ file (in `$TMPDIR`) for the assembler to use. Read names must be unique in this case.
 * By default, a temporary working directory is used and deleted when Autocycler helper finishes. If you provide `--dir`, it will be used instead and not deleted.
 * Some assemblers require a genome size estimate to be provided via `--genome_size` (see table below). For assemblers that do not need a genome size estimate, this parameter will be ignored.
 * Similarly, not all assemblers use `--read_type` (see table below), and it is ignored by those that don't.
