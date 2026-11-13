@@ -16,7 +16,7 @@ Autocycler compiles to a single executable binary called `autocycler`.
 
 Each [release of Autocycler](https://github.com/rrwick/Autocycler/releases) contains pre-built binaries for common operating systems, so most users can download the appropriate binary for their system and put the `autocycler` file in a directory in their `PATH` variable, e.g. `/usr/local/bin/` or `~/.local/bin/`.
 
-Autocycler is also [in bioconda](https://bioconda.github.io/recipes/autocycler/README.html), so you can install it with `conda install autocycler`.
+Autocycler is also [in bioconda](https://bioconda.github.io/recipes/autocycler/README.html), so you can install it with `conda install autocycler`. The contents of Autocycler's [pipelines](https://github.com/rrwick/Autocycler/tree/main/pipelines) directory will be put in `$CONDA_PREFIX/share/autocycler/pipelines`.
 
 If you can successfully run `autocycler --help`, then you should be good to go.
 
