@@ -70,7 +70,7 @@ Options:
 * Similarly, not all assemblers use `--read_type` (see table below), and it is ignored by those that don't.
 * Assemblers that report per-contig read depth (see table below) support filtering with `--min_depth_abs` and `--min_depth_rel`. This is especially useful for metagenome assemblers like metaMDBG and Myloasm.
 * All assemblers work with ONT R10 and PacBio HiFi reads. Some (Hifiasm, LJA, Myloasm and metaMDBG) may work poorly or not at all with ONT R9 or PacBio CLR reads due to their lower accuracy.
-* Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the first command receives them.
+* Extra arguments can be passed via `--args`. E.g. `autocycler helper flye --args '-i 2 -m 1000' ...` For multi-command workflows, only the assembler receives them (e.g. miniasm but not minimap2 or Minipolish, NextDenovo but not NextPolish, wtdbg2 but not wtpoa-cns).
 * For Canu assemblies, additional processing is applied: contigs labelled as 'bubble' or 'repeat' are removed, and circular contigs are trimmed to remove their start-end overlap.
 * Plassembler is run using its long-read-only command (`plassembler long`), i.e. Autocycler helper cannot perform hybrid (short+long) Plassembler assemblies.
 * Plassembler requires a database which can be in `$CONDA_PREFIX/plassembler_db` or set with `$PLASSEMBLER_DB`.
