@@ -39,7 +39,7 @@ Usage: autocycler helper [OPTIONS] --reads <READS>... <TASK>
 
 Arguments:
   <TASK>  Task (required positional) [possible values: genome_size, canu, flye, hifiasm, ilesta, lja,
-          metamdbg, miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean]
+          metamdbg, miniasm, myloasm, necat, nextdenovo, plassembler, raven, redbean, shasta]
 
 Options:
   -r, --reads <READS>...               Input long reads in FASTQ or uBAM format (required)
@@ -75,6 +75,7 @@ Options:
 * Plassembler is run using its long-read-only command (`plassembler long`), i.e. Autocycler helper cannot perform hybrid (short+long) Plassembler assemblies.
 * Plassembler requires a database which can be in `$CONDA_PREFIX/plassembler_db` or set with `$PLASSEMBLER_DB`.
 * Circular Plassembler contigs are randomly reoriented because Autocycler benefits when circular sequences have different starting points, unlike Plassembler which standardises them.
+* Shasta is run using one of its haploid assembly configurations (chosen based on `--read_type`) and with a minimum read length of 5 kbp. Its FASTA file is made from its GFA, which provides per-contig depths. Circular contigs are trimmed to remove their start-end overlap.
 * stderr is printed to the terminal. stdout is printed too, unless used for file output.
 * Output files are overwritten if they already exist.
 * If an assembler fails or produces an empty assembly, Autocycler helper will delete the empty FASTA file.
@@ -85,7 +86,7 @@ Options:
 |     `canu`    |                                      [Canu](https://github.com/marbl/canu)                                      |    FASTA, log   |              yes             |           yes          |          yes          |
 |     `flye`    |                                   [Flye](https://github.com/mikolmogorov/Flye)                                  | FASTA, GFA, log |              no              |           yes          |          yes          |
 |   `hifiasm`   |                                 [Hifiasm](https://github.com/chhylp123/hifiasm)                                 |    FASTA, GFA   |              no              |           yes          |          yes          |
-|   `ilesta`    |          [Ilesta](https://github.com/yvlaere/Ilesta)+<br>[Minipolish](https://github.com/rrwick/Minipolish)         |    FASTA, GFA   |              no              |           yes          |          yes          |
+|   `ilesta`    |                                     [Ilesta](https://github.com/yvlaere/Ilesta)                                 |    FASTA, GFA   |              no              |           yes          |           no          |
 |     `lja`     |                                   [LJA](https://github.com/AntonBankevich/LJA)                                  | FASTA, GFA, log |              no              |           no           |           no          |
 |   `metamdbg`  |                             [metaMDBG](https://github.com/GaetanBenoitDev/metaMDBG)                             |    FASTA, log   |              no              |           yes          |          yes          |
 |   `miniasm`   |         [miniasm](https://github.com/lh3/miniasm)+<br>[Minipolish](https://github.com/rrwick/Minipolish)        |    FASTA, GFA   |              no              |           yes          |          yes          |
@@ -95,3 +96,4 @@ Options:
 | `plassembler` |                             [Plassembler](https://github.com/gbouras13/plassembler)                             | FASTA, GFA, log |              no              |           yes          |           no          |
 |    `raven`    |                                    [Raven](https://github.com/lbcb-sci/raven)                                   |    FASTA, GFA   |              no              |           no           |           no          |
 |   `redbean`   |                            [wtdbg2+<br>wtpoa-cns](https://github.com/ruanjue/wtdbg2)                            |      FASTA      |              yes             |           yes          |           no          |
+|    `shasta`   |                                [Shasta](https://github.com/paoloshasta/shasta)                                  | FASTA, GFA, log |              no              |           yes          |          yes          |
