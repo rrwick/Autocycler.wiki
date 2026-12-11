@@ -32,6 +32,8 @@ Options:
           refuse to run if mean contigs per assembly exceeds this value [default: 25]
       --manual <MANUAL>
           manually define clusters using tree node numbers [default: automatic]
+      --no_refine
+          don't split automatic clusters to improve the clustering score
   -h, --help
           Print help
   -V, --version
